@@ -1,0 +1,193 @@
+
+/* ===== Planète F44 (Direction artistique) ===== */
+#orb2{--od:clamp(104px,18vmin,180px)}
+#orb2 .o-glass{background:
+    radial-gradient(circle at 50% 50%,rgba(255,240,210,.05) 0,rgba(255,240,210,.05) 50%,rgba(255,236,200,.18) 80%,rgba(255,255,255,.3) 100%),
+    radial-gradient(circle at 74% 86%,rgba(255,212,0,.42),rgba(255,212,0,0) 44%),
+    radial-gradient(circle at 22% 80%,rgba(200,16,46,.5),rgba(200,16,46,0) 56%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),inset 0 -12px 26px rgba(200,16,46,.34),inset 0 14px 26px rgba(255,255,255,.16),0 18px 50px rgba(0,0,0,.55),0 0 70px rgba(200,16,46,.26)}
+#orb2::before{background:radial-gradient(circle,rgba(200,16,46,calc(.10 + var(--near,0)*.16)) 30%,rgba(255,212,0,calc(.05 + var(--near,0)*.1)) 52%,rgba(255,212,0,0) 70%)}
+#orb2 .o-paper{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,rgba(238,227,201,.55),rgba(238,227,201,.18) 62%,rgba(238,227,201,0) 72%);mix-blend-mode:screen}
+#orb2 .o-car{position:absolute;inset:6%;width:88%;height:88%}
+#orb2 .o-n{top:38%;color:#ffd400;-webkit-text-stroke:1.4px #c8102e;font-family:var(--sans);font-weight:900}
+#orb2 .o-ring text{fill:#ffe9b8}
+#orb2 .o-orbit{border-color:rgba(255,212,0,.55);box-shadow:0 0 14px rgba(200,16,46,.55),inset 0 0 10px rgba(200,16,46,.35);transform:rotate(14deg)}
+#orb2 .o-orbit::after{border-color:rgba(255,233,184,.35)}
+#orb2 .o-moon{background:radial-gradient(circle at 35% 35%,#fff,#ffd400 45%,#c8102e);box-shadow:0 0 10px rgba(255,212,0,.9),0 0 22px rgba(200,16,46,.7)}
+#orb2.go{opacity:0;transition:opacity .4s .3s}
+
+/* ===== Overlay F44 ===== */
+#f44{--old:1;--ink:#3b2413;--san:#a8452b;--paperc:#eee3c9;--fr:#c8102e;--y:#ffd400;position:fixed;inset:0;z-index:12;background:#07070a;color:var(--ink);overflow:hidden;box-sizing:border-box}
+#f44 *,#f44 *::before,#f44 *::after{box-sizing:border-box}
+#f44 canvas{position:absolute;inset:0;width:100%;height:100%;opacity:1;transition:none}
+.fx-paper{position:absolute;inset:0;background:url(f44/paper.webp) 0 0/760px repeat,var(--paperc);opacity:var(--old);pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle at 50% 55%,#000 calc(var(--old)*150% - 30%),transparent calc(var(--old)*150% + 10%));mask-image:radial-gradient(circle at 50% 55%,#000 calc(var(--old)*150% - 30%),transparent calc(var(--old)*150% + 10%))}
+.fx-paper::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(90,55,20,.28) 100%)}
+.fx-modern{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#06060a}
+.fx-modern i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform;animation:fxb 22s ease-in-out infinite alternate}
+#f44.po .fx-modern{visibility:hidden}#f44.mo .fx-paper{visibility:hidden}
+.fx-modern i:nth-child(1){width:52vmax;height:52vmax;left:-14vmax;top:-12vmax;background:radial-gradient(circle,rgba(200,16,46,.75),rgba(200,16,46,0) 68%)}
+.fx-modern i:nth-child(2){width:40vmax;height:40vmax;right:-12vmax;top:22vh;background:radial-gradient(circle,rgba(255,212,0,.38),rgba(255,212,0,0) 68%);animation-delay:-7s}
+.fx-modern i:nth-child(3){width:46vmax;height:46vmax;left:24vw;bottom:-26vmax;background:radial-gradient(circle,rgba(139,92,246,.45),rgba(139,92,246,0) 68%);animation-delay:-13s}
+.fx-modern i:nth-child(4){width:30vmax;height:30vmax;left:8vw;bottom:10vh;background:radial-gradient(circle,rgba(200,16,46,.4),rgba(200,16,46,0) 68%);animation-delay:-4s}
+@keyframes fxb{to{transform:translate(6vw,4vh) scale(1.12)}}
+.fx-top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:1rem;padding:max(.6rem,env(safe-area-inset-top,0px)) 1rem .6rem;color:var(--ink);transition:color .6s,background .6s}
+#f44.dk .fx-top{color:#f4f4f4;background:linear-gradient(180deg,rgba(6,6,10,.55),rgba(6,6,10,0))}
+.fx-back,.fx-x{border:0;background:none;color:inherit;cursor:pointer;font:italic 400 1rem var(--serif);padding:.45rem .7rem;border-radius:999px;transition:background .3s}
+.fx-back:hover,.fx-x:hover{background:rgba(127,127,127,.15)}
+.fx-x{margin-left:auto;font:400 1.9rem/1 var(--serif)}
+.fx-ttl{position:absolute;left:50%;translate:-50% 0;margin:0;font:italic 400 1rem var(--serif);white-space:nowrap}
+.fx-ttl span{opacity:.6}
+.fx-prog{position:absolute;left:0;right:0;bottom:0;height:2px}
+.fx-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--san),var(--fr),var(--y))}
+.fx-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.fx-sec{position:relative;min-height:100vh;padding:5.5rem clamp(1.2rem,6vw,6rem) 4rem}
+/* — révélations — */
+.fx-rv{opacity:0;transform:translateY(22px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.fx-rv.in{opacity:1;transform:none}
+/* — typographie du carnet — */
+.fx-hand{font:400 clamp(1.05rem,1.6vw,1.35rem)/1.2 "La Belle Aurore","Segoe Script","Bradley Hand",cursive;color:var(--san)}
+.fx-note{margin:0 0 1rem;font:italic 400 clamp(1.02rem,1.25vw,1.18rem)/1.55 "IM Fell English",Georgia,serif;color:var(--ink);max-width:34rem}
+.fx-note::first-letter{font-size:1.45em;color:var(--san)}
+.fx-note.fx-red{color:var(--san)}
+.fx-folio{margin:0 0 .3rem;font:400 clamp(1rem,1.4vw,1.25rem) "La Belle Aurore",cursive;color:var(--san)}
+.fx-h{margin:0 0 1.6rem;font:400 clamp(2rem,4.6vw,3.8rem)/1 "IM Fell English",Georgia,serif;color:var(--ink)}
+.fx-h i{font-size:.6em;color:#6b4a2c;margin-left:.35em}
+.fx-mirror{position:absolute;right:6%;top:18%;margin:0;transform:scaleX(-1) rotate(-6deg);font:400 clamp(1rem,1.8vw,1.5rem) "La Belle Aurore",cursive;color:rgba(59,36,19,.35);pointer-events:none}
+/* couverture */
+.fx-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.6rem}
+.fx-title{margin:0;font:400 clamp(2.8rem,8vw,7rem)/.95 "IM Fell English",Georgia,serif;color:var(--ink)}
+.fx-title b{font-weight:400;color:var(--san)}
+.fx-sub{margin:0;font:italic 400 clamp(1.1rem,2vw,1.6rem) "IM Fell English",Georgia,serif;color:#6b4a2c}
+.fx-draw{position:relative;width:min(100%,64rem);aspect-ratio:var(--ar);margin:1rem 0 .4rem}
+.fx-draw img,.fx-board>img.fx-shade{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s}
+.fx-draw.done img{opacity:1}
+.fx-draw img{mix-blend-mode:multiply}
+.fx-c{max-width:none}
+.fx-meta{margin:0;font:400 .95rem "IM Fell English",Georgia,serif;color:#6b4a2c}
+.fx-cue{margin:1rem 0 0;font:400 1.2rem "La Belle Aurore",cursive;color:var(--san);animation:fxc 2.4s ease-in-out infinite}
+@keyframes fxc{50%{transform:translateY(5px);opacity:.6}}
+/* Enzo */
+.fx-enzo-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.55fr);grid-template-areas:"notes big sm" "notes big side";gap:1.4rem 2rem;align-items:start}
+.fx-notes{grid-area:notes}.fx-big{grid-area:big}.fx-sm{grid-area:sm}.fx-side{grid-area:side;font-size:.98rem}
+.fx-photo{position:relative;margin:0;padding:.7rem .7rem 2.4rem;background:#f7f0de;box-shadow:0 10px 30px rgba(60,35,10,.28);transform:rotate(1.6deg)}
+.fx-photo.fx-sm{transform:rotate(-3deg)}
+.fx-photo img{display:block;width:100%;height:auto;filter:sepia(.85) contrast(.92) brightness(.98) saturate(.9);mix-blend-mode:multiply}
+.fx-photo::before,.fx-photo::after{content:"";position:absolute;top:-.7rem;width:4.5rem;height:1.5rem;background:rgba(232,220,186,.85);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.fx-photo::before{left:12%;transform:rotate(-8deg)}.fx-photo::after{right:12%;transform:rotate(7deg)}
+.fx-photo figcaption{position:absolute;left:0;right:0;bottom:.5rem;text-align:center}
+/* vues éclatées */
+.fx-ex{height:270vh;padding:0}
+.fx-pin{position:sticky;top:0;height:100vh;padding:4.6rem clamp(1rem,4vw,4rem) 1.4rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,22rem);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"h h" "b a" "t a";gap:.6rem 2.4rem;overflow:hidden}
+.fx-exh{grid-area:h}.fx-exh .fx-h{margin:0}
+.fx-board{grid-area:b;position:relative;align-self:center;justify-self:center;width:100%;max-height:100%;aspect-ratio:var(--ar);cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.fx-board>img.fx-base{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:none;mix-blend-mode:multiply}
+.fx-pc{position:absolute;display:block;pointer-events:none;will-change:transform;opacity:0;mix-blend-mode:multiply;transform-origin:50% 50%}
+.fx-pc img{display:block;width:100%;height:100%}
+.fx-mk{position:absolute;width:1.6rem;height:1.6rem;margin:-.8rem;border-radius:50%;display:grid;place-items:center;font:400 .95rem "IM Fell English",Georgia,serif;color:#fff8e6;background:var(--san);box-shadow:0 0 0 3px rgba(168,69,43,.25);pointer-events:none;opacity:0;transition:opacity .5s}
+.fx-board.ready .fx-mk{opacity:1}
+.fx-ann{grid-area:a;align-self:center;margin:0;padding:0;list-style:none;counter-reset:a}
+.fx-ann li{counter-increment:a;position:relative;margin:0 0 1rem;padding:0 0 0 2.2rem;font:italic 400 clamp(.92rem,1.05vw,1.02rem)/1.5 "IM Fell English",Georgia,serif;color:var(--ink);opacity:.55;transition:opacity .4s,transform .4s;cursor:default}
+.fx-ann li::before{content:counter(a);position:absolute;left:0;top:.1rem;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;font:400 .9rem "IM Fell English",Georgia,serif;color:#fff8e6;background:var(--san)}
+.fx-ann li b{display:block;font:400 1.15rem "La Belle Aurore",cursive;color:var(--san);margin-bottom:.1rem}
+.fx-ann li.on,.fx-ann li:hover{opacity:1;transform:translateX(4px)}
+.fx-tip{grid-area:t;margin:0;text-align:center;font:400 1.1rem "La Belle Aurore",cursive;color:var(--san)}
+.fx-tip .m{display:none}
+@media (hover:none){.fx-tip .d{display:none}.fx-tip .m{display:inline}}
+.fx-board canvas{pointer-events:none}
+/* passage de l'encre au verre */
+.fx-trans{height:240vh;padding:0}
+.fx-trans .fx-pin{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.2rem}
+.fx-year{margin:0;font:400 clamp(4rem,16vw,12rem)/1 "IM Fell English",Georgia,serif;color:var(--ink);transition:color .4s}
+#f44.dk .fx-year{font-family:var(--sans);font-weight:900;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85);letter-spacing:-.02em}
+.fx-line{width:min(70vw,40rem);height:2px;background:linear-gradient(90deg,transparent,var(--lc,#3b2413),transparent);box-shadow:0 0 calc(var(--lg,0)*24px) rgba(201,244,248,.9)}
+.fx-tq{margin:0;font:400 clamp(1.6rem,3.6vw,3rem) "La Belle Aurore",cursive;color:var(--san)}
+.fx-tq .new{font:900 1em var(--sans);text-transform:uppercase;color:#fff;opacity:var(--nw,0);letter-spacing:.04em}
+.fx-tl{margin:0;font:italic 400 1.1rem var(--serif);color:var(--tc,#6b4a2c)}
+/* ===== partie moderne ===== */
+.fx-sec.m{color:#f4f4f4}
+.fx-gl{position:relative;border:1px solid rgba(255,255,255,.16);border-radius:24px;background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(200,16,46,.08));-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.4),0 30px 80px rgba(0,0,0,.45)}
+.fx-kick{display:block;margin:0 0 .5rem;font:700 .78rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--y)}
+.fx-mh{margin:0 0 1.6rem;font:900 clamp(2.2rem,6vw,5.4rem)/.92 var(--sans);letter-spacing:-.02em;text-transform:uppercase}
+.fx-card{padding:1.5rem 1.6rem}
+.fx-card h3{margin:0 0 .7rem;font:900 clamp(1.3rem,2vw,1.8rem)/1.05 var(--sans);text-transform:uppercase}
+.fx-card p{margin:0 0 .8rem;font:400 clamp(.95rem,1.1vw,1.05rem)/1.6 var(--serif);color:#d9d9e0}
+.fx-card .fx-em{color:#fff;font-style:italic}
+.fx-ph{margin:0;overflow:hidden;padding:.5rem}
+.fx-ph img{display:block;width:100%;height:auto;border-radius:18px}
+.fx-lg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.1fr) minmax(0,.8fr);gap:1.6rem;align-items:center;position:relative}
+.fx-mid{display:flex;flex-direction:column;gap:1rem}
+.fx-cock img{aspect-ratio:736/1308;object-fit:cover;max-height:72vh}
+.fx-helmph{background:rgba(255,255,255,.1)}
+.fx-helmph img{aspect-ratio:736/920;object-fit:cover}
+.fx-sfi{display:grid;place-items:center;min-height:auto;padding-bottom:2rem}
+.fx-sfcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.6rem;align-items:center;max-width:64rem}
+.fx-sfcard img{display:block;width:100%;height:auto;border-radius:16px}
+.fx-sfcard h3{font-size:clamp(2rem,4vw,3.4rem)}
+.fx-mann li em{display:block;margin-top:.3rem;font-style:italic;color:var(--y);opacity:.9}
+.fx-sfann li{grid-template-columns:1fr}
+.fx-n44{font:900 clamp(6rem,15vw,12rem)/.8 var(--sans);color:var(--y);letter-spacing:-.04em;text-shadow:0 0 60px rgba(255,212,0,.35)}
+.fx-helm{position:absolute;right:0;top:-1rem;width:clamp(7rem,15vw,13rem);height:auto;border-radius:18px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6));mix-blend-mode:lighten}
+.fx-titles{margin-top:2rem}
+.fx-titles p{margin:0 0 .7rem;font:italic 400 1.3rem var(--serif)}
+.fx-titles ol{display:flex;flex-wrap:wrap;gap:.6rem;margin:0;padding:0;list-style:none}
+.fx-titles li{display:flex;flex-direction:column;padding:.6rem .95rem;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:400 .8rem var(--serif);color:#c9c9d2}
+.fx-titles li b{font:900 1.25rem var(--sans);color:#fff}
+.fx-sf{display:flex;align-items:center}
+.fx-wide{margin:0;width:100%;padding:.6rem;overflow:hidden}
+.fx-wide>img{display:block;width:100%;height:auto;border-radius:18px}
+.fx-cap{position:absolute;left:clamp(1rem,3vw,2.4rem);right:clamp(1rem,3vw,2.4rem);bottom:clamp(1rem,3vw,2.4rem);display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.6rem;padding:1.1rem 1.4rem;border-radius:18px;background:linear-gradient(150deg,rgba(10,10,14,.55),rgba(10,10,14,.35))}
+.fx-cap .fx-kick{grid-column:1/-1;margin:0}
+.fx-cap b{font:900 clamp(2rem,5vw,4rem)/1 var(--sans)}
+.fx-cap span:last-child{font:400 clamp(.9rem,1.1vw,1.02rem)/1.55 var(--serif);color:#e4e4ea;align-self:center}
+.fx-meet{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:2rem;align-items:center}
+.fx-mann li{opacity:.75;color:#e6e6ec;padding:0;display:grid;grid-template-columns:5.2rem 1fr;gap:.2rem .9rem;align-items:start;font-family:var(--serif);font-style:normal;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:.6rem;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.fx-mann li::before{content:none}
+.fx-mann li img{grid-row:span 2;width:100%;height:auto;border-radius:10px}
+.fx-mann li b{font:900 .92rem var(--sans);text-transform:uppercase;color:var(--y);letter-spacing:.02em}
+.fx-sec.m .fx-tip{font:italic 400 .98rem var(--serif);color:#c9c9d2}
+.fx-sec.m.fx-ex .fx-board{padding:0;border-radius:18px;overflow:visible;background:#f3ece0}
+.fx-ex[data-ex="sf26"] .fx-board{background:#ead8b6}
+.fx-sec.m.fx-ex .fx-mk{background:var(--fr);font-family:var(--sans);font-weight:900;font-size:.75rem;box-shadow:0 0 0 3px rgba(200,16,46,.25)}
+.fx-reveal{display:grid;place-items:end center;padding:0;min-height:120vh;overflow:hidden}
+.fx-rvimg{position:absolute;inset:0;overflow:hidden}
+.fx-rvimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.12 - var(--rv,0)*.12))}
+.fx-rvimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,10,.85),rgba(6,6,10,0) 22%,rgba(6,6,10,0) 60%,rgba(6,6,10,.9))}
+.fx-revcap{position:relative;margin:0 1rem 10vh;padding:1.2rem 1.6rem;max-width:44rem;text-align:center}
+.fx-big{margin:0;font:italic 400 clamp(1.3rem,2.6vw,2.2rem)/1.25 var(--serif)}
+.fx-end{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.fx-colo{max-width:56rem}
+.fx-by{font-style:italic;color:#fff!important}
+.fx-cols2{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:1rem}
+.fx-cols2 h4{margin:0 0 .5rem;font:700 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--y)}
+.fx-cols2 ul{margin:0;padding:0;list-style:none;font:400 .92rem/1.7 var(--serif);color:#d9d9e0}
+.fx-foot{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+.fx-btn{padding:.75rem 1.3rem;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:italic 400 1rem var(--serif);cursor:pointer}
+.fx-btn:hover{background:rgba(255,255,255,.16)}
+/* responsive */
+@media (max-width:860px){
+  .fx-enzo-g{grid-template-columns:1fr 1fr;grid-template-areas:"notes notes" "big big" "sm side"}
+  .fx-pin{grid-template-columns:1fr;grid-template-rows:auto auto auto auto;grid-template-areas:"h" "b" "a" "t";align-content:start;padding:4.2rem 1rem 1rem;gap:.7rem}
+  .fx-ann{display:grid;grid-template-columns:1fr 1fr;gap:.5rem .8rem}
+  .fx-ann li{margin:0;padding-left:1.8rem;font-size:.8rem;line-height:1.35}
+  .fx-ann li::before{width:1.25rem;height:1.25rem;font-size:.75rem}
+  .fx-ann li b{font-size:.95rem}
+  .fx-mann{grid-template-columns:1fr}
+  .fx-mann li{grid-template-columns:3.4rem 1fr;padding:.45rem}
+  .fx-lg{grid-template-columns:1fr}
+  .fx-cock img{max-height:none}
+  .fx-sfcard{grid-template-columns:1fr}
+  .fx-sfann li{font-size:.78rem}
+  .fx-meet{grid-template-columns:1fr}
+  .fx-cap{position:static;grid-template-columns:1fr;margin-top:.6rem}
+  .fx-cols2{grid-template-columns:1fr}
+  .fx-mirror{display:none}
+  .fx-ttl{display:none}
+}
+@media (max-width:480px){.fx-back span+span{display:none}.fx-ann{grid-template-columns:1fr}.fx-ann li{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.fx-rv{opacity:1;transform:none}.fx-modern i{animation:none}}
+
+@media (max-width:760px){.fx-gl{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
+.fx-mann.fx-sfann li{display:block;padding:.7rem .9rem}
+.fx-mann.fx-sfann li b{display:block;margin-bottom:.2rem}
+@media (max-width:860px){.fx-mann.fx-sfann li{padding:.45rem .6rem;font-size:.76rem;line-height:1.35}.fx-mann.fx-sfann li em{display:inline;margin:0 0 0 .2rem}.fx-mann.fx-sfann li b{display:inline;margin-right:.3rem}}

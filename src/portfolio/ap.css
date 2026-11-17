@@ -1,0 +1,59 @@
+
+/* ===== À propos : chemin astral vers l'horizon Dawn Studio ===== */
+#ap{--hy:57vh;position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+#ap.gr{cursor:grab}#ap.dr{cursor:grabbing}
+#apCv{position:absolute;inset:0;width:100%;height:100%;opacity:1;transition:none}
+.ap-intro{position:absolute;left:0;right:0;bottom:var(--ib,40vh);display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:0 1rem;pointer-events:none;transition:opacity .5s,transform .5s}
+.ap-intro.off{opacity:0;transform:translateY(-18px)}
+.ap-eye{margin:0;font:italic 400 clamp(.95rem,1.3vw,1.15rem) var(--serif);color:var(--dim);opacity:0;animation:apin 1s 1.6s both}
+.t.ap-title{font-size:clamp(1.9rem,min(6vw,9vh),5.2rem);line-height:.95;max-width:12ch}
+@keyframes apin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ap-hint{position:absolute;left:0;right:0;top:calc(var(--hy) + 7vmin);margin:0;display:flex;flex-direction:column;align-items:center;gap:.4rem;font:italic 400 clamp(.9rem,1.2vw,1.05rem) var(--serif);color:var(--ice);pointer-events:none;opacity:0;animation:apin 1s 3.2s both;transition:opacity .4s}
+.ap-hint i{font-style:normal;animation:apb 1.8s ease-in-out infinite}
+@keyframes apb{50%{transform:translateY(6px)}}
+.ap-hint .m{display:none}
+@media (hover:none){.ap-hint .d{display:none}.ap-hint .m{display:inline}}
+.ap-hint.off{opacity:0!important}
+.ap-card{position:absolute;top:45%;width:min(27rem,34vw);box-sizing:border-box;padding:1.35rem 1.6rem 1.5rem;border:1px solid rgba(201,244,248,.16);border-radius:22px;
+  background:linear-gradient(160deg,rgba(139,92,246,.16),rgba(8,8,14,.62) 58%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.5);
+  translate:0 -50%;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .55s,visibility .55s,transform .55s;user-select:text;-webkit-user-select:text}
+.ap-card.on{opacity:1;visibility:visible;transform:none}
+.ap-card[data-pos=r]{right:max(4.8rem,7vw)}
+.ap-card[data-pos=l]{left:max(4.8rem,7vw)}
+.ap-n{margin:0 0 .5rem;font:italic 400 .95rem var(--serif);color:#b9a2ff}
+.ap-n b{font:900 .8rem var(--sans);letter-spacing:.08em;color:var(--glow);margin-right:.35rem}
+.ap-card h3{margin:0 0 .8rem;font:900 clamp(1.35rem,2.1vw,1.95rem)/1.02 var(--sans);letter-spacing:-.01em;text-transform:uppercase;color:var(--ink)}
+.ap-card p{margin:0;font:400 clamp(.92rem,1.05vw,1.02rem)/1.62 var(--serif);color:#cfcfd8}
+.ap-card .ap-n{color:#b9a2ff}
+.ap-links{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;margin-top:1rem!important}
+.ap-links a{display:inline-block;padding:.55rem 1rem;border:1px solid rgba(201,244,248,.35);border-radius:999px;color:var(--ice);font:italic 400 1rem var(--serif);text-decoration:none;transition:background .3s,border-color .3s}
+.ap-links a:hover{background:rgba(201,244,248,.08);border-color:var(--ice)}
+.ap-end{position:absolute;left:0;right:0;top:calc(var(--hy) + 4vmin);display:flex;flex-direction:column;align-items:center;gap:1rem;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .8s,visibility .8s,transform .8s}
+.ap-end.on{opacity:1;visibility:visible;transform:none}
+.ap-brand{margin:0;font:900 clamp(1.3rem,3vw,2.4rem)/1 var(--sans);letter-spacing:.42em;padding-left:.42em;color:var(--ice);text-shadow:0 0 24px rgba(201,244,248,.35)}
+#apBack{padding:.5rem 1rem;border:0;background:none;color:var(--dim);font:italic 400 1rem var(--serif);cursor:pointer}
+#apBack:hover{color:var(--ink)}
+.ap-rail{position:absolute;right:1.5rem;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:.35rem;z-index:2}
+.ap-rail button{position:relative;width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer}
+.ap-rail button::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--dim);transition:transform .3s,background .3s,box-shadow .3s}
+.ap-rail button[aria-current]::before{background:var(--ice);transform:scale(1.5);box-shadow:0 0 10px var(--ice)}
+.ap-rail button:last-child::before{background:var(--glow)}
+@media (max-width:760px){
+  .ap-card{left:1rem!important;right:1rem!important;width:auto;top:auto;bottom:4.7rem;translate:none;padding:1rem 1.15rem 1.1rem;border-radius:18px}
+  .ap-card h3{font-size:1.25rem;margin-bottom:.55rem}
+  .ap-card p{font-size:.86rem;line-height:1.5}
+  .ap-n{font-size:.85rem;margin-bottom:.35rem}
+  .ap-rail{right:.55rem;top:30%}
+  .ap-links a{font-size:.92rem;padding:.45rem .85rem}
+}
+@media (max-height:540px){
+  .ap-card{width:min(25rem,44vw);padding:.85rem 1.1rem;top:52%}
+  .ap-card h3{font-size:1.1rem;margin-bottom:.4rem}
+  .ap-card p{font-size:.78rem;line-height:1.42}
+  .ap-n{margin-bottom:.25rem;font-size:.8rem}
+  .ap-links{flex-direction:row;flex-wrap:wrap;margin-top:.5rem!important}
+  .ap-links a{font-size:.8rem;padding:.35rem .7rem}
+  .ap-intro{gap:.4rem}.ap-eye{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ap-eye,.ap-hint{opacity:1}}
