@@ -176,7 +176,7 @@ function openLC(el){
   const r=from.getBoundingClientRect();oc={x:r.left+r.width/2,y:r.top+r.height/2,r:Math.min(r.width,r.height)/2};
   const R=Math.hypot(Math.max(oc.x,innerWidth-oc.x),Math.max(oc.y,innerHeight-oc.y))+24;
   lc.hidden=false;lcs.scrollTop=0;if(nv)nv.pause();if(from===orb)orb.classList.add('go');
-  const bl=q('#lcClose span+span');if(bl)bl.textContent=from===orb?'Direction artistique':'Nouveauté';
+  const bl=q('#lcClose span+span');if(bl)bl.textContent=from===orb?'Direction artistique':(from.closest&&from.closest('#s-win')?'Win Project':'Nouveauté');
   mainEl.inert=true;navEl.inert=true;
   if(RM){lc.style.clipPath='none'}
   else{
@@ -236,7 +236,7 @@ if(nv){
   nv.addEventListener('play',nvSync);nv.addEventListener('pause',nvSync);nv.addEventListener('volumechange',nvSync);
   nv.addEventListener('click',()=>nvSize(!nvBig));
 }
-window.nwVidRun=nvRun;window.nwVidBig=()=>nvBig;window.nwVidSmall=()=>nvSize(false);
+window.lcOpenFrom=el=>openLC(el);window.nwVidRun=nvRun;window.nwVidBig=()=>nvBig;window.nwVidSmall=()=>nvSize(false);
 
 /* ---------- Bulle de cristal : suit le curseur / le doigt, grandit avec le mouvement ---------- */
 const O={x:0,y:0,vx:0,vy:0,s:1,vs:0,a:0,str:0,init:false,armed:false,p0:null,hov:false,prev:''};

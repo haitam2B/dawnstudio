@@ -136,7 +136,7 @@ function openF44(el){
   if(open)return;open=true;fonts();from=(el&&el.nodeType===1)?el:orb;
   const r=from.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))+24;
   box.hidden=false;fxs.scrollTop=0;if(from===orb)orb.classList.add('go');window.nwVidRun&&window.nwVidRun(false);
-  const lbl=from===orb?'Direction artistique':'Nouveauté';q('#fxClose span+span').textContent=lbl;q('#fxClose2').textContent='← '+lbl;
+  const lbl=from===orb?'Direction artistique':(from.closest&&from.closest('#s-win')?'Win Project':'Nouveauté');q('#fxClose span+span').textContent=lbl;q('#fxClose2').textContent='← '+lbl;
   q('main').inert=true;q('nav').inert=true;
   if(!io){io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:fxs,threshold:.12});qa('.fx-rv',box).forEach(el=>io.observe(el))}
   onScroll();
