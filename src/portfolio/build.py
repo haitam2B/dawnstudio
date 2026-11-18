@@ -51,6 +51,23 @@ s=once(s,'Cliquez sur Dawn Studio pour voir les travaux.','Cliquez sur Dawn Stud
 # 2g. fluidité : DPR du canvas d'accueil plafonné
 s=once(s,'devicePixelRatio||1,2),m={x:-1e3,y:-1e3}','devicePixelRatio||1,1.5),m={x:-1e3,y:-1e3}')
 
+# 2h. référencement et aperçus de lien
+s=once(s,'<title>Studio — Portfolio</title>','''<title>Dawn Studio — Direction artistique & design graphique</title>
+<meta name="description" content="Dawn Studio, le portfolio de Haïtam Bensassi : direction artistique, identités visuelles, affiches et design sportif. Projets LCSB et Ferrari F44.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%239d6bff' stroke-width='4'/%3E%3Cpath d='M7 43h50' stroke='%23c9f4f8' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dawn Studio">
+<meta property="og:title" content="Dawn Studio — Direction artistique & design graphique">
+<meta property="og:description" content="Le portfolio de Haïtam Bensassi : identités visuelles, affiches, design sportif et projets de direction artistique.">
+<meta property="og:url" content="https://studiodawn.netlify.app/">
+<meta property="og:image" content="https://studiodawn.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">''')
+
 # 3. fenêtre du projet + three.js embarqué (évalué à la première ouverture)
 three=rd(THREE)
 assert '</script' not in three.lower()
