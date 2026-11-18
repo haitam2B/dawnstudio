@@ -16,9 +16,10 @@ async function createKit(o){
   const renderer=new T.WebGLRenderer({canvas:o.canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(root.devicePixelRatio||1,1.75));renderer.outputEncoding=T.sRGBEncoding;renderer.setClearColor(0,0);
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(o.fov||26,1,.1,60);
-  scene.add(new T.HemisphereLight(0xffffff,0x40282a,.75));
-  const key=new T.DirectionalLight(0xfff0dc,.9);key.position.set(2.2,3,4.5);scene.add(key);
-  const rim=new T.DirectionalLight(0xff9a7a,.55);rim.position.set(-3,1.2,-3.5);scene.add(rim);
+  const Lg=Object.assign({sky:0xffffff,ground:0x40282a,key:0xfff0dc,rim:0xff9a7a},o.light||{});   // teintes de lumière réglables (LCSB : chaudes, ASPTT : marines)
+  scene.add(new T.HemisphereLight(Lg.sky,Lg.ground,.75));
+  const key=new T.DirectionalLight(Lg.key,.9);key.position.set(2.2,3,4.5);scene.add(key);
+  const rim=new T.DirectionalLight(Lg.rim,.55);rim.position.set(-3,1.2,-3.5);scene.add(rim);
   const mkTex=im=>{const t=new T.Texture(im);t.encoding=T.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.needsUpdate=true;return t};
   const tf=mkTex(fi),tb=mkTex(bi);
   const mat=(t,side,col,em)=>new T.MeshStandardMaterial({map:t,side,alphaTest:.5,roughness:.92,metalness:0,color:col,emissive:0xffffff,emissiveMap:t,emissiveIntensity:em});
@@ -30,8 +31,8 @@ async function createKit(o){
       if(!(IN[a]|IN[b]|IN[c]|IN[d]))continue;if(s>0)idx.push(a,c,b,b,c,d);else idx.push(a,b,c,b,d,c)}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g}
   const gF=shell(1),gB=shell(-1),group=new T.Group();
-  group.add(new T.Mesh(gF,mat(tf,T.FrontSide,0xffffff,.42)),new T.Mesh(gF,mat(tf,T.BackSide,0x2a2a2a,0)),
-            new T.Mesh(gB,mat(tb,T.FrontSide,0xffffff,.42)),new T.Mesh(gB,mat(tb,T.BackSide,0x2a2a2a,0)));
+  group.add(new T.Mesh(gF,mat(tf,T.FrontSide,0xffffff,.42)),new T.Mesh(gF,mat(tf,T.BackSide,o.backTint||0x2a2a2a,0)),
+            new T.Mesh(gB,mat(tb,T.FrontSide,0xffffff,.42)),new T.Mesh(gB,mat(tb,T.BackSide,o.backTint||0x2a2a2a,0)));
   scene.add(group);
 
   /* points d'ancrage : (x,y) en pixels du cadre commun -> position 3D + normale */
@@ -84,9 +85,9 @@ async function createLogos(o){
   renderer.setPixelRatio(Math.min(root.devicePixelRatio||1,1.75));renderer.setClearColor(0,0);
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,60);
   const mk=im=>{const t=new T.Texture(im);t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.minFilter=T.LinearMipmapLinearFilter;t.needsUpdate=true;return t};
-  const U={uOld:{value:mk(io)},uNew:{value:mk(inw)},uP:{value:0},uPx:{value:new T.Vector2(.5,.5)}};
+  const U={uOld:{value:mk(io)},uNew:{value:mk(inw)},uP:{value:0},uPx:{value:new T.Vector2(.5,.5)},uEdge:{value:new T.Vector3(...(o.edge||[1,.74,.38]))}};
   const vs='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
-  const fs=`precision highp float;uniform sampler2D uOld,uNew;uniform float uP,uShade,uDelay,uSoft;varying vec2 vUv;
+  const fs=`precision highp float;uniform sampler2D uOld,uNew;uniform vec3 uEdge;uniform float uP,uShade,uDelay,uSoft;varying vec2 vUv;
     float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
     void main(){
@@ -95,13 +96,13 @@ async function createLogos(o){
       float m=smoothstep(t-.09,t+.09,uP*1.45-.22);
       vec4 c=mix(a,b,m);
       float edge=smoothstep(.0,.12,m)*(1.-smoothstep(.12,.4,m));
-      vec3 col=c.rgb*(1.-.62*uShade)+edge*vec3(1.,.74,.38)*.45;
+      vec3 col=c.rgb*(1.-.62*uShade)+edge*uEdge*.45;
       if(uSoft>.5){if(c.a<.01)discard;gl_FragColor=vec4(col,c.a);}
       else{if(c.a<.5)discard;gl_FragColor=vec4(col,1.);}}`;
   const group=new T.Group(),S=2.5,layers=[];
   for(let i=0;i<N;i++){
     const k=i/(N-1),soft=(i===0||i===N-1),m=new T.ShaderMaterial({vertexShader:vs,fragmentShader:fs,
-      uniforms:{uOld:U.uOld,uNew:U.uNew,uP:U.uP,uShade:{value:1-k},uDelay:{value:(k-.5)*.14},uSoft:{value:soft?1:0}},side:T.DoubleSide,transparent:soft,depthWrite:!soft});
+      uniforms:{uOld:U.uOld,uNew:U.uNew,uEdge:U.uEdge,uP:U.uP,uShade:{value:1-k},uDelay:{value:(k-.5)*.14},uSoft:{value:soft?1:0}},side:T.DoubleSide,transparent:soft,depthWrite:!soft});
     const mesh=new T.Mesh(new T.PlaneGeometry(S,S),m);group.add(mesh);layers.push(mesh)}
   scene.add(group);
   const st={p:0,sp:0,w:1,h:1,tx:0,ty:0,cx:0,cy:0};

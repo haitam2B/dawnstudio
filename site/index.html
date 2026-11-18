@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Dawn Studio — Direction artistique & design graphique</title>
-<meta name="description" content="Dawn Studio, le portfolio de Haïtam Bensassi : direction artistique, identités visuelles, affiches et design sportif. Projets LCSB et Ferrari F44.">
+<meta name="description" content="Dawn Studio, le portfolio de Haïtam Bensassi : direction artistique, identités visuelles, affiches et design sportif. Projets ASPTT La Ciotat, LCSB et Ferrari F44.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%239d6bff' stroke-width='4'/%3E%3Cpath d='M7 43h50' stroke='%23c9f4f8' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -77,10 +77,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--glow);outline-offse
 /* ===== Direction artistique : bulle de cristal (projet LCSB) ===== */
 html{overflow:hidden}.scene{overflow:hidden}
 #s-direction{touch-action:none}
-:is(#orb,#orb2){--od:clamp(118px,21vmin,210px);position:absolute;left:0;top:0;width:var(--od);height:var(--od);margin:calc(var(--od)/-2) 0 0 calc(var(--od)/-2);padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;z-index:2;will-change:transform;-webkit-tap-highlight-color:transparent;touch-action:none;opacity:0;transition:opacity .6s}
-#s-direction.on :is(#orb,#orb2){opacity:1}
-:is(#orb,#orb2).go{opacity:0;transition:opacity .4s .3s}
-:is(#orb,#orb2):focus-visible{outline:2px solid var(--ice);outline-offset:10px}
+:is(#orb,#orb2,#orb3){--od:clamp(118px,21vmin,210px);position:absolute;left:0;top:0;width:var(--od);height:var(--od);margin:calc(var(--od)/-2) 0 0 calc(var(--od)/-2);padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;z-index:2;will-change:transform;-webkit-tap-highlight-color:transparent;touch-action:none;opacity:0;transition:opacity .6s}
+#s-direction.on :is(#orb,#orb2,#orb3){opacity:1}
+:is(#orb,#orb2,#orb3).go{opacity:0;transition:opacity .4s .3s}
+:is(#orb,#orb2,#orb3):focus-visible{outline:2px solid var(--ice);outline-offset:10px}
 .o-glass{position:absolute;inset:0;border-radius:50%;transform:rotate(var(--a,0rad)) scale(var(--sx,1),var(--sy,1));
   background:
     radial-gradient(circle at 50% 50%,rgba(201,244,248,.06) 0,rgba(201,244,248,.05) 50%,rgba(201,244,248,.16) 80%,rgba(255,255,255,.30) 100%),
@@ -101,16 +101,16 @@ html{overflow:hidden}.scene{overflow:hidden}
 .o-spec{position:absolute;left:17%;top:9%;width:36%;height:21%;border-radius:50%;background:radial-gradient(ellipse at 40% 40%,rgba(255,255,255,.88),rgba(255,255,255,0) 72%);transform:rotate(-26deg);filter:blur(1px);opacity:.85;pointer-events:none}
 .o-spec.b{left:62%;top:70%;width:20%;height:11%;opacity:.45;transform:rotate(-26deg)}
 .o-tag{position:absolute;left:50%;top:100%;white-space:nowrap;pointer-events:none;font:italic 400 .95rem var(--serif);color:var(--ice);opacity:0;transition:opacity .3s;text-shadow:0 0 12px #000,0 0 3px #000;transform:translate(-50%,.55rem) scale(calc(1 / var(--s,1)));transform-origin:50% 0}
-:is(#orb,#orb2).hov .o-tag{opacity:.95}
-:is(#orb,#orb2) .o-tag{opacity:calc(.35 + var(--near,0) * .6)}
+:is(#orb,#orb2,#orb3).hov .o-tag{opacity:.95}
+:is(#orb,#orb2,#orb3) .o-tag{opacity:calc(.35 + var(--near,0) * .6)}
 .o-orbit{position:absolute;left:-42%;top:31%;width:184%;height:38%;border-radius:50%;pointer-events:none;transform:rotate(-16deg);
   border:1.5px solid rgba(201,244,248,.55);box-shadow:0 0 14px rgba(139,92,246,.55),inset 0 0 10px rgba(139,92,246,.35)}
 .o-orbit::after{content:"";position:absolute;inset:7%;border-radius:50%;border:1px solid rgba(169,139,255,.35)}
 .o-orbit.bk{clip-path:inset(0 0 50% 0);opacity:.45}
 .o-orbit.fr{clip-path:inset(50% 0 0 0);opacity:calc(.7 + var(--near,0) * .3)}
 .o-moon{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 35%,#fff,#c9f4f8 45%,#8b5cf6);box-shadow:0 0 10px rgba(201,244,248,.9),0 0 22px rgba(139,92,246,.7);transform:translate(var(--mx,0px),var(--my,0px)) scale(var(--ms,1));z-index:var(--mz,3)}
-:is(#orb,#orb2)::before{content:"";position:absolute;inset:-35%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(168,15,36,calc(.10 + var(--near,0)*.16)) 30%,rgba(139,92,246,calc(.08 + var(--near,0)*.12)) 52%,rgba(139,92,246,0) 70%)}
-@media (hover:none){:is(#orb,#orb2) .o-tag{opacity:.8}}
+:is(#orb,#orb2,#orb3)::before{content:"";position:absolute;inset:-35%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(168,15,36,calc(.10 + var(--near,0)*.16)) 30%,rgba(139,92,246,calc(.08 + var(--near,0)*.12)) 52%,rgba(139,92,246,0) 70%)}
+@media (hover:none){:is(#orb,#orb2,#orb3) .o-tag{opacity:.8}}
 
 /* ===== Projet : fenêtre « liquid glass » ===== */
 #lc{--cream:#f3e9d6;--gold:#c4a15a;--red:#a80f24;--mont:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;--slab:"Roboto Slab","Rockwell","Bookman Old Style",Georgia,serif;position:fixed;inset:0;z-index:12;background:#0a0709;color:var(--cream);font:400 1rem/1.6 var(--mont);overflow:hidden}
@@ -300,7 +300,7 @@ html{overflow:hidden}.scene{overflow:hidden}
 @media (max-width:480px){.nw-thumb{width:4.9rem}.nw-card{border-radius:24px}.nw-meta{font-size:.76rem}}
 @media (max-height:540px){#s-nouveaute .t{font-size:clamp(2rem,17vh,4.4rem)}#s-nouveaute .sub{bottom:.8rem;width:min(92vw,62ch);font-size:.85rem;line-height:1.4}.nw{gap:.7rem}.nw-meta,.nw-go{display:none}.nw-thumb{width:4.2rem}.nw-name{font-size:1.7rem}}
 @media (prefers-reduced-motion:reduce){.nw-card{opacity:1;transform:none}}
-@media (max-height:540px){:is(#orb,#orb2){--od:clamp(78px,26vh,130px)}:is(#orb,#orb2) .o-tag{display:none}}
+@media (max-height:540px){:is(#orb,#orb2,#orb3){--od:clamp(78px,26vh,130px)}:is(#orb,#orb2,#orb3) .o-tag{display:none}}
 
 /* ===== Nouveauté : teaser vidéo ===== */
 .nw-row{display:flex;align-items:center;justify-content:center;gap:clamp(1.2rem,3vw,2.6rem)}
@@ -773,6 +773,235 @@ body.warp #s-accueil .sub{opacity:0!important;transition:opacity .5s}
 .fx-mann.fx-sfann li{display:block;padding:.7rem .9rem}
 .fx-mann.fx-sfann li b{display:block;margin-bottom:.2rem}
 @media (max-width:860px){.fx-mann.fx-sfann li{padding:.45rem .6rem;font-size:.76rem;line-height:1.35}.fx-mann.fx-sfann li em{display:inline;margin:0 0 0 .2rem}.fx-mann.fx-sfann li b{display:inline;margin-right:.3rem}}
+/* ===== ASPTT La Ciotat : planète de cristal + page projet (fictif et conceptuel), ambiance littoral bleuté ===== */
+#orb3{--od:clamp(110px,19vmin,190px)}
+#orb3 .o-glass{background:
+    radial-gradient(circle at 50% 50%,rgba(201,244,248,.07) 0,rgba(201,244,248,.05) 50%,rgba(201,244,248,.18) 80%,rgba(255,255,255,.32) 100%),
+    radial-gradient(circle at 72% 90%,rgba(230,188,105,.46),rgba(230,188,105,0) 46%),
+    radial-gradient(circle at 24% 80%,rgba(0,108,193,.62),rgba(0,108,193,0) 58%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.36),inset 0 -12px 26px rgba(0,108,193,.4),inset 0 14px 26px rgba(255,255,255,.18),inset 0 0 40px rgba(159,224,245,.2),0 18px 50px rgba(0,0,0,.55),0 0 70px rgba(0,150,230,.32)}
+#orb3::before{background:radial-gradient(circle,rgba(0,150,230,calc(.12 + var(--near,0)*.18)) 30%,rgba(85,199,232,calc(.06 + var(--near,0)*.1)) 52%,rgba(85,199,232,0) 70%)}
+#orb3 .o-ring text{fill:#dff4fb}
+#orb3 .o-crest{position:absolute;left:50%;top:45%;width:44%;height:auto;translate:-50% -50%;filter:drop-shadow(0 4px 8px rgba(0,20,50,.5))}
+#orb3 .o-wave{position:absolute;inset:0;width:100%;height:100%}
+#orb3 .o-pal{bottom:11%}
+#orb3 .o-orbit{border-color:rgba(159,224,245,.6);box-shadow:0 0 14px rgba(0,150,230,.6),inset 0 0 10px rgba(0,150,230,.35);transform:rotate(-8deg)}
+#orb3 .o-orbit::after{border-color:rgba(230,188,105,.38)}
+#orb3 .o-moon{background:radial-gradient(circle at 35% 35%,#fff,#9fe0f5 45%,#006cc1);box-shadow:0 0 10px rgba(159,224,245,.95),0 0 22px rgba(0,150,230,.75)}
+
+/* ---------- fenêtre du projet ---------- */
+#ct{--cream:#eaf6fb;--gold:#e6bc69;--azure:#0a78c8;--cy:#7fd3f0;--navy:#075591;
+  --mont:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --slab:"Barlow Condensed","DejaVu Sans Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;
+  position:fixed;inset:0;z-index:12;background:#031321;color:var(--cream);font:400 1rem/1.6 var(--mont);overflow:hidden}
+#ct[hidden]{display:none}
+#ct *,#ct *::before,#ct *::after{box-sizing:border-box}
+#ct button{font:inherit;color:inherit}
+#ct button:focus-visible,#ct a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#ct canvas{position:absolute;inset:0;width:100%;height:100%;opacity:1;transition:none;display:block}
+#ct img{display:block;max-width:100%}
+
+/* fond : aube sur la mer, rayons, reflets sur l'eau */
+.ct-bg{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#0d3f6b 0%,#08294a 36%,#041b33 70%,#031321 100%)}
+.ct-bg i{position:absolute;border-radius:50%;filter:blur(64px);will-change:transform}
+.ct-bg .b1{width:56vmax;height:56vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle at 40% 40%,#1b92e6,rgba(10,120,200,0) 68%);opacity:.8;animation:ctf1 30s ease-in-out infinite alternate}
+.ct-bg .b2{width:48vmax;height:48vmax;right:-20vmax;top:12vh;background:radial-gradient(circle,#4cc9e6,rgba(76,201,230,0) 66%);opacity:.36;animation:ctf2 36s ease-in-out infinite alternate}
+.ct-bg .b3{width:64vmax;height:64vmax;left:4vw;bottom:-38vmax;background:radial-gradient(circle,#0b5aa0,rgba(7,70,130,0) 70%);opacity:.95;animation:ctf3 40s ease-in-out infinite alternate}
+.ct-bg .b4{width:34vmax;height:34vmax;left:52vw;top:-14vmax;background:radial-gradient(circle,rgba(255,207,150,.62),rgba(255,190,130,0) 68%);opacity:.55;animation:ctf2 32s ease-in-out infinite alternate-reverse}
+@keyframes ctf1{to{transform:translate3d(14vmax,10vmax,0) scale(1.12)}}
+@keyframes ctf2{to{transform:translate3d(-12vmax,8vmax,0) scale(.92)}}
+@keyframes ctf3{to{transform:translate3d(10vmax,-8vmax,0) scale(1.1)}}
+.ct-bg .ray{border-radius:0;filter:none;top:-14%;width:15vmax;height:132%;background:linear-gradient(180deg,rgba(196,238,255,.24),rgba(196,238,255,.05) 55%,rgba(196,238,255,0));-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%,#000 62%,transparent);mask-image:linear-gradient(90deg,transparent,#000 38%,#000 62%,transparent);transform-origin:50% 0;opacity:.8}
+.ct-bg .r1{left:10%;rotate:-16deg;animation:ctr 15s ease-in-out infinite alternate}
+.ct-bg .r2{left:42%;width:9vmax;rotate:-12deg;animation:ctr 20s ease-in-out -7s infinite alternate}
+.ct-bg .r3{left:72%;width:12vmax;rotate:-19deg;animation:ctr 24s ease-in-out -12s infinite alternate}
+@keyframes ctr{from{transform:rotate(-3.5deg);opacity:.5}to{transform:rotate(4deg);opacity:.95}}
+.ct-bg .cs{inset:0;width:auto;height:auto;border-radius:0;filter:none;opacity:.24;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0075 .0105' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .62 0 0 0 0 .9 0 0 0 0 1 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0 .18 1 .18 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  background-size:640px 640px;animation:ctc1 70s linear infinite}
+.ct-bg .c2{opacity:.13;background-size:980px 980px;animation:ctc2 110s linear infinite}
+@keyframes ctc1{to{background-position:640px 320px}}
+@keyframes ctc2{to{background-position:-980px 490px}}
+.ct-bg .deep{inset:0;width:auto;height:auto;border-radius:0;filter:none;background:linear-gradient(180deg,rgba(2,12,24,0),rgba(2,12,24,.78));opacity:calc(var(--p,0) * .85)}
+.ct-bg .gr{inset:0;width:auto;height:auto;border-radius:0;filter:none;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* verre bleuté */
+#ct .glass{position:relative;isolation:isolate;border-radius:28px;
+  background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 42%,rgba(255,255,255,.1)),rgba(6,40,70,.42);
+  -webkit-backdrop-filter:blur(26px) saturate(175%);backdrop-filter:blur(26px) saturate(175%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(0,18,38,.5),inset 0 0 0 1px rgba(190,236,255,.1),0 24px 50px -14px rgba(0,10,28,.65),0 2px 6px rgba(0,10,28,.3)}
+#ct .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(120% 60% at 18% -12%,rgba(255,255,255,.32),rgba(255,255,255,0) 56%),radial-gradient(80% 50% at 100% 110%,rgba(127,211,240,.2),rgba(127,211,240,0) 60%)}
+
+.ct-top{position:absolute;z-index:6;left:max(.8rem,env(safe-area-inset-left,0px));right:max(.8rem,env(safe-area-inset-right,0px));top:max(.7rem,env(safe-area-inset-top,0px));display:flex;align-items:center;gap:.7rem;padding:.45rem .5rem;border-radius:999px;max-width:1240px;margin:0 auto}
+.ct-back,.ct-x{display:inline-flex;align-items:center;gap:.5rem;height:2.4rem;padding:0 1rem;border:0;border-radius:999px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);cursor:pointer;font:600 .74rem/1 var(--mont);letter-spacing:.14em;text-transform:uppercase;transition:background .25s}
+.ct-back:hover,.ct-x:hover{background:rgba(255,255,255,.18)}
+.ct-x{width:2.4rem;padding:0;justify-content:center;font-size:1.4rem;letter-spacing:0;font-weight:400}
+.ct-ttl{flex:1;margin:0;text-align:center;font:500 .66rem/1.2 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-prog{position:absolute;left:1.6rem;right:1.6rem;bottom:2px;height:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;pointer-events:none}
+.ct-prog b{display:block;height:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--cy),var(--gold),#fff)}
+
+.ct-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(127,211,240,.5) transparent}
+.ct-wrap{width:min(1180px,calc(100% - 2.4rem));margin:0 auto}
+.ct-sec{position:relative;padding:clamp(3rem,8vh,5.5rem) 0}
+.ct-eyebrow{margin:0 0 1rem;font:500 .74rem/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--cy)}
+.ct-h{margin:0 0 1.1rem;font:800 clamp(2.7rem,6.6vw,5.6rem)/.94 var(--slab);letter-spacing:0;color:var(--cream);text-shadow:0 2px 26px rgba(0,12,30,.4)}
+.ct-h .g{color:var(--gold)}
+.ct-h .a{color:#c9dff0}
+.ct-sub{margin:0 0 1.6rem;font:600 clamp(.8rem,1.5vw,1rem)/1.4 var(--mont);letter-spacing:.24em;text-transform:uppercase;color:rgba(234,246,251,.86)}
+.ct-p{margin:0 0 1.2rem;font:400 1rem/1.75 var(--mont);color:rgba(234,246,251,.9)}
+.ct-lead{font-weight:700;color:#fff}
+.ct-fine{margin:.6rem 0 0;font:400 .76rem/1.6 var(--mont);color:rgba(234,246,251,.6)}
+.ct-card{padding:1.4rem 1.6rem;max-width:62ch}
+.ct-card .ct-p{margin:0}
+.ct-cue{margin:2rem 0 0;font:500 .7rem/1.5 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:rgba(234,246,251,.62)}
+.ct-hint{margin:0 0 .4rem;font:italic 400 .86rem/1.5 var(--serif);color:rgba(234,246,251,.66)}
+.ct-rev{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.ct-rev.in{opacity:1;transform:none}
+
+/* intro : aube, horizon, vagues et gouttes d'eau */
+.ct-intro{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:6rem 0 clamp(7.5rem,20vh,12rem)}
+.ct-intro .ct-h{font-size:clamp(3.4rem,11.2vw,9rem);line-height:.84;text-transform:uppercase;margin-bottom:1.3rem}
+.ct-intro::before{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;pointer-events:none;background:radial-gradient(75% 90% at 50% 100%,rgba(255,200,145,.36),rgba(255,170,120,.13) 45%,rgba(255,170,120,0) 72%)}
+.ct-badge{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.6rem;padding:.55rem 1rem .55rem .85rem;border-radius:999px;background:rgba(230,188,105,.13);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(230,188,105,.6),0 8px 24px rgba(0,10,30,.35);font:500 .68rem/1.25 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f7deaa}
+.ct-badge i{flex:none;width:.55rem;height:.55rem;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(230,188,105,.6);animation:ctp 2.4s ease-out infinite}
+@keyframes ctp{70%,100%{box-shadow:0 0 0 .6rem rgba(230,188,105,0)}}
+.ct-drops{position:absolute;right:max(1rem,4vw);top:46%;width:min(30vw,380px);aspect-ratio:1;translate:0 -50%;pointer-events:none}
+.ct-drops i{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.8),rgba(255,255,255,0) 28%),radial-gradient(circle at 50% 56%,var(--c),rgba(0,12,30,.3) 82%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),inset 0 -16px 34px rgba(0,20,50,.42),inset 0 12px 26px rgba(255,255,255,.24),0 34px 60px rgba(0,10,28,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:ctd 9s ease-in-out infinite alternate}
+.ct-drops i:nth-child(1){--c:#0a78c8;width:60%;height:60%;left:8%;top:2%}
+.ct-drops i:nth-child(2){--c:#e6bc69;width:34%;height:34%;right:0;top:48%;animation-delay:-3s;animation-duration:11s}
+.ct-drops i:nth-child(3){--c:#075591;width:30%;height:30%;left:24%;bottom:0;animation-delay:-6s;animation-duration:8s}
+.ct-drops i:nth-child(4){--c:#9fe0f5;width:15%;height:15%;right:14%;top:12%;animation-delay:-4s;animation-duration:7s}
+@keyframes ctd{to{transform:translate3d(0,-16px,0) scale(1.04)}}
+.ct-sea{position:absolute;left:0;right:0;bottom:0;height:clamp(90px,19vh,200px);overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 45%,transparent 100%)}
+.ct-sea.up{height:clamp(80px,14vh,150px);top:0;bottom:auto;transform:scaleY(-1)}
+.ct-sea i{position:absolute;left:0;bottom:0;width:200%;height:100%;background-repeat:repeat-x;background-size:50% 100%;background-position:0 100%;will-change:transform}
+.ct-sea .w1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath d='M0 72Q180 22 360 72T720 72T1080 72T1440 72V160H0Z' fill='%23006cc1' fill-opacity='.5'/%3E%3C/svg%3E");animation:ctw 26s linear infinite;opacity:.9}
+.ct-sea .w2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath d='M0 88Q180 44 360 88T720 88T1080 88T1440 88V160H0Z' fill='%2355c7e8' fill-opacity='.3'/%3E%3Cpath d='M0 88Q180 44 360 88T720 88T1080 88T1440 88' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='2'/%3E%3C/svg%3E");animation:ctw 19s linear infinite reverse}
+.ct-sea .w3{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath d='M0 104Q180 66 360 104T720 104T1080 104T1440 104V160H0Z' fill='%23ffffff' fill-opacity='.12'/%3E%3Cpath d='M0 104Q180 66 360 104T720 104T1080 104T1440 104' fill='none' stroke='%23e6bc69' stroke-opacity='.5' stroke-width='1.6'/%3E%3C/svg%3E");animation:ctw 33s linear infinite}
+@keyframes ctw{to{transform:translate3d(-50%,0,0)}}
+
+/* histoire */
+.ct-hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.4rem,4vw,4rem);align-items:start;margin-top:1.6rem}
+.ct-tl{position:relative;display:flex;flex-direction:column;gap:1rem;padding-left:1.8rem}
+.ct-tl::before{content:"";position:absolute;left:.55rem;top:.4rem;bottom:8.5rem;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--cy),rgba(127,211,240,.1))}
+.ct-ev{padding:1.15rem 1.4rem 1.25rem;border-radius:24px}
+.ct-ev::after{content:"";position:absolute;left:-1.62rem;top:1.5rem;width:.8rem;height:.8rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#7fd3f0 55%,#0a78c8);box-shadow:0 0 0 4px rgba(127,211,240,.18),0 0 16px rgba(127,211,240,.6)}
+.ct-ev time{display:block;margin-bottom:.45rem;font:500 .74rem/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--cy)}
+.ct-ev p{margin:0;font:500 1.12rem/1.5 var(--mont);color:#fff}
+.ct-note{margin:.6rem 0 0;color:rgba(234,246,251,.74)}
+.ct-src{list-style:none;margin:.2rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.ct-src a{display:inline-block;padding:.45rem .85rem;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font:500 .7rem/1.2 var(--mono);letter-spacing:.05em;color:var(--cream);text-decoration:none;transition:background .25s,box-shadow .25s}
+.ct-src a:hover{background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 1px rgba(127,211,240,.7)}
+.ct-photo{--mx:50%;--my:50%;--rx:0deg;--ry:0deg;margin:0;padding:.6rem .6rem .9rem;border-radius:32px;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .35s ease-out}
+.ct-photo img{width:100%;height:auto;aspect-ratio:701/590;object-fit:cover;border-radius:24px;box-shadow:0 12px 30px rgba(0,10,28,.5)}
+.ct-photo figcaption{padding:.8rem .6rem 0;font:italic 400 .9rem/1.4 var(--serif);color:rgba(234,246,251,.8)}
+.ct-photo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(280px circle at var(--mx) var(--my),rgba(255,255,255,.26),rgba(255,255,255,0) 62%)}
+.ct-photo:hover::after{opacity:1}
+.ct-photo.ct-rev.in{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry))}
+
+/* écusson en 3D, ancien -> nouveau au défilement */
+.ct-logo{position:relative;height:320vh}
+.ct-pin{position:sticky;top:0;height:100vh;height:100svh;width:min(1240px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(1.2rem,4vw,4rem);align-items:center;padding:5rem max(1.2rem,3vw) 2.4rem}
+.ct-logo-stage{position:relative;aspect-ratio:1/1;width:min(100%,66vh);margin:0 auto;border-radius:38px;overflow:hidden}
+.ct-logo-stage::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(60% 40% at 50% 108%,rgba(127,211,240,.3),rgba(127,211,240,0) 70%),radial-gradient(50% 30% at 50% -6%,rgba(255,214,160,.2),rgba(255,214,160,0) 70%)}
+.ct-lf{position:absolute;inset:6%;width:88%!important;height:88%;object-fit:contain;opacity:0}
+.ct-caps{position:relative;min-height:14rem}
+.ct-caps .cap{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(16px);transition:opacity .55s,transform .55s;pointer-events:none}
+.ct-caps .cap.on{opacity:1;transform:none}
+.ct-caps h3{margin:0 0 .8rem;color:var(--cream);font:800 clamp(2.2rem,4.4vw,3.6rem)/.95 var(--slab);text-transform:uppercase}
+.ct-caps .cap.n h3{color:var(--gold)}
+.ct-rail{position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);display:flex;align-items:center;gap:.9rem;font:500 .66rem/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:rgba(234,246,251,.7);padding:.7rem 1.1rem;border-radius:999px;white-space:nowrap}
+.ct-rail i{position:relative;display:block;width:clamp(80px,16vw,180px);height:2px;background:rgba(255,255,255,.18);border-radius:2px;overflow:visible}
+.ct-rail b{position:absolute;left:0;top:0;height:100%;width:var(--q,0%);background:linear-gradient(90deg,var(--azure),var(--gold));border-radius:2px}
+.ct-rail b::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.22),0 2px 10px rgba(0,10,28,.5)}
+.ct-rail span.on{color:var(--cream)}
+
+/* palette */
+.ct-sw{list-style:none;margin:0 0 1.2rem;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.ct-sw li{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;border-radius:24px}
+.ct-sw i{flex:none;width:3.2rem;height:3.2rem;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 2px 6px rgba(255,255,255,.2),0 8px 18px rgba(0,10,28,.4)}
+.ct-sw b{display:block;font:700 .74rem/1.25 var(--mont);letter-spacing:.14em;text-transform:uppercase}
+.ct-sw span{display:block;margin-top:.3rem;font:500 .78rem/1 var(--mono);letter-spacing:.1em;color:var(--gold)}
+
+/* maillot 3D */
+.ct-kit .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:1fr 1fr;grid-template-areas:"head stage" "more stage";column-gap:clamp(1.4rem,4vw,4.5rem);row-gap:0}
+.ct-kit-head{grid-area:head;align-self:end}
+.ct-kit-more{grid-area:more;align-self:start}
+.ct-kit-stage{grid-area:stage;align-self:center;position:relative;height:min(84vh,800px);min-height:480px;border-radius:40px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#ct .ct-kit-stage{background:radial-gradient(70% 52% at 50% 42%,rgba(206,240,255,.34),rgba(206,240,255,0) 72%),linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 42%,rgba(255,255,255,.1)),rgba(6,40,70,.42)}
+.ct-kit-stage.dr{cursor:grabbing}
+.ct-kit-stage::after{content:"";position:absolute;left:50%;bottom:3%;width:62%;height:7%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,10,28,.55),rgba(0,10,28,0));pointer-events:none;filter:blur(4px)}
+.ct-kit-stage canvas{z-index:0}
+.ct-flat{position:absolute;left:50%;top:50%;height:80%;width:auto;transform:translate(-50%,-50%);pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 30px rgba(0,10,28,.55))}
+.ct-flip{position:absolute;left:50%;bottom:1rem;translate:-50% 0;padding:.6rem 1.1rem;border:0;border-radius:999px;background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);cursor:pointer;font:600 .7rem/1 var(--mont);letter-spacing:.2em;text-transform:uppercase;z-index:3}
+.ct-chips{list-style:none;margin:1.4rem 0 1.2rem;padding:0;display:flex;flex-wrap:wrap;gap:.55rem}
+.ct-chip{display:inline-flex;align-items:center;gap:.55rem;padding:.5rem .85rem .5rem .6rem;border:0;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);cursor:pointer;font:600 .7rem/1.1 var(--mont);letter-spacing:.1em;text-transform:uppercase;transition:background .25s,box-shadow .25s}
+.ct-chip b{display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;padding:0 .3rem;border-radius:999px;background:rgba(230,188,105,.22);color:var(--gold);font:700 .68rem/1 var(--mont);letter-spacing:.04em}
+.ct-chip:hover,.ct-chip.on{background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 1px rgba(230,188,105,.75)}
+#ct .hs i{box-shadow:0 0 0 2.5px rgba(2,22,42,.78),0 0 0 4px rgba(255,255,255,.6),0 2px 12px rgba(0,10,28,.6)}
+#ct .hs-line{background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(230,188,105,.95))}
+#ct .hs-card p{color:rgba(234,246,251,.92)}
+#ct .hs-card h4{font-family:var(--slab);font-size:1.15rem;letter-spacing:.02em}
+
+/* notes, avertissement */
+.ct-notes{list-style:none;margin:1.6rem 0 1.4rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.ct-notes li{padding:1.2rem 1.3rem 1.3rem;border-radius:26px}
+.ct-notes b{display:block;margin-bottom:.5rem;font:700 .8rem/1.35 var(--mont);letter-spacing:.05em}
+.ct-notes b::first-line{color:var(--gold)}
+.ct-notes span{display:block;font:400 .86rem/1.62 var(--mont);color:rgba(234,246,251,.88)}
+.ct-disc{margin:0 0 1.4rem;padding:1.3rem 1.5rem 1.4rem 1.6rem;border-radius:26px;background:linear-gradient(145deg,rgba(230,188,105,.16),rgba(255,255,255,.04) 50%,rgba(255,255,255,.08)),rgba(6,40,70,.5)!important}
+.ct-disc b{display:block;margin-bottom:.5rem;font:500 .74rem/1.3 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.ct-disc p{margin:0;font:400 .9rem/1.65 var(--mont);color:rgba(234,246,251,.9)}
+.ct-foot{position:relative;padding:3rem 0 clamp(7rem,16vh,10rem);text-align:center}
+.ct-foot .ct-wrap{position:relative;z-index:1;border-top:1px solid rgba(127,211,240,.4);padding-top:1.4rem}
+.ct-foot p{margin:0 0 .4rem;font:italic 400 .92rem/1.5 var(--serif);color:rgba(234,246,251,.84)}
+.ct-foot .ct-fine{font-style:normal}
+.ct-foot .ct-sea{top:auto;bottom:0;transform:none}
+.ct-foot button{margin:1rem .3rem 0;padding:.7rem 1.2rem;border:0;border-radius:999px;background:rgba(255,255,255,.11);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);cursor:pointer;font:600 .7rem/1 var(--mont);letter-spacing:.2em;text-transform:uppercase}
+
+@media (max-width:860px){
+  .ct-ttl{display:none}.ct-top{justify-content:space-between}
+  .ct-intro{padding-top:5.4rem}
+  .ct-drops{display:none}
+  .ct-hgrid{grid-template-columns:1fr}
+  .ct-pin{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:1.2rem;padding-top:4.6rem}
+  .ct-logo-stage{width:min(100%,44vh)}
+  .ct-caps{min-height:13.5rem}
+  .ct-rail{bottom:.8rem}
+  .ct-sw{grid-template-columns:1fr 1fr}
+  .ct-kit .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"head" "stage" "more";row-gap:1.1rem}
+  .ct-kit-head{align-self:auto}.ct-kit-more{align-self:auto}
+  .ct-kit .ct-h{font-size:clamp(2.4rem,11vw,3.4rem);margin-bottom:.8rem}
+  .ct-kit-stage{height:min(62vh,560px);min-height:400px;border-radius:32px}
+  .ct-chips{margin-top:.2rem}
+  .ct-notes{grid-template-columns:1fr}
+  .hs-card{top:auto!important;bottom:10px;left:10px!important;width:calc(100% - 20px);transform:none!important}
+  .hs-line{display:none}
+}
+@media (max-width:520px){.ct-sw{grid-template-columns:1fr}.ct-back span+span{display:none}.ct-back{padding:0 .9rem}.ct-badge{font-size:.62rem}}
+@media (prefers-reduced-motion:reduce){.ct-rev{opacity:1;transform:none}.ct-sea i,.ct-bg .cs,.ct-bg i{animation:none!important}}
+
+/* ---------- Nouveauté : carte ASPTT, dernier projet publié ---------- */
+.nw-ct{background:linear-gradient(135deg,rgba(0,108,193,.5),rgba(7,85,145,.16) 48%,rgba(230,188,105,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,18,38,.5),0 26px 70px rgba(0,120,210,.32)}
+.scene.on .nw-ct:hover,.scene.on .nw-ct:focus-visible{box-shadow:inset 0 1px 0 rgba(255,255,255,.44),inset 0 -1px 0 rgba(0,18,38,.5),0 30px 80px rgba(0,140,230,.46)}
+.nw-ct .nw-lbl i{background:#e6bc69;box-shadow:0 0 0 0 rgba(230,188,105,.6)}
+.nw-th3 img.a{left:0;height:96%;transform:rotate(-6deg);transform-origin:50% 90%}
+.nw-th3 svg.b{position:absolute;right:-6%;bottom:0;height:64%;width:auto;filter:drop-shadow(0 8px 12px rgba(0,10,28,.6));animation:nwf 6s ease-in-out -3s infinite}
+.nw-f44 .nw-lbl{color:var(--dim)}
+.nw-f44 .nw-lbl i{animation:none;background:#ffd400;opacity:.55}
+@media (max-width:760px){.nw-cards .nw-th3{width:4.4rem}}
+
+/* ===== Nouveauté : trois cartes ===== */
+#s-nouveaute .sub{display:none}
+.nw-cards{gap:clamp(.55rem,1.3vh,.9rem)}
+.nw-cards .nw-card:not(.nw-ct){padding:.55rem 1.2rem .55rem .85rem;border-radius:22px;gap:1rem}
+.nw-cards .nw-card:not(.nw-ct) .nw-meta,.nw-cards .nw-card:not(.nw-ct) .nw-go{display:none}
+.nw-cards .nw-card:not(.nw-ct) .nw-name{font-size:clamp(1.7rem,3.1vw,2.3rem)}
+.nw-cards .nw-card:not(.nw-ct) .nw-thumb{width:clamp(4.2rem,7.4vw,5.6rem)}
+.nw-cards .nw-card:not(.nw-ct) .nw-th2{width:clamp(4.6rem,8vw,6rem)}
+@media (max-height:820px){.nw-cards .nw-ct .nw-meta,.nw-cards .nw-ct .nw-go{display:none}.nw-cards .nw-ct{padding-top:.6rem;padding-bottom:.6rem}}
+@media (max-width:760px){.nw-cards .nw-card:not(.nw-ct){padding:.5rem .9rem .5rem .7rem}.nw-cards .nw-card:not(.nw-ct) .nw-name{font-size:1.4rem}}
 
 /* ===== Win Project : catalogue en liquid glass ===== */
 #s-win{display:block}
@@ -914,7 +1143,7 @@ body.warp #s-accueil .sub{opacity:0!important;transition:opacity .5s}
 
   <section class="scene" id="s-direction">
     <h2 class="t l">DIRECTION ARTISTIQUE</h2>
-    <p class="sub">Choisir l’image, le ton et la forme d’un projet, du logo à l’affiche. Deux planètes de cristal flottent dans ce ciel : approchez-vous, puis cliquez pour ouvrir un projet.</p>
+    <p class="sub">Choisir l’image, le ton et la forme d’un projet, du logo à l’affiche. Trois planètes de cristal flottent dans ce ciel : approchez-vous, puis cliquez pour ouvrir un projet.</p>
     <button id="orb" type="button" aria-label="Ouvrir le projet LCSB, refonte d’identité">
       <span class="o-orbit bk" aria-hidden="true"></span>
       <span class="o-glass"></span>
@@ -948,6 +1177,20 @@ body.warp #s-accueil .sub{opacity:0!important;transition:opacity .5s}
       <span class="o-tag">F44 · approchez, puis cliquez</span>
     </button>
 
+    <button id="orb3" class="orb3" type="button" aria-label="Ouvrir le projet ASPTT La Ciotat, refonte fictive d’écusson et de maillot">
+      <span class="o-orbit bk" aria-hidden="true"></span>
+      <span class="o-glass"></span>
+      <span class="o-hints" aria-hidden="true">
+        <svg class="o-ring" viewBox="-100 -100 200 200"><defs><path id="oc3" d="M0,-80a80,80 0 1,1 -.01,0"/></defs><text><textPath href="#oc3">ASPTT LA CIOTAT · PROJET FICTIF ET CONCEPTUEL · </textPath></text></svg>
+        <svg class="o-crest" viewBox="0 0 225 293"><use href="#ctCrest"/></svg>
+        <svg class="o-wave" viewBox="-100 -100 200 200"><path d="M-70,60 C-52,48 -38,72 -20,60 S12,48 30,60 S58,72 72,58" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/><path d="M-62,74 C-46,64 -32,84 -14,74 S16,64 32,74 S54,84 66,72" fill="none" stroke="#9fe0f5" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></svg>
+        <span class="o-pal"><u style="background:#006cc1"></u><u style="background:#101720"></u><u style="background:#e6bc69"></u></span>
+      </span>
+      <span class="o-spec"></span><span class="o-spec b"></span>
+      <span class="o-orbit fr" aria-hidden="true"></span><span class="o-moon" aria-hidden="true"></span>
+      <span class="o-tag">ASPTT · approchez, puis cliquez</span>
+    </button>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ctCrest" viewBox="686 166 225 293"><path fill-rule="nonzero" fill="rgb(90.194702%, 73.724365%, 41.175842%)" fill-opacity="1" d="M 798.5 167.9375 C 841.726562 167.9375 880.011719 177.820312 909.652344 193.875 L 909.652344 316.140625 C 909.652344 374.183594 870.128906 418.644531 798.5 458.164062 C 726.871094 418.644531 687.351562 374.183594 687.351562 316.140625 L 687.351562 193.875 C 716.988281 177.820312 755.273438 167.9375 798.5 167.9375 Z M 798.5 167.9375 "/><path fill-rule="nonzero" fill="rgb(2.745056%, 33.332825%, 55.293274%)" fill-opacity="1" d="M 798.5 174.113281 C 839.253906 174.113281 876.304688 182.757812 903.476562 197.578125 L 903.476562 316.140625 C 903.476562 371.714844 865.191406 413.703125 798.5 450.753906 C 731.808594 413.703125 693.523438 371.714844 693.523438 316.140625 L 693.523438 197.578125 C 720.695312 182.757812 757.746094 174.113281 798.5 174.113281 Z M 798.5 174.113281 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 748.085938 192.394531 L 751.066406 192.394531 L 751.066406 201.542969 L 756.296875 201.542969 L 756.296875 203.753906 L 748.085938 203.753906 Z M 748.085938 192.394531 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 766.570312 201.683594 L 761.914062 201.683594 L 761.171875 203.753906 L 758.175781 203.753906 L 762.460938 192.394531 L 766.011719 192.394531 L 770.292969 203.753906 L 767.296875 203.753906 Z M 762.652344 199.574219 L 765.816406 199.574219 L 764.242188 195.058594 Z M 762.652344 199.574219 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 789.25 203.128906 C 788.699219 203.40625 788.125 203.621094 787.535156 203.761719 C 786.941406 203.902344 786.316406 203.972656 785.679688 203.972656 C 783.75 203.972656 782.226562 203.445312 781.101562 202.390625 C 779.980469 201.328125 779.414062 199.894531 779.414062 198.089844 C 779.414062 196.265625 779.980469 194.832031 781.101562 193.773438 C 782.226562 192.71875 783.75 192.191406 785.679688 192.191406 C 786.316406 192.191406 786.941406 192.261719 787.535156 192.402344 C 788.125 192.542969 788.699219 192.753906 789.25 193.03125 L 789.25 195.386719 C 788.691406 195.011719 788.144531 194.742188 787.609375 194.570312 C 787.074219 194.394531 786.511719 194.3125 785.917969 194.3125 C 784.851562 194.3125 784.015625 194.648438 783.410156 195.316406 C 782.800781 195.984375 782.496094 196.910156 782.496094 198.089844 C 782.496094 199.257812 782.800781 200.179688 783.410156 200.847656 C 784.015625 201.515625 784.851562 201.851562 785.917969 201.851562 C 786.511719 201.851562 787.074219 201.765625 787.609375 201.59375 C 788.144531 201.417969 788.691406 201.148438 789.25 200.777344 Z M 789.25 203.128906 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 793.085938 192.394531 L 796.066406 192.394531 L 796.066406 203.753906 L 793.085938 203.753906 Z M 793.085938 192.394531 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 805.628906 194.3125 C 804.71875 194.3125 804.019531 194.640625 803.519531 195.300781 C 803.015625 195.960938 802.765625 196.882812 802.765625 198.089844 C 802.765625 199.277344 803.015625 200.203125 803.519531 200.859375 C 804.019531 201.523438 804.71875 201.851562 805.628906 201.851562 C 806.539062 201.851562 807.246094 201.523438 807.75 200.859375 C 808.25 200.203125 808.503906 199.277344 808.503906 198.089844 C 808.503906 196.882812 808.25 195.960938 807.75 195.300781 C 807.246094 194.640625 806.539062 194.3125 805.628906 194.3125 Z M 805.628906 192.191406 C 807.484375 192.191406 808.941406 192.710938 809.992188 193.753906 C 811.042969 194.800781 811.570312 196.242188 811.570312 198.089844 C 811.570312 199.921875 811.042969 201.363281 809.992188 202.410156 C 808.941406 203.453125 807.484375 203.972656 805.628906 203.972656 C 803.773438 203.972656 802.320312 203.453125 801.265625 202.410156 C 800.210938 201.363281 799.691406 199.921875 799.691406 198.089844 C 799.691406 196.242188 800.210938 194.800781 801.265625 193.753906 C 802.320312 192.710938 803.773438 192.191406 805.628906 192.191406 Z M 805.628906 192.191406 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 813.816406 192.394531 L 824.460938 192.394531 L 824.460938 194.605469 L 820.632812 194.605469 L 820.632812 203.753906 L 817.648438 203.753906 L 817.648438 194.605469 L 813.816406 194.605469 Z M 813.816406 192.394531 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 834.394531 201.683594 L 829.730469 201.683594 L 828.988281 203.753906 L 825.996094 203.753906 L 830.28125 192.394531 L 833.832031 192.394531 L 838.117188 203.753906 L 835.113281 203.753906 Z M 830.46875 199.574219 L 833.632812 199.574219 L 832.0625 195.058594 Z M 830.46875 199.574219 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 839.640625 192.394531 L 850.285156 192.394531 L 850.285156 194.605469 L 846.460938 194.605469 L 846.460938 203.753906 L 843.472656 203.753906 L 843.472656 194.605469 L 839.640625 194.605469 Z M 839.640625 192.394531 "/><path fill-rule="nonzero" fill="rgb(90.194702%, 73.724365%, 41.175842%)" fill-opacity="1" d="M 748.039062 245.398438 L 737.070312 245.398438 L 735.328125 251.917969 L 728.285156 251.917969 L 738.363281 216.105469 L 746.722656 216.105469 L 756.800781 251.917969 L 749.738281 251.917969 Z M 738.808594 238.753906 L 746.257812 238.753906 L 742.550781 224.5 Z M 738.808594 238.753906 "/><path fill-rule="nonzero" fill="rgb(90.194702%, 73.724365%, 41.175842%)" fill-opacity="1" d="M 781.023438 217.230469 L 781.023438 224.8125 C 779.542969 223.933594 778.089844 223.269531 776.664062 222.820312 C 775.242188 222.375 773.898438 222.152344 772.628906 222.152344 C 770.957031 222.152344 769.714844 222.453125 768.910156 223.066406 C 768.109375 223.667969 767.710938 224.613281 767.710938 225.894531 C 767.710938 226.851562 767.980469 227.597656 768.519531 228.132812 C 769.058594 228.671875 770.042969 229.128906 771.472656 229.515625 L 774.449219 230.308594 C 777.484375 231.105469 779.632812 232.320312 780.902344 233.953125 C 782.175781 235.582031 782.804688 237.902344 782.804688 240.90625 C 782.804688 244.855469 781.917969 247.796875 780.144531 249.726562 C 778.371094 251.648438 775.660156 252.613281 772 252.613281 C 770.273438 252.613281 768.546875 252.402344 766.808594 251.964844 C 765.078125 251.535156 763.335938 250.898438 761.597656 250.046875 L 761.597656 242.25 C 763.335938 243.46875 765.019531 244.382812 766.632812 245 C 768.257812 245.617188 769.820312 245.925781 771.332031 245.925781 C 772.855469 245.925781 774.027344 245.582031 774.84375 244.914062 C 775.660156 244.246094 776.070312 243.28125 776.070312 242.03125 C 776.070312 240.914062 775.792969 240.050781 775.234375 239.449219 C 774.679688 238.835938 773.574219 238.296875 771.914062 237.8125 L 769.207031 237.023438 C 766.492188 236.257812 764.503906 235.027344 763.246094 233.351562 C 761.984375 231.671875 761.351562 229.414062 761.351562 226.5625 C 761.351562 223 762.234375 220.253906 763.984375 218.335938 C 765.738281 216.417969 768.25 215.453125 771.515625 215.453125 C 773.011719 215.453125 774.550781 215.601562 776.128906 215.898438 C 777.703125 216.195312 779.339844 216.636719 781.023438 217.230469 Z M 781.023438 217.230469 "/><path fill-rule="nonzero" fill="rgb(90.194702%, 73.724365%, 41.175842%)" fill-opacity="1" d="M 790.679688 216.105469 L 802.3125 216.105469 C 805.78125 216.105469 808.4375 217.113281 810.289062 219.140625 C 812.136719 221.160156 813.0625 224.042969 813.0625 227.785156 C 813.0625 231.542969 812.136719 234.4375 810.289062 236.457031 C 808.4375 238.484375 805.78125 239.492188 802.3125 239.492188 L 797.703125 239.492188 L 797.703125 251.917969 L 790.679688 251.917969 Z M 797.703125 222.792969 L 797.703125 232.804688 L 801.566406 232.804688 C 802.929688 232.804688 803.980469 232.367188 804.71875 231.492188 C 805.464844 230.621094 805.832031 229.386719 805.832031 227.785156 C 805.832031 226.191406 805.464844 224.957031 804.71875 224.09375 C 803.980469 223.230469 802.929688 222.792969 801.566406 222.792969 Z M 797.703125 222.792969 "/><path fill-rule="nonzero" fill="rgb(90.194702%, 73.724365%, 41.175842%)" fill-opacity="1" d="M 816.480469 216.105469 L 841.53125 216.105469 L 841.53125 223.082031 L 832.527344 223.082031 L 832.527344 251.917969 L 825.507812 251.917969 L 825.507812 223.082031 L 816.480469 223.082031 Z M 816.480469 216.105469 "/><path fill-rule="nonzero" fill="rgb(90.194702%, 73.724365%, 41.175842%)" fill-opacity="1" d="M 843.640625 216.105469 L 868.695312 216.105469 L 868.695312 223.082031 L 859.683594 223.082031 L 859.683594 251.917969 L 852.667969 251.917969 L 852.667969 223.082031 L 843.640625 223.082031 Z M 843.640625 216.105469 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 762.5 265.261719 L 768.300781 265.261719 L 768.300781 267.113281 L 764.652344 267.113281 L 764.652344 268.882812 L 768.082031 268.882812 L 768.082031 270.734375 L 764.652344 270.734375 L 764.652344 274.765625 L 762.5 274.765625 Z M 762.5 265.261719 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 775.113281 266.863281 C 774.457031 266.863281 773.949219 267.136719 773.585938 267.691406 C 773.21875 268.246094 773.042969 269.023438 773.042969 270.019531 C 773.042969 271.019531 773.21875 271.792969 773.585938 272.347656 C 773.949219 272.902344 774.457031 273.179688 775.113281 273.179688 C 775.769531 273.179688 776.277344 272.902344 776.636719 272.347656 C 776.996094 271.792969 777.183594 271.019531 777.183594 270.019531 C 777.183594 269.023438 776.996094 268.246094 776.636719 267.691406 C 776.277344 267.136719 775.769531 266.863281 775.113281 266.863281 Z M 775.113281 265.085938 C 776.449219 265.085938 777.5 265.523438 778.257812 266.398438 C 779.015625 267.273438 779.394531 268.484375 779.394531 270.019531 C 779.394531 271.558594 779.015625 272.765625 778.257812 273.640625 C 777.5 274.515625 776.449219 274.953125 775.113281 274.953125 C 773.773438 274.953125 772.726562 274.515625 771.960938 273.640625 C 771.203125 272.765625 770.820312 271.558594 770.820312 270.019531 C 770.820312 268.484375 771.203125 267.273438 771.960938 266.398438 C 772.726562 265.523438 773.773438 265.085938 775.113281 265.085938 Z M 775.113281 265.085938 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 785.816406 266.863281 C 785.160156 266.863281 784.652344 267.136719 784.292969 267.691406 C 783.929688 268.246094 783.75 269.023438 783.75 270.019531 C 783.75 271.019531 783.929688 271.792969 784.292969 272.347656 C 784.652344 272.902344 785.160156 273.179688 785.816406 273.179688 C 786.472656 273.179688 786.980469 272.902344 787.347656 272.347656 C 787.707031 271.792969 787.886719 271.019531 787.886719 270.019531 C 787.886719 269.023438 787.707031 268.246094 787.347656 267.691406 C 786.980469 267.136719 786.472656 266.863281 785.816406 266.863281 Z M 785.816406 265.085938 C 787.152344 265.085938 788.203125 265.523438 788.960938 266.398438 C 789.71875 267.273438 790.097656 268.484375 790.097656 270.019531 C 790.097656 271.558594 789.71875 272.765625 788.960938 273.640625 C 788.203125 274.515625 787.152344 274.953125 785.816406 274.953125 C 784.476562 274.953125 783.429688 274.515625 782.671875 273.640625 C 781.910156 272.765625 781.53125 271.558594 781.53125 270.019531 C 781.53125 268.484375 781.910156 267.273438 782.671875 266.398438 C 783.429688 265.523438 784.476562 265.085938 785.816406 265.085938 Z M 785.816406 265.085938 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 791.722656 265.261719 L 799.402344 265.261719 L 799.402344 267.113281 L 796.640625 267.113281 L 796.640625 274.765625 L 794.484375 274.765625 L 794.484375 267.113281 L 791.722656 267.113281 Z M 791.722656 265.261719 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 804.84375 268.941406 C 805.175781 268.941406 805.433594 268.855469 805.613281 268.683594 C 805.789062 268.515625 805.878906 268.265625 805.878906 267.929688 C 805.878906 267.605469 805.789062 267.355469 805.613281 267.183594 C 805.433594 267.007812 805.175781 266.925781 804.84375 266.925781 L 803.652344 266.925781 L 803.652344 268.941406 Z M 804.914062 273.101562 C 805.351562 273.101562 805.671875 272.992188 805.890625 272.785156 C 806.109375 272.582031 806.21875 272.265625 806.21875 271.847656 C 806.21875 271.429688 806.109375 271.121094 805.890625 270.914062 C 805.671875 270.707031 805.351562 270.605469 804.914062 270.605469 L 803.652344 270.605469 L 803.652344 273.101562 Z M 806.914062 269.679688 C 807.378906 269.832031 807.730469 270.109375 807.988281 270.523438 C 808.238281 270.933594 808.359375 271.441406 808.359375 272.039062 C 808.359375 272.960938 808.089844 273.640625 807.542969 274.09375 C 807.003906 274.542969 806.179688 274.765625 805.066406 274.765625 L 801.503906 274.765625 L 801.503906 265.261719 L 804.726562 265.261719 C 805.882812 265.261719 806.726562 265.460938 807.242188 265.859375 C 807.761719 266.257812 808.019531 266.894531 808.019531 267.773438 C 808.019531 268.238281 807.929688 268.628906 807.738281 268.953125 C 807.550781 269.28125 807.273438 269.519531 806.914062 269.679688 Z M 806.914062 269.679688 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 816.265625 273.035156 L 812.902344 273.035156 L 812.367188 274.765625 L 810.214844 274.765625 L 813.300781 265.261719 L 815.859375 265.261719 L 818.957031 274.765625 L 816.785156 274.765625 Z M 813.4375 271.269531 L 815.71875 271.269531 L 814.589844 267.484375 Z M 813.4375 271.269531 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 821.039062 265.261719 L 823.195312 265.261719 L 823.195312 272.914062 L 826.964844 272.914062 L 826.964844 274.765625 L 821.039062 274.765625 Z M 821.039062 265.261719 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 829.316406 265.261719 L 831.464844 265.261719 L 831.464844 272.914062 L 835.242188 272.914062 L 835.242188 274.765625 L 829.316406 274.765625 Z M 829.316406 265.261719 "/><path fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(90.194702%, 73.724365%, 41.175842%)" stroke-opacity="1" stroke-miterlimit="4" d="M 73.125801 103.125174 L 73.125801 83.250783 C 73.125801 77.550358 76.574997 73.875802 81.226904 73.875802 C 85.800528 73.875802 88.500106 77.324998 88.051757 80.999554 C 87.522754 84.602944 85.05091 86.925339 82.199511 86.624069 C 79.874743 86.398708 78.823854 84.750021 79.272202 83.023051 C 79.499934 82.123983 80.102476 81.447902 80.852095 81.073093 " transform="matrix(1.64667, 0, 0, 1.64667, 675, 162.99937)"/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 720.695312 358.128906 L 720.695312 313.667969 L 730.574219 313.667969 L 730.574219 321.078125 L 739.21875 321.078125 L 739.21875 313.667969 L 749.101562 313.667969 L 749.101562 321.078125 L 757.746094 321.078125 L 757.746094 313.667969 L 767.625 313.667969 L 767.625 335.898438 L 776.269531 335.898438 L 776.269531 329.726562 L 784.914062 329.726562 L 784.914062 335.898438 L 793.558594 335.898438 L 793.558594 329.726562 L 803.441406 329.726562 L 803.441406 335.898438 L 812.085938 335.898438 L 812.085938 329.726562 L 820.730469 329.726562 L 820.730469 335.898438 L 829.375 335.898438 L 829.375 313.667969 L 839.253906 313.667969 L 839.253906 321.078125 L 847.898438 321.078125 L 847.898438 313.667969 L 857.78125 313.667969 L 857.78125 321.078125 L 866.425781 321.078125 L 866.425781 313.667969 L 876.304688 313.667969 L 876.304688 358.128906 L 871.367188 371.714844 L 860.25 371.714844 L 860.25 364.304688 C 860.25 360.601562 857.78125 356.894531 854.074219 356.894531 C 850.371094 356.894531 847.898438 360.601562 847.898438 364.304688 L 847.898438 371.714844 L 812.085938 371.714844 L 812.085938 360.601562 C 812.085938 351.953125 805.910156 345.78125 798.5 345.78125 C 791.089844 345.78125 784.914062 351.953125 784.914062 360.601562 L 784.914062 371.714844 L 749.101562 371.714844 L 749.101562 364.304688 C 749.101562 360.601562 746.628906 356.894531 742.925781 356.894531 C 739.21875 356.894531 736.75 360.601562 736.75 364.304688 L 736.75 371.714844 L 725.636719 371.714844 Z M 720.695312 358.128906 "/><path fill-rule="nonzero" fill="rgb(2.745056%, 33.332825%, 55.293274%)" fill-opacity="1" d="M 739.835938 344.542969 L 739.835938 338.371094 C 739.835938 334.253906 746.011719 334.253906 746.011719 338.371094 L 746.011719 344.542969 Z M 850.988281 344.542969 L 850.988281 338.371094 C 850.988281 334.253906 857.164062 334.253906 857.164062 338.371094 L 857.164062 344.542969 Z M 850.988281 344.542969 "/><path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 730.574219 380.359375 C 749.101562 373.566406 760.214844 374.679688 777.503906 379.125 C 796.03125 384.308594 805.910156 384.683594 821.964844 380.359375 C 838.019531 376.039062 851.605469 374.925781 866.425781 379.125 L 861.484375 385.300781 C 849.136719 381.96875 839.253906 383.074219 823.199219 387.527344 C 804.675781 392.710938 791.089844 391.230469 775.035156 386.777344 C 761.449219 383.074219 749.101562 380.976562 736.75 386.535156 Z M 730.574219 380.359375 "/><path fill-rule="nonzero" fill="rgb(90.194702%, 73.724365%, 41.175842%)" fill-opacity="1" d="M 760.214844 407.53125 C 773.800781 398.511719 786.148438 396.660156 793.558594 397.648438 L 800.96875 393.699219 L 799.855469 398.511719 C 807.882812 399.875 815.789062 402.589844 821.964844 405.304688 L 833.699219 399.007812 L 830.609375 407.652344 L 834.316406 415.3125 L 821.964844 410 C 813.320312 413.210938 804.675781 415.929688 794.796875 416.914062 L 797.882812 421.113281 L 789.117188 417.410156 C 778 417.410156 768.363281 414.324219 760.214844 407.53125 Z M 760.214844 407.53125 "/><path fill-rule="nonzero" fill="rgb(2.745056%, 33.332825%, 55.293274%)" fill-opacity="1" d="M 771.640625 406.417969 C 771.640625 407.273438 770.953125 407.960938 770.09375 407.960938 C 769.238281 407.960938 768.550781 407.273438 768.550781 406.417969 C 768.550781 405.570312 769.238281 404.875 770.09375 404.875 C 770.953125 404.875 771.640625 405.570312 771.640625 406.417969 Z M 771.640625 406.417969 "/></symbol></svg>
   </section>
 
   <section class="scene" id="s-win">
@@ -989,11 +1232,22 @@ body.warp #s-accueil .sub{opacity:0!important;transition:opacity .5s}
         </div>
       </figure>
       <div class="nw-cards">
-      <button id="nwF44" class="nw-card nw-f44" type="button" aria-label="Ouvrir le projet Ferrari F44 Concept, dernier projet publié">
+      <button id="nwCT" class="nw-card nw-ct" type="button" aria-label="Ouvrir le projet ASPTT La Ciotat, refonte fictive, dernier projet publié">
+        <span class="nw-fx" aria-hidden="true"></span>
+        <span class="nw-thumb nw-th3" aria-hidden="true"><img class="a" alt="" src="asptt/kit_front.webp" width="720" height="883" loading="lazy"><svg class="b" viewBox="0 0 225 293"><use href="#ctCrest"/></svg></span>
+        <span class="nw-txt">
+          <span class="nw-lbl"><i></i>Dernier projet publié</span>
+          <b class="nw-name">ASPTT</b>
+          <em class="nw-sub">La Ciotat · refonte fictive</em>
+          <span class="nw-meta">Projet fictif et conceptuel · écusson · maillot 3D</span>
+          <span class="nw-go">Ouvrir le projet <u>→</u></span>
+        </span>
+      </button>
+      <button id="nwF44" class="nw-card nw-f44" type="button" aria-label="Ouvrir le projet Ferrari F44 Concept, projet précédent">
         <span class="nw-fx" aria-hidden="true"></span>
         <span class="nw-thumb nw-th2" aria-hidden="true"><img alt="" src="f44/f44_render.webp" loading="lazy" width="1536" height="1024"></span>
         <span class="nw-txt">
-          <span class="nw-lbl"><i></i>Dernier projet publié</span>
+          <span class="nw-lbl"><i></i>Projet précédent</span>
           <b class="nw-name">F44</b>
           <em class="nw-sub">Ferrari F44 Concept · pour Lewis Hamilton</em>
           <span class="nw-meta">Carnet de croquis · pièces détachées · liquid glass</span>
@@ -1220,6 +1474,110 @@ body.warp #s-accueil .sub{opacity:0!important;transition:opacity .5s}
     </div>
   </section>
 </div>
+<div id="ct" hidden role="dialog" aria-modal="true" aria-label="Projet ASPTT La Ciotat, refonte fictive d’écusson et de maillot">
+  <div class="ct-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="ray r1"></i><i class="ray r2"></i><i class="ray r3"></i><i class="cs c1"></i><i class="cs c2"></i><i class="deep"></i><i class="gr"></i></div>
+  <header class="ct-top glass">
+    <button class="ct-back" id="ctClose" type="button"><span aria-hidden="true">←</span><span>Direction artistique</span></button>
+    <p class="ct-ttl">ASPTT La Ciotat / Projet fictif et conceptuel</p>
+    <button class="ct-x" id="ctX" type="button" aria-label="Fermer le projet">×</button>
+    <span class="ct-prog" aria-hidden="true"><b id="ctProg"></b></span>
+  </header>
+  <div class="ct-scroll" id="cts" tabindex="-1">
+
+    <section class="ct-sec ct-intro"><div class="ct-drops" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="ct-wrap">
+      <p class="ct-badge ct-rev"><i aria-hidden="true"></i>Projet fictif et conceptuel · Étude indépendante 2026</p>
+      <p class="ct-eyebrow ct-rev">ASPTT La Ciotat / Football</p>
+      <h1 class="ct-h ct-rev"><span class="a">ASPTT</span><br>La Ciotat</h1>
+      <p class="ct-sub ct-rev">Identité visuelle et maillot domicile</p>
+      <div class="glass ct-card ct-rev"><p class="ct-p">Un club du littoral, créé en 2021, qui joue en bleu et noir. Cet exercice de design imagine un écusson allégé qui garde le château, la crosse et la sardine des armoiries ciotadennes, et un maillot domicile dont les deux bandes noires dessinent le sillage d’un bateau qui quitte le port.</p></div>
+      <p class="ct-cue ct-rev">Dawn Studio · Étude indépendante · 2026<br><br>Faites défiler ↓</p>
+    </div>
+    <div class="ct-sea" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i></div></section>
+
+    <section class="ct-sec ct-hist"><div class="ct-wrap">
+      <p class="ct-eyebrow ct-rev">Histoire du club</p>
+      <h2 class="ct-h ct-rev">Un club du <span class="g">littoral</span></h2>
+      <div class="ct-hgrid">
+        <div class="ct-tl">
+          <article class="glass ct-ev ct-rev"><time>Mars 2021</time><p>L’Association Sportive La Ciotat est créée pour enseigner et pratiquer le football.</p></article>
+          <article class="glass ct-ev ct-rev"><time>Juin 2024</time><p>L’association ajoute « ASPTT La Ciotat » à son nom.</p></article>
+          <p class="ct-p ct-note ct-rev">Sur son écusson, les tours et la mer évoquent les armoiries de la ville. Sur le terrain, les joueurs portent le bleu et le noir.</p>
+          <ul class="ct-src ct-rev" role="list">
+            <li><a href="https://fr.ftp.opendatasoft.com/datadila/JO/ASSOCIATIONS/JOAFE/PDF/2021/20210012/JOAFE_PDF_Unitaire_20210012_00174.pdf" target="_blank" rel="noopener noreferrer">JOAFE · création, 2021</a></li>
+            <li><a href="https://fr.ftp.opendatasoft.com/datadila/JO/ASSOCIATIONS/JOAFE/PDF/2024/20240029/JOAFE_PDF_Unitaire_20240029_00234.pdf" target="_blank" rel="noopener noreferrer">JOAFE · nom, 2024</a></li>
+            <li><a href="https://www.destinationlaciotat.com/explorer/le-patrimoine-culturel/une-terre-dhistoire/" target="_blank" rel="noopener noreferrer">Office de tourisme · armoiries</a></li>
+          </ul>
+        </div>
+        <figure class="glass ct-photo ct-rev"><img data-ct="club" alt="Équipe de l’ASPTT La Ciotat en maillots rayés bleus et noirs, deux rangées de joueurs sur un terrain synthétique" width="701" height="590"><figcaption>Les joueurs portent déjà le bleu et le noir.</figcaption></figure>
+      </div>
+    </div></section>
+
+    <section class="ct-logo" id="ctl" aria-label="L’écusson : de l’actuel à l’évolution proposée">
+      <div class="ct-pin">
+        <div class="ct-logo-stage glass" role="img" aria-label="Écusson en 3D : l’écusson actuel se transforme en écusson proposé quand on fait défiler">
+          <canvas id="ctLogoCv" aria-hidden="true"></canvas>
+          <img class="ct-lf o" alt="" hidden><img class="ct-lf n" alt="" hidden>
+        </div>
+        <div class="ct-caps">
+          <div class="cap o on"><p class="ct-eyebrow">L’écusson actuel</p><h3>Héritage</h3><p class="ct-p">Le château, la crosse et la sardine reprennent les motifs des armoiries ciotadennes. Le nom du club occupe le haut de l’écu bleu bordé d’or.</p><p class="ct-hint">Faites défiler : l’écusson actuel se transforme en écusson proposé.</p></div>
+          <div class="cap n"><p class="ct-eyebrow">Le nouvel écusson</p><h3>Une vague</h3><p class="ct-p">Trois portes s’ouvrent entre les tours blanches. La crosse et la sardine restent dorées. Une seule vague suffit à dessiner la mer entre elles.</p></div>
+        </div>
+        <div class="ct-rail glass" aria-hidden="true"><span class="on">Actuel</span><i><b id="ctRail"></b></i><span>Proposé</span></div>
+      </div>
+    </section>
+
+    <section class="ct-sec ct-palette"><div class="ct-wrap">
+      <p class="ct-eyebrow ct-rev">Couleurs du club</p>
+      <ul class="ct-sw">
+        <li class="glass ct-rev"><i style="background:#006CC1"></i><div><b>Bleu littoral</b><span>#006CC1</span></div></li>
+        <li class="glass ct-rev"><i style="background:#075591"></i><div><b>Bleu de l’écu</b><span>#075591</span></div></li>
+        <li class="glass ct-rev"><i style="background:#E6BC69"></i><div><b>Or des armoiries</b><span>#E6BC69</span></div></li>
+        <li class="glass ct-rev"><i style="background:#101720"></i><div><b>Noir du port</b><span>#101720</span></div></li>
+      </ul>
+      <p class="ct-fine ct-rev">Le blanc des tours, du lettrage et du numéro complète la palette. Teintes relevées sur les planches de l’étude : à valider sur échantillon textile.</p>
+    </div></section>
+
+    <section class="ct-sec ct-kit" id="ctk" data-kit="home"><div class="ct-wrap grid">
+      <div class="ct-kit-head ct-rev">
+        <p class="ct-eyebrow">ASPTT La Ciotat / Puma</p>
+        <h2 class="ct-h">Le maillot<br><span class="g">domicile</span></h2>
+        <p class="ct-p"><b class="ct-lead">Deux bandes noires.</b> Elles encadrent le col et s’écartent vers l’ourlet, comme le sillage d’un bateau qui quitte le port. Au dos, le bleu uni fait ressortir le numéro. Le 13 évoque les Bouches-du-Rhône.</p>
+      </div>
+      <div class="ct-kit-stage glass ct-rev" tabindex="0" role="group" aria-label="Maillot domicile en 3D. Faites glisser pour le tourner, flèches gauche et droite au clavier.">
+        <canvas aria-hidden="true"></canvas>
+        <img class="ct-flat" alt="" hidden>
+        <div class="hs-layer"></div>
+        <button class="ct-flip" type="button" hidden>Face / Dos</button>
+      </div>
+      <div class="ct-kit-more ct-rev"><ul class="ct-chips" role="list"></ul>
+        <p class="ct-hint">Faites glisser le maillot pour le tourner. Approchez-vous des points, ou touchez-les.</p>
+        <p class="ct-fine">Face : écusson côté cœur · Dos : marquage La Ciotat</p>
+      </div>
+    </div></section>
+
+    <section class="ct-sec ct-refs"><div class="ct-wrap">
+      <p class="ct-eyebrow ct-rev">Les détails font le lien</p>
+      <h2 class="ct-h ct-rev">De la ville<br>au <span class="g">textile</span></h2>
+      <ol class="ct-notes">
+        <li class="glass ct-rev"><b>01 / Un écusson allégé</b><span>Le château, la crosse et la sardine des armoiries restent reconnaissables. Trois portes s’ouvrent entre les tours blanches et une seule vague suffit à dessiner la mer.</span></li>
+        <li class="glass ct-rev"><b>02 / Un sillage</b><span>Les deux bandes noires encadrent le col et s’écartent vers l’ourlet, comme le sillage d’un bateau qui quitte le port. Le bleu et le noir du club sont conservés.</span></li>
+        <li class="glass ct-rev"><b>03 / Un numéro lisible</b><span>Au dos, le bleu uni laisse toute la place au numéro blanc. Le 13 évoque les Bouches-du-Rhône ; La Ciotat marque la nuque.</span></li>
+      </ol>
+      <aside class="glass ct-disc ct-rev" aria-label="Avertissement">
+        <b>Projet fictif et conceptuel</b>
+        <p>Cette refonte est un exercice de design indépendant réalisé par Dawn Studio. Elle n’a pas été commandée par l’ASPTT La Ciotat, ne constitue pas une identité officielle du club et n’engage ni l’association ni ses partenaires. Le nom, les armoiries, l’écusson actuel et les marques citées, dont Puma, appartiennent à leurs détenteurs.</p>
+      </aside>
+      <p class="ct-fine ct-rev">Maquettes de présentation, non techniques : vectorisation, placements, partenaires et essais textiles seraient à finaliser avant toute fabrication. L’écusson actuel est reproduit à titre de comparaison à partir d’une image de petite taille ; il paraît donc plus doux que le dessin proposé.</p>
+      <p class="ct-fine ct-rev">Création de l’association : JOAFE, 2021 · Changement de nom : JOAFE, 2024 · Armoiries : Office de tourisme de La Ciotat.</p>
+    </div></section>
+
+    <footer class="ct-foot"><div class="ct-sea up" aria-hidden="true"><i class="w1"></i><i class="w2"></i></div><div class="ct-wrap">
+      <p>Projet fictif et conceptuel · Étude indépendante · Haïtam Bensassi · Dawn Studio · 2026</p>
+      <p class="ct-fine">Le modèle 3D est une reconstitution approximative réalisée à partir des visuels face et dos.</p>
+      <button type="button" id="ctTop">↑ Revenir en haut</button><button type="button" id="ctClose2">Fermer le projet</button>
+    </div></footer>
+  </div>
+</div>
 <div id="lc" hidden role="dialog" aria-modal="true" aria-label="Projet LCSB, refonte d’identité">
   <div class="lc-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="gr"></i></div>
   <header class="lc-top glass">
@@ -1427,12 +1785,12 @@ lb.onclick=e=>{if(Date.now()-op<450)return;if(!e.target.closest('#info'))hide()}
 
 addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});
 addEventListener('resize',()=>{size();layout()});addEventListener('hashchange',()=>go());addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){e.preventDefault();go(a.getAttribute('href').slice(1))}});addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(window.nwVidBig&&nwVidBig())nwVidSmall();else if(window.vvIsOpen&&vvIsOpen())vvClose();else if(window.f44IsOpen&&f44IsOpen())f44Close();else if(window.lcIsOpen&&lcIsOpen())lcClose();else if(!lb.hidden)hide();else go('accueil')}
+  if(e.key==='Escape'){if(window.nwVidBig&&nwVidBig())nwVidSmall();else if(window.vvIsOpen&&vvIsOpen())vvClose();else if(window.f44IsOpen&&f44IsOpen())f44Close();else if(window.ctIsOpen&&ctIsOpen())ctClose();else if(window.lcIsOpen&&lcIsOpen())lcClose();else if(!lb.hidden)hide();else go('accueil')}
   else if(cur==='win'&&lb.hidden&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const b=Math.round((tgt??ang)/step);tgt=(b+(e.key==='ArrowRight'?-1:1))*step}
 });
 function frame(t){
   if(cur==='accueil'&&!RM)draw(t);
-  blur();if(window.lcTick)lcTick(t);if(window.apTick)apTick(t);if(window.hmTick)hmTick(t);if(window.skyTick)skyTick(t);if(window.vvTick)vvTick(t);if(window.f44Tick)f44Tick(t);
+  blur();if(window.lcTick)lcTick(t);if(window.apTick)apTick(t);if(window.hmTick)hmTick(t);if(window.skyTick)skyTick(t);if(window.vvTick)vvTick(t);if(window.f44Tick)f44Tick(t);if(window.ctTick)ctTick(t);
   requestAnimationFrame(frame);
 }
 size();layout();go();
@@ -1458,9 +1816,10 @@ async function createKit(o){
   const renderer=new T.WebGLRenderer({canvas:o.canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(root.devicePixelRatio||1,1.75));renderer.outputEncoding=T.sRGBEncoding;renderer.setClearColor(0,0);
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(o.fov||26,1,.1,60);
-  scene.add(new T.HemisphereLight(0xffffff,0x40282a,.75));
-  const key=new T.DirectionalLight(0xfff0dc,.9);key.position.set(2.2,3,4.5);scene.add(key);
-  const rim=new T.DirectionalLight(0xff9a7a,.55);rim.position.set(-3,1.2,-3.5);scene.add(rim);
+  const Lg=Object.assign({sky:0xffffff,ground:0x40282a,key:0xfff0dc,rim:0xff9a7a},o.light||{});   // teintes de lumière réglables (LCSB : chaudes, ASPTT : marines)
+  scene.add(new T.HemisphereLight(Lg.sky,Lg.ground,.75));
+  const key=new T.DirectionalLight(Lg.key,.9);key.position.set(2.2,3,4.5);scene.add(key);
+  const rim=new T.DirectionalLight(Lg.rim,.55);rim.position.set(-3,1.2,-3.5);scene.add(rim);
   const mkTex=im=>{const t=new T.Texture(im);t.encoding=T.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.needsUpdate=true;return t};
   const tf=mkTex(fi),tb=mkTex(bi);
   const mat=(t,side,col,em)=>new T.MeshStandardMaterial({map:t,side,alphaTest:.5,roughness:.92,metalness:0,color:col,emissive:0xffffff,emissiveMap:t,emissiveIntensity:em});
@@ -1472,8 +1831,8 @@ async function createKit(o){
       if(!(IN[a]|IN[b]|IN[c]|IN[d]))continue;if(s>0)idx.push(a,c,b,b,c,d);else idx.push(a,b,c,b,d,c)}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g}
   const gF=shell(1),gB=shell(-1),group=new T.Group();
-  group.add(new T.Mesh(gF,mat(tf,T.FrontSide,0xffffff,.42)),new T.Mesh(gF,mat(tf,T.BackSide,0x2a2a2a,0)),
-            new T.Mesh(gB,mat(tb,T.FrontSide,0xffffff,.42)),new T.Mesh(gB,mat(tb,T.BackSide,0x2a2a2a,0)));
+  group.add(new T.Mesh(gF,mat(tf,T.FrontSide,0xffffff,.42)),new T.Mesh(gF,mat(tf,T.BackSide,o.backTint||0x2a2a2a,0)),
+            new T.Mesh(gB,mat(tb,T.FrontSide,0xffffff,.42)),new T.Mesh(gB,mat(tb,T.BackSide,o.backTint||0x2a2a2a,0)));
   scene.add(group);
 
   /* points d'ancrage : (x,y) en pixels du cadre commun -> position 3D + normale */
@@ -1526,9 +1885,9 @@ async function createLogos(o){
   renderer.setPixelRatio(Math.min(root.devicePixelRatio||1,1.75));renderer.setClearColor(0,0);
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,60);
   const mk=im=>{const t=new T.Texture(im);t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.minFilter=T.LinearMipmapLinearFilter;t.needsUpdate=true;return t};
-  const U={uOld:{value:mk(io)},uNew:{value:mk(inw)},uP:{value:0},uPx:{value:new T.Vector2(.5,.5)}};
+  const U={uOld:{value:mk(io)},uNew:{value:mk(inw)},uP:{value:0},uPx:{value:new T.Vector2(.5,.5)},uEdge:{value:new T.Vector3(...(o.edge||[1,.74,.38]))}};
   const vs='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
-  const fs=`precision highp float;uniform sampler2D uOld,uNew;uniform float uP,uShade,uDelay,uSoft;varying vec2 vUv;
+  const fs=`precision highp float;uniform sampler2D uOld,uNew;uniform vec3 uEdge;uniform float uP,uShade,uDelay,uSoft;varying vec2 vUv;
     float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
     void main(){
@@ -1537,13 +1896,13 @@ async function createLogos(o){
       float m=smoothstep(t-.09,t+.09,uP*1.45-.22);
       vec4 c=mix(a,b,m);
       float edge=smoothstep(.0,.12,m)*(1.-smoothstep(.12,.4,m));
-      vec3 col=c.rgb*(1.-.62*uShade)+edge*vec3(1.,.74,.38)*.45;
+      vec3 col=c.rgb*(1.-.62*uShade)+edge*uEdge*.45;
       if(uSoft>.5){if(c.a<.01)discard;gl_FragColor=vec4(col,c.a);}
       else{if(c.a<.5)discard;gl_FragColor=vec4(col,1.);}}`;
   const group=new T.Group(),S=2.5,layers=[];
   for(let i=0;i<N;i++){
     const k=i/(N-1),soft=(i===0||i===N-1),m=new T.ShaderMaterial({vertexShader:vs,fragmentShader:fs,
-      uniforms:{uOld:U.uOld,uNew:U.uNew,uP:U.uP,uShade:{value:1-k},uDelay:{value:(k-.5)*.14},uSoft:{value:soft?1:0}},side:T.DoubleSide,transparent:soft,depthWrite:!soft});
+      uniforms:{uOld:U.uOld,uNew:U.uNew,uEdge:U.uEdge,uP:U.uP,uShade:{value:1-k},uDelay:{value:(k-.5)*.14},uSoft:{value:soft?1:0}},side:T.DoubleSide,transparent:soft,depthWrite:!soft});
     const mesh=new T.Mesh(new T.PlaneGeometry(S,S),m);group.add(mesh);layers.push(mesh)}
   scene.add(group);
   const st={p:0,sp:0,w:1,h:1,tx:0,ty:0,cx:0,cy:0};
@@ -1854,7 +2213,7 @@ window.lcTick=function(t){
   const dt=Math.min(.05,(t-lt0)/1000||.016);lt0=t;
   const c=typeof cur==='string'?cur:'';
   if(c!==O.prev){if(c==='direction')O.init=false;if(c==='nouveaute')nwInit();nvRun(c==='nouveaute');if((c==='direction'||c==='nouveaute')&&!seen){seen=true;setTimeout(()=>{loadFonts();loadThree()},1400)}O.prev=c}
-  if(c==='direction'&&!lcOpen)orbTick(t,dt);
+  if(c==='direction'&&!lcOpen&&!(window.ctIsOpen&&ctIsOpen()))orbTick(t,dt);
   if(lcOpen&&ready){
     const mx=lcs.scrollHeight-lcs.clientHeight;progEl.style.setProperty('--p',mx>0?(lcs.scrollTop/mx).toFixed(4):0);
     if(L.vis)updLogo(t,dt);
@@ -2908,13 +3267,249 @@ window.f44IsOpen=()=>open;window.f44Close=closeF44;window.f44Open=openF44;
 let lt=0,seen=false;
 window.f44Tick=function(t){
   const dt=Math.min(.05,(t-lt)/1000||.016);lt=t;const c=typeof cur==='string'?cur:'';
-  if(c==='direction'&&!open&&!(window.lcIsOpen&&lcIsOpen())){orbTick(t,dt);if(!seen){seen=true;setTimeout(fonts,1500)}}
+  if(c==='direction'&&!open&&!(window.lcIsOpen&&lcIsOpen())&&!(window.ctIsOpen&&ctIsOpen())){orbTick(t,dt);if(!seen){seen=true;setTimeout(fonts,1500)}}
   else if(c!=='direction')O.init=false;
   if(!open)return;
   coverDraw&&coverDraw.tick();
   for(const b of boards){const r=b.sec.offsetTop-fxs.scrollTop;if(r<fxs.clientHeight*1.2&&r>-b.sec.offsetHeight)boardTick(b,dt,t)}
 };
 window.__f44={boards,O,get open(){return open}};
+})();
+
+</script>
+<script>
+/* ===== ASPTT La Ciotat (projet fictif et conceptuel) · planète de cristal, page projet, écusson et maillot 3D ===== */
+(function(){
+'use strict';
+const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+const ct=q('#ct'),cts=q('#cts'),orb=q('#orb3'),sc=q('#s-direction'),mainEl=q('main'),navEl=q('nav'),progEl=q('#ctProg'),bgEl=q('.ct-bg');
+if(!ct||!cts||!orb||!sc)return;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+
+/* ---------- images (fichiers voisins de la page) ---------- */
+const CTA={club:'asptt/club.webp',old:'asptt/logo_old.webp',nw:'asptt/logo_new.webp',front:'asptt/kit_front.webp',back:'asptt/kit_back.webp',depth:'asptt/kit_depth.png'};
+
+/* ---------- points d'ancrage sur le maillot (pixels du cadre commun 720 × 883 ; dos : image miroir) ---------- */
+const CTK={w:720,h:883,thick:.15,dots:[
+  {g:'ecu',side:'front',x:480,y:206,n:'01',c:'01',t:'Écusson côté cœur',d:'Le nouvel écusson prend place côté cœur : trois portes entre les tours blanches, la crosse et la sardine en or.'},
+  {g:'bandes',side:'front',x:258,y:422,n:'02',c:'02',t:'Deux bandes noires',d:'Elles encadrent le col et s’écartent vers l’ourlet, comme le sillage d’un bateau qui quitte le port.'},
+  {g:'bandes',side:'front',x:473,y:696,n:'02',c:'02',t:'Le sillage',d:'Vers l’ourlet, les deux bandes s’écartent : c’est le sillage du bateau qui quitte le port.'},
+  {g:'col',side:'front',x:368,y:88,n:'03',c:'03',t:'Le col',d:'Bordé de noir, avec sa petite fente en V, il est encadré par les deux bandes.'},
+  {g:'puma',side:'front',x:239,y:194,n:'04',c:'04',t:'Équipementier',d:'Le logo de l’équipementier se place sur la poitrine, face à l’écusson. Marque citée à titre indicatif : elle appartient à son détenteur.'},
+  {g:'num',side:'back',x:357,y:300,n:'05',c:'05',t:'Le numéro 13',d:'Au dos, le bleu uni fait ressortir le numéro. Le 13 évoque les Bouches-du-Rhône.'},
+  {g:'ville',side:'back',x:357,y:58,n:'06',c:'06',t:'Marquage La Ciotat',d:'Le nom de la ville, en capitales blanches, marque la nuque.'}
+]};
+
+/* ---------- chargement paresseux ---------- */
+function loadFonts(){
+  if(q('#ctfonts'))return;
+  const l=document.createElement('link');l.id='ctfonts';l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@400;500;600;700&display=swap';
+  document.head.append(l);
+}
+const loadImg=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
+let ctOpen=false,started=false,ready=false,threeOK=false,kit=null;
+const L={sec:q('#ctl'),cv:q('#ctLogoCv'),stage:q('.ct-logo-stage'),co:q('.ct-caps .o'),cn:q('.ct-caps .n'),rail:q('#ctRail'),rs:qa('.ct-rail span'),view:null,vis:false,nx:0,ny:0,has:false};
+
+/* ---------- maillot : version à plat (repli sans WebGL) ---------- */
+function flatKit(k){
+  const {cfg,stage}=k,img=stage.querySelector('.ct-flat'),flip=stage.querySelector('.ct-flip');
+  k.cv.hidden=true;img.hidden=false;flip.hidden=false;img.style.aspectRatio=cfg.w+'/'+cfg.h;
+  let side='front';
+  const set=s=>{side=s;img.src=s==='back'?CTA.back:CTA.front;img.style.transform='translate(-50%,-50%)'+(s==='back'?' scaleX(-1)':'')};
+  set('front');flip.onclick=()=>set(side==='front'?'back':'front');
+  return{state:{yaw:0,idle:0,target:null},size(){},tick(){},focus(i){set(cfg.dots[i].side)},turnTo(a){set(Math.cos(a)>=0?'front':'back')},nudge(){set(side==='front'?'back':'front')},
+    project(i){const d=cfg.dots[i];if(d.side!==side)return{x:0,y:0,vis:0};
+      const r=img.getBoundingClientRect(),sr=stage.getBoundingClientRect(),fx=side==='back'?1-d.x/cfg.w:d.x/cfg.w;
+      return{x:r.left-sr.left+fx*r.width,y:r.top-sr.top+d.y/cfg.h*r.height,vis:1}}};
+}
+function buildKit(sec){
+  const cfg=CTK,stage=sec.querySelector('.ct-kit-stage'),layer=stage.querySelector('.hs-layer'),chips=sec.querySelector('.ct-chips');
+  const k={cfg,sec,stage,cv:stage.querySelector('canvas'),view:null,vis:false,pin:-1,px:null,py:null,els:[],pos:cfg.dots.map(()=>({x:0,y:0,vis:0})),act:-2,chipEls:{}};
+  cfg.dots.forEach((d,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='hs';b.dataset.dot=i;
+    b.setAttribute('aria-label','Référence '+d.n+' : '+d.t);b.innerHTML='<i></i>';
+    b.addEventListener('click',e=>{e.stopPropagation();k.pin=k.pin===i?-1:i});
+    layer.append(b);k.els.push(b)});
+  const line=document.createElement('i');line.className='hs-line';layer.append(line);k.line=line;
+  const card=document.createElement('div');card.className='hs-card glass';card.setAttribute('aria-live','polite');layer.append(card);k.card=card;
+  const seen=new Set();
+  cfg.dots.forEach((d,i)=>{
+    if(seen.has(d.g))return;seen.add(d.g);
+    const li=document.createElement('li'),c=document.createElement('button');c.type='button';c.className='ct-chip';
+    c.innerHTML='<b>'+d.c+'</b>'+d.t;c.onclick=()=>{k.pin=i;if(k.view)k.view.focus(i)};
+    li.append(c);chips.append(li);k.chipEls[d.g]=c});
+  stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=stage.getBoundingClientRect();k.px=e.clientX-r.left;k.py=e.clientY-r.top});
+  stage.addEventListener('pointerleave',()=>{k.px=null});
+  let dn=null;
+  stage.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY,t:e.target};if(!e.target.closest('.hs,.ct-flip'))stage.classList.add('dr')});
+  const end=e=>{stage.classList.remove('dr');if(dn&&e.type==='pointerup'){const mv=Math.hypot(e.clientX-dn.x,e.clientY-dn.y);if(mv<6&&!dn.t.closest('.hs,.ct-flip'))k.pin=-1}dn=null};
+  stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+  stage.addEventListener('keydown',e=>{if(!k.view)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){k.view.nudge(e.key==='ArrowLeft'?-1:1);e.preventDefault()}});
+  stage._ctv=v=>{k.vis=v};
+  return k;
+}
+async function initKit(k){
+  const c=k.cfg;let view=null;
+  if(threeOK){try{view=await LCSB3D.createKit({THREE,canvas:k.cv,drag:k.stage,w:c.w,h:c.h,thick:c.thick,depth:CTA.depth,front:CTA.front,back:CTA.back,dots:c.dots,reduced:RM,
+    light:{sky:0xeaf6ff,ground:0x123a5e,key:0xf2f9ff,rim:0x6fc4ff},backTint:0x4d79ad})}catch(e){console.warn('maillot 3D indisponible',e);view=null}}
+  k.view=view||flatKit(k);k.is3d=!!view;
+}
+function showCard(k){
+  const a=k.act;
+  k.els.forEach((e,i)=>e.classList.toggle('on',i===a));
+  const g=a>=0?k.cfg.dots[a].g:null;for(const gg in k.chipEls)k.chipEls[gg].classList.toggle('on',gg===g);
+  if(a>=0){const d=k.cfg.dots[a];k.card.innerHTML='<span class="n">'+d.n+'</span><h4>'+d.t+'</h4><p>'+d.d+'</p>';k.card.classList.add('v')}
+  else k.card.classList.remove('v');
+  k.line.classList.toggle('v',a>=0);
+}
+function updKit(k,dt){
+  const v=k.view,n=k.cfg.dots.length,sw=k.stage.clientWidth,sh=k.stage.clientHeight;let best=-1,bd=1e9;
+  v.tick(dt);
+  for(let i=0;i<n;i++){
+    const p=v.project(i),el=k.els[i];k.pos[i]=p;
+    el.style.transform='translate3d('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px,0)';el.style.opacity=p.vis.toFixed(2);
+    const vis=p.vis>.35;el.classList.toggle('v',vis);
+    if(vis&&k.px!==null){const d=Math.hypot(k.px-p.x,k.py-p.y);if(d<bd){bd=d;best=i}}
+  }
+  let act=k.pin>=0?k.pin:(bd<64?best:-1);
+  if(act>=0&&k.pos[act].vis<=.35)act=-1;
+  if(act!==k.act){k.act=act;showCard(k)}
+  if(act>=0){
+    if(v.state)v.state.idle=0;
+    const p=k.pos[act],c=k.card,cw=c.offsetWidth,ch=c.offsetHeight,M=12,pad=22;
+    const hit=(x,y)=>p.x>x-pad&&p.x<x+cw+pad&&p.y>y-pad&&p.y<y+ch+pad;
+    const yc=clamp(p.y-ch/2,M,sh-ch-M),pr=p.x>=sw/2;
+    const cand=[[pr?sw-cw-M:M,yc],[pr?M:sw-cw-M,yc],[clamp(p.x-cw/2,M,sw-cw-M),clamp(p.y+30,M,sh-ch-M)],[clamp(p.x-cw/2,M,sw-cw-M),clamp(p.y-ch-30,M,sh-ch-M)]];
+    let pick=cand[0];for(const c2 of cand){if(!hit(c2[0],c2[1])){pick=c2;break}}
+    const x=pick[0],y=pick[1];c.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';
+    const qx=clamp(p.x,x,x+cw),qy=clamp(p.y,y,y+ch),dx=qx-p.x,dy=qy-p.y,len=Math.hypot(dx,dy);
+    k.line.style.width=len.toFixed(1)+'px';k.line.style.transform='translate3d('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px,0) rotate('+Math.atan2(dy,dx).toFixed(4)+'rad)';
+  }
+}
+
+/* ---------- écussons : actuel -> proposé au défilement ---------- */
+async function initLogo(){
+  if(threeOK){try{L.view=await LCSB3D.createLogos({THREE,canvas:L.cv,oldSrc:CTA.old,newSrc:CTA.nw,edge:[.62,.9,1]})}catch(e){console.warn('écussons 3D indisponibles',e);L.view=null}}
+  if(!L.view){L.cv.hidden=true;const o=q('.ct-lf.o'),n=q('.ct-lf.n');o.src=CTA.old;n.src=CTA.nw;o.hidden=n.hidden=false}
+  L.stage.addEventListener('pointermove',e=>{const r=L.stage.getBoundingClientRect();L.nx=((e.clientX-r.left)/r.width-.5)*2;L.ny=((e.clientY-r.top)/r.height-.5)*2;L.has=true});
+  L.stage.addEventListener('pointerleave',()=>{L.has=false});
+  L.stage._ctv=v=>{L.vis=v};L.sec._ctv=v=>{L.vis=v};
+}
+function updLogo(t,dt){
+  const h=Math.max(1,L.sec.offsetHeight-cts.clientHeight),p=clamp((cts.scrollTop-L.sec.offsetTop)/h,0,1),qv=sst(.1,.9,p);
+  const nx=L.has?L.nx:(RM?0:Math.sin(t*.0007)*.5),ny=L.has?L.ny:(RM?0:Math.cos(t*.0009)*.22);
+  if(L.view){L.view.setProgress(qv);L.view.setPointer(nx,ny);L.view.tick(dt)}
+  else{q('.ct-lf.o').style.opacity=1-sst(.25,.75,qv);q('.ct-lf.n').style.opacity=sst(.25,.75,qv)}
+  L.co.classList.toggle('on',qv<.5);L.cn.classList.toggle('on',qv>=.5);
+  L.rail.style.setProperty('--q',(qv*100).toFixed(1)+'%');L.rs[0].classList.toggle('on',qv<.5);L.rs[1].classList.toggle('on',qv>=.5);
+}
+
+/* ---------- ouverture / fermeture : la planète s'ouvre en portail ---------- */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{root:cts,threshold:.1});
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target._ctv;if(f)f(e.isIntersecting)}),{root:cts,rootMargin:'12% 0px'});
+const rzo=typeof ResizeObserver==='function'?new ResizeObserver(es=>es.forEach(e=>{const f=e.target._ctr;if(f)f()})):null;
+async function start(){
+  if(started)return;started=true;
+  loadFonts();threeOK=window.lcThree?await window.lcThree():false;
+  qa('img[data-ct]').forEach(i=>{i.src=CTA[i.dataset.ct]});
+  qa('.ct-rev').forEach(e=>rio.observe(e));
+  kit=buildKit(q('#ctk'));
+  await Promise.all([initKit(kit),initLogo()]);
+  vio.observe(kit.stage);if(rzo){kit.stage._ctr=()=>kit.view.size();rzo.observe(kit.stage)}
+  vio.observe(L.sec);if(rzo){L.stage._ctr=()=>L.view&&L.view.size();rzo.observe(L.stage)}
+  ready=true;
+}
+let from=null;
+function openCT(el){
+  if(ctOpen)return;ctOpen=true;from=(el&&el.nodeType===1)?el:orb;
+  const r=from.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,r0=Math.min(r.width,r.height)/2;
+  const R=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))+24;
+  ct.hidden=false;cts.scrollTop=0;window.nwVidRun&&window.nwVidRun(false);if(from===orb)orb.classList.add('go');
+  const bl=q('#ctClose span+span');if(bl)bl.textContent=from===orb?'Direction artistique':(from.closest&&from.closest('#s-win')?'Win Project':'Nouveauté');
+  mainEl.inert=true;navEl.inert=true;
+  if(RM){ct.style.clipPath='none'}
+  else{
+    ct.style.transition='none';ct.style.clipPath='circle('+r0+'px at '+cx+'px '+cy+'px)';ct.getBoundingClientRect();
+    ct.style.transition='clip-path .9s cubic-bezier(.65,0,.2,1)';ct.style.clipPath='circle('+R+'px at '+cx+'px '+cy+'px)';
+    clearTimeout(openCT.t);openCT.t=setTimeout(()=>{if(ctOpen){ct.style.transition='';ct.style.clipPath='none'}},960);
+  }
+  start();
+  try{q('#ctX').focus({preventScroll:true})}catch(e){}
+}
+function closeCT(){
+  if(!ctOpen)return;ctOpen=false;
+  clearTimeout(openCT.t);mainEl.inert=false;navEl.inert=false;
+  const o=from||orb,fin=()=>{ct.hidden=true;window.nwVidRun&&window.nwVidRun(typeof cur==='string'&&cur==='nouveaute');ct.style.transition='';ct.style.clipPath='';orb.classList.remove('go');try{o.focus({preventScroll:true})}catch(e){}};
+  if(RM){fin();return}
+  const r=o.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))+24;
+  orb.classList.remove('go');
+  ct.style.transition='none';ct.style.clipPath='circle('+R+'px at '+cx+'px '+cy+'px)';ct.getBoundingClientRect();
+  ct.style.transition='clip-path .7s cubic-bezier(.6,0,.2,1)';ct.style.clipPath='circle('+Math.max(8,Math.min(r.width,r.height)/2)+'px at '+cx+'px '+cy+'px)';
+  clearTimeout(closeCT.t);closeCT.t=setTimeout(()=>{if(!ctOpen)fin()},740);
+}
+q('#ctClose').onclick=q('#ctX').onclick=q('#ctClose2').onclick=closeCT;
+q('#ctTop').onclick=()=>cts.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+window.ctOpen=openCT;window.ctClose=closeCT;window.ctIsOpen=()=>ctOpen;
+
+/* ---------- photo d'équipe : reflet et inclinaison du verre ---------- */
+const ph=q('.ct-photo');
+if(ph){
+  ph.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    ph.style.setProperty('--mx',(x*100).toFixed(1)+'%');ph.style.setProperty('--my',(y*100).toFixed(1)+'%');
+    if(!RM){ph.style.setProperty('--ry',((x-.5)*6).toFixed(2)+'deg');ph.style.setProperty('--rx',((.5-y)*5).toFixed(2)+'deg')}},{passive:true});
+  ph.addEventListener('pointerleave',()=>{ph.style.setProperty('--rx','0deg');ph.style.setProperty('--ry','0deg')});
+}
+
+/* ---------- Nouveauté : carte du dernier projet ---------- */
+const nw=q('#nwCT');
+if(nw){
+  nw.addEventListener('click',()=>openCT(nw));
+  nw.addEventListener('pointermove',e=>{const r=nw.getBoundingClientRect();nw.style.setProperty('--mx',(e.clientX-r.left).toFixed(0)+'px');nw.style.setProperty('--my',(e.clientY-r.top).toFixed(0)+'px')},{passive:true});
+}
+
+/* ---------- planète de cristal : flotte dans le ciel, s'approche du curseur ---------- */
+const O={x:0,y:0,vx:0,vy:0,s:1,vs:0,init:false,near:0,hov:false,p0:null};
+const P={x:-1e4,y:-1e4,t:0,type:'mouse',down:false};
+addEventListener('pointermove',e=>{P.x=e.clientX;P.y=e.clientY;P.t=performance.now();P.type=e.pointerType||'mouse'},{passive:true});
+addEventListener('pointerdown',e=>{P.x=e.clientX;P.y=e.clientY;P.t=performance.now();P.type=e.pointerType||'mouse';P.down=true},{passive:true});
+addEventListener('pointerup',()=>{P.down=false});addEventListener('pointercancel',()=>{P.down=false});
+orb.addEventListener('click',e=>{e.stopPropagation();openCT()});
+function orbTick(t,dt){
+  const r=sc.getBoundingClientRect(),W=r.width,H=r.height,R=orb.offsetWidth*.5,f=Math.min(dt*60,3),portrait=W/H<.85;
+  const ax=W*(portrait?.27:.2)+(RM?0:Math.sin(t*.00041+2)*W*.014),ay=H*(portrait?.17:.25)+(RM?0:Math.cos(t*.00039+1)*H*.016+Math.sin(t*.0012)*3);
+  if(!O.init){O.x=ax;O.y=ay;O.init=true;O.p0={x:P.x,y:P.y}}
+  const moved=O.p0&&Math.hypot(P.x-O.p0.x,P.y-O.p0.y)>4,live=moved&&P.t&&performance.now()-P.t<8000&&(P.type!=='touch'||P.down);
+  const px=P.x-r.left,py=P.y-r.top,dx=px-O.x,dy=py-O.y,d=Math.hypot(dx,dy);
+  O.near+=((live?1-sst(R*1.05,R*3.4,d):0)-O.near)*.12*f;
+  let tx=ax,ty=ay;if(O.near>.01){const dd=Math.hypot(px-ax,py-ay)||1,pull=Math.min(dd*.2,R*.4)*O.near;tx+=(px-ax)/dd*pull;ty+=(py-ay)/dd*pull}
+  if(RM){O.x=tx;O.y=ty}else{O.vx+=(tx-O.x)*.05*f;O.vy+=(ty-O.y)*.05*f;const dm=Math.pow(.82,f);O.vx*=dm;O.vy*=dm;O.x+=O.vx*f;O.y+=O.vy*f}
+  O.hov=live&&d<R*1.08*O.s;if(O.near>.3)loadFonts();
+  const ts=1+O.near*.12+(O.hov?.08:0)+(RM?0:Math.sin(t*.0013+3)*.018);if(RM)O.s=ts;else{O.vs+=(ts-O.s)*.1*f;O.vs*=Math.pow(.8,f);O.s+=O.vs*f}
+  orb.style.transform='translate3d('+O.x.toFixed(1)+'px,'+O.y.toFixed(1)+'px,0) scale('+O.s.toFixed(3)+')';
+  const tl=O.near*Math.min(1,d/(R*3));
+  orb.style.setProperty('--px',clamp(dx*.05,-9,9)*tl+'px');orb.style.setProperty('--py',clamp(dy*.05,-9,9)*tl+'px');
+  orb.style.setProperty('--hi',clamp(.32+O.near*.6+(O.hov?.08:0),.3,1).toFixed(2));orb.style.setProperty('--near',O.near.toFixed(3));orb.style.setProperty('--s',O.s.toFixed(3));
+  const ma=RM?3:t*.0007+4,mx0=Math.cos(ma)*R*1.66,my0=Math.sin(ma)*R*.34,cr=Math.cos(-.14),sr=Math.sin(-.14);
+  orb.style.setProperty('--mx',(mx0*cr-my0*sr).toFixed(1)+'px');orb.style.setProperty('--my',(mx0*sr+my0*cr).toFixed(1)+'px');
+  orb.style.setProperty('--mz',Math.sin(ma)>0?'4':'-1');orb.style.setProperty('--ms',(.8+.35*(Math.sin(ma)*.5+.5)).toFixed(2));
+  orb.classList.toggle('hov',O.hov);
+}
+let t0=0,seen=false,lastP=-1;
+window.ctTick=function(t){
+  const dt=Math.min(.05,(t-t0)/1000||.016);t0=t;
+  const c=typeof cur==='string'?cur:'';
+  if(c==='direction'&&!ctOpen&&!(window.lcIsOpen&&lcIsOpen())&&!(window.f44IsOpen&&f44IsOpen())){orbTick(t,dt);if(!seen){seen=true;setTimeout(loadFonts,1500)}}
+  if(c!=='direction')O.init=false;
+  if(ctOpen&&ready){
+    const mx=cts.scrollHeight-cts.clientHeight,p=mx>0?clamp(cts.scrollTop/mx,0,1):0;
+    if(Math.abs(p-lastP)>.0015){lastP=p;const v=p.toFixed(4);progEl.style.setProperty('--p',v);bgEl.style.setProperty('--p',v)}
+    if(L.vis)updLogo(t,dt);
+    if(kit&&kit.vis)updKit(kit,dt);
+  }
+};
+window.__ct={open:openCT,close:closeCT,get kit(){return kit},L,O,get ready(){return ready}};
 })();
 
 </script>
@@ -2937,10 +3532,11 @@ const CATS=[
   {k:'sport',t:'Designs sportifs',d:'Affiches de match et de performance',items:[['f',1],['g',1],['h',1],['d'],['c'],['a'],['b']]},
   {k:'film',t:'Affiches de films',d:'Redesigns et posters de cinéma',items:[['e']]},
   {k:'album',t:'Covers d’album',d:'Pochettes et visuels musicaux',items:[],soon:'Les premières pochettes arrivent bientôt'},
-  {k:'logo',t:'Logos',d:'Identités et emblèmes',items:[['lcsb']]},
+  {k:'logo',t:'Logos',d:'Identités et emblèmes',items:[['asptt'],['lcsb']]},
   {k:'autres',t:'Autres',d:'Concepts et projets hors cadre',items:[['f44']]}
 ];
 const PROJ={
+  asptt:{t:'ASPTT La Ciotat',s:'Refonte fictive · écusson et maillot',img:'asptt/logo_new.webp',cls:'logo',open:el=>window.ctOpen&&window.ctOpen(el)},
   lcsb:{t:'LCSB',s:'Refonte d’identité · logo',img:LC.logo_new,cls:'logo',open:el=>window.lcOpenFrom&&window.lcOpenFrom(el)},
   f44:{t:'Ferrari F44',s:'Concept car · pour Lewis Hamilton',img:'f44/f44_render.webp',cls:'car',open:el=>window.f44Open&&window.f44Open(el)}
 };

@@ -282,7 +282,7 @@ window.lcTick=function(t){
   const dt=Math.min(.05,(t-lt0)/1000||.016);lt0=t;
   const c=typeof cur==='string'?cur:'';
   if(c!==O.prev){if(c==='direction')O.init=false;if(c==='nouveaute')nwInit();nvRun(c==='nouveaute');if((c==='direction'||c==='nouveaute')&&!seen){seen=true;setTimeout(()=>{loadFonts();loadThree()},1400)}O.prev=c}
-  if(c==='direction'&&!lcOpen)orbTick(t,dt);
+  if(c==='direction'&&!lcOpen&&!(window.ctIsOpen&&ctIsOpen()))orbTick(t,dt);
   if(lcOpen&&ready){
     const mx=lcs.scrollHeight-lcs.clientHeight;progEl.style.setProperty('--p',mx>0?(lcs.scrollTop/mx).toFixed(4):0);
     if(L.vis)updLogo(t,dt);

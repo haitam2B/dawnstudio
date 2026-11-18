@@ -16,10 +16,11 @@ const CATS=[
   {k:'sport',t:'Designs sportifs',d:'Affiches de match et de performance',items:[['f',1],['g',1],['h',1],['d'],['c'],['a'],['b']]},
   {k:'film',t:'Affiches de films',d:'Redesigns et posters de cinéma',items:[['e']]},
   {k:'album',t:'Covers d’album',d:'Pochettes et visuels musicaux',items:[],soon:'Les premières pochettes arrivent bientôt'},
-  {k:'logo',t:'Logos',d:'Identités et emblèmes',items:[['lcsb']]},
+  {k:'logo',t:'Logos',d:'Identités et emblèmes',items:[['asptt'],['lcsb']]},
   {k:'autres',t:'Autres',d:'Concepts et projets hors cadre',items:[['f44']]}
 ];
 const PROJ={
+  asptt:{t:'ASPTT La Ciotat',s:'Refonte fictive · écusson et maillot',img:'asptt/logo_new.webp',cls:'logo',open:el=>window.ctOpen&&window.ctOpen(el)},
   lcsb:{t:'LCSB',s:'Refonte d’identité · logo',img:LC.logo_new,cls:'logo',open:el=>window.lcOpenFrom&&window.lcOpenFrom(el)},
   f44:{t:'Ferrari F44',s:'Concept car · pour Lewis Hamilton',img:'f44/f44_render.webp',cls:'car',open:el=>window.f44Open&&window.f44Open(el)}
 };

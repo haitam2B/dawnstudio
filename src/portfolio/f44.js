@@ -159,7 +159,7 @@ window.f44IsOpen=()=>open;window.f44Close=closeF44;window.f44Open=openF44;
 let lt=0,seen=false;
 window.f44Tick=function(t){
   const dt=Math.min(.05,(t-lt)/1000||.016);lt=t;const c=typeof cur==='string'?cur:'';
-  if(c==='direction'&&!open&&!(window.lcIsOpen&&lcIsOpen())){orbTick(t,dt);if(!seen){seen=true;setTimeout(fonts,1500)}}
+  if(c==='direction'&&!open&&!(window.lcIsOpen&&lcIsOpen())&&!(window.ctIsOpen&&ctIsOpen())){orbTick(t,dt);if(!seen){seen=true;setTimeout(fonts,1500)}}
   else if(c!=='direction')O.init=false;
   if(!open)return;
   coverDraw&&coverDraw.tick();

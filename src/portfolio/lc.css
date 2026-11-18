@@ -1,10 +1,10 @@
 /* ===== Direction artistique : bulle de cristal (projet LCSB) ===== */
 html{overflow:hidden}.scene{overflow:hidden}
 #s-direction{touch-action:none}
-:is(#orb,#orb2){--od:clamp(118px,21vmin,210px);position:absolute;left:0;top:0;width:var(--od);height:var(--od);margin:calc(var(--od)/-2) 0 0 calc(var(--od)/-2);padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;z-index:2;will-change:transform;-webkit-tap-highlight-color:transparent;touch-action:none;opacity:0;transition:opacity .6s}
-#s-direction.on :is(#orb,#orb2){opacity:1}
-:is(#orb,#orb2).go{opacity:0;transition:opacity .4s .3s}
-:is(#orb,#orb2):focus-visible{outline:2px solid var(--ice);outline-offset:10px}
+:is(#orb,#orb2,#orb3){--od:clamp(118px,21vmin,210px);position:absolute;left:0;top:0;width:var(--od);height:var(--od);margin:calc(var(--od)/-2) 0 0 calc(var(--od)/-2);padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;z-index:2;will-change:transform;-webkit-tap-highlight-color:transparent;touch-action:none;opacity:0;transition:opacity .6s}
+#s-direction.on :is(#orb,#orb2,#orb3){opacity:1}
+:is(#orb,#orb2,#orb3).go{opacity:0;transition:opacity .4s .3s}
+:is(#orb,#orb2,#orb3):focus-visible{outline:2px solid var(--ice);outline-offset:10px}
 .o-glass{position:absolute;inset:0;border-radius:50%;transform:rotate(var(--a,0rad)) scale(var(--sx,1),var(--sy,1));
   background:
     radial-gradient(circle at 50% 50%,rgba(201,244,248,.06) 0,rgba(201,244,248,.05) 50%,rgba(201,244,248,.16) 80%,rgba(255,255,255,.30) 100%),
@@ -25,16 +25,16 @@ html{overflow:hidden}.scene{overflow:hidden}
 .o-spec{position:absolute;left:17%;top:9%;width:36%;height:21%;border-radius:50%;background:radial-gradient(ellipse at 40% 40%,rgba(255,255,255,.88),rgba(255,255,255,0) 72%);transform:rotate(-26deg);filter:blur(1px);opacity:.85;pointer-events:none}
 .o-spec.b{left:62%;top:70%;width:20%;height:11%;opacity:.45;transform:rotate(-26deg)}
 .o-tag{position:absolute;left:50%;top:100%;white-space:nowrap;pointer-events:none;font:italic 400 .95rem var(--serif);color:var(--ice);opacity:0;transition:opacity .3s;text-shadow:0 0 12px #000,0 0 3px #000;transform:translate(-50%,.55rem) scale(calc(1 / var(--s,1)));transform-origin:50% 0}
-:is(#orb,#orb2).hov .o-tag{opacity:.95}
-:is(#orb,#orb2) .o-tag{opacity:calc(.35 + var(--near,0) * .6)}
+:is(#orb,#orb2,#orb3).hov .o-tag{opacity:.95}
+:is(#orb,#orb2,#orb3) .o-tag{opacity:calc(.35 + var(--near,0) * .6)}
 .o-orbit{position:absolute;left:-42%;top:31%;width:184%;height:38%;border-radius:50%;pointer-events:none;transform:rotate(-16deg);
   border:1.5px solid rgba(201,244,248,.55);box-shadow:0 0 14px rgba(139,92,246,.55),inset 0 0 10px rgba(139,92,246,.35)}
 .o-orbit::after{content:"";position:absolute;inset:7%;border-radius:50%;border:1px solid rgba(169,139,255,.35)}
 .o-orbit.bk{clip-path:inset(0 0 50% 0);opacity:.45}
 .o-orbit.fr{clip-path:inset(50% 0 0 0);opacity:calc(.7 + var(--near,0) * .3)}
 .o-moon{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 35%,#fff,#c9f4f8 45%,#8b5cf6);box-shadow:0 0 10px rgba(201,244,248,.9),0 0 22px rgba(139,92,246,.7);transform:translate(var(--mx,0px),var(--my,0px)) scale(var(--ms,1));z-index:var(--mz,3)}
-:is(#orb,#orb2)::before{content:"";position:absolute;inset:-35%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(168,15,36,calc(.10 + var(--near,0)*.16)) 30%,rgba(139,92,246,calc(.08 + var(--near,0)*.12)) 52%,rgba(139,92,246,0) 70%)}
-@media (hover:none){:is(#orb,#orb2) .o-tag{opacity:.8}}
+:is(#orb,#orb2,#orb3)::before{content:"";position:absolute;inset:-35%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(168,15,36,calc(.10 + var(--near,0)*.16)) 30%,rgba(139,92,246,calc(.08 + var(--near,0)*.12)) 52%,rgba(139,92,246,0) 70%)}
+@media (hover:none){:is(#orb,#orb2,#orb3) .o-tag{opacity:.8}}
 
 /* ===== Projet : fenêtre « liquid glass » ===== */
 #lc{--cream:#f3e9d6;--gold:#c4a15a;--red:#a80f24;--mont:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;--slab:"Roboto Slab","Rockwell","Bookman Old Style",Georgia,serif;position:fixed;inset:0;z-index:12;background:#0a0709;color:var(--cream);font:400 1rem/1.6 var(--mont);overflow:hidden}
@@ -224,7 +224,7 @@ html{overflow:hidden}.scene{overflow:hidden}
 @media (max-width:480px){.nw-thumb{width:4.9rem}.nw-card{border-radius:24px}.nw-meta{font-size:.76rem}}
 @media (max-height:540px){#s-nouveaute .t{font-size:clamp(2rem,17vh,4.4rem)}#s-nouveaute .sub{bottom:.8rem;width:min(92vw,62ch);font-size:.85rem;line-height:1.4}.nw{gap:.7rem}.nw-meta,.nw-go{display:none}.nw-thumb{width:4.2rem}.nw-name{font-size:1.7rem}}
 @media (prefers-reduced-motion:reduce){.nw-card{opacity:1;transform:none}}
-@media (max-height:540px){:is(#orb,#orb2){--od:clamp(78px,26vh,130px)}:is(#orb,#orb2) .o-tag{display:none}}
+@media (max-height:540px){:is(#orb,#orb2,#orb3){--od:clamp(78px,26vh,130px)}:is(#orb,#orb2,#orb3) .o-tag{display:none}}
 
 /* ===== Nouveauté : teaser vidéo ===== */
 .nw-row{display:flex;align-items:center;justify-content:center;gap:clamp(1.2rem,3vw,2.6rem)}
