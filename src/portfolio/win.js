@@ -6,7 +6,7 @@ if(!root||typeof WK==='undefined'||typeof IMG==='undefined')return;
 const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* nouvelles affiches */
-IMG.f='win/hakimi.webp';IMG.fp='win/fauxpli_spread.webp';IMG.pe='win/peau_spread.webp';
+IMG.f='win/hakimi.webp';IMG.fp='win/fauxpli_spread.webp';IMG.dl='win/pnl_dll10.webp';IMG.pe='win/peau_spread.webp';
 const TH={fp:'win/fauxpli_c1.webp',pe:'win/peau_c1.webp'};
 IMG.g='win/wemby.webp';IMG.h='win/curry.webp';
 WK.f={t:'Hakimi',c:'Affiche de performance · Paris Saint-Germain',a:'Célébrer une soirée à 3 buts et 2 passes décisives par la joie plutôt que par la force : le sourire du joueur devient le sujet de l’affiche.',p:'Double exposition : le portrait en gros plan, à gauche, se dissout dans une brume bleu nuit et laisse place à la course de célébration sur la pelouse. Le nom descend lettre par lettre le long du bord gauche, les statistiques ferment le bas.',y:'Capitales sans empattements très espacées, blanc cassé. Le nom vertical rythme l’image comme une colonne, la ligne de stats se lit d’un seul coup d’œil.',k:['#06161b','#213826','#c8173a','#a89e91','#f1efe9']};
@@ -17,12 +17,14 @@ WK.h={t:'Curry',c:'Affiche de performance · Golden State Warriors',a:'Prendre l
 WK.fp={t:'Faux pli',c:'Couverture de livre · 1re et 4e de couverture · Cahiers de culture visuelle N° 01',a:'Un livre documentaire sur l’art digital, tiraillé entre la règle et l’accident. La couverture devait montrer cette tension en une seule image : une forme parfaitement calculée que quelque chose vient dérégler.',p:'Sur la 1re de couverture, un tube annelé noué sur lui-même occupe le haut de la page, tranché par de fines bandes décalées comme un bug d’affichage. Le titre s’installe dessous, très grand. En 4e, le même nœud remonte par le bas de la page et laisse le haut au texte de présentation, qui cite Bridget Riley, Vera Molnár et Rosa Menkman.',y:'Titre en serif classique, « Faux » en romain et « pli » en italique : la lettre penche comme le pli qu’elle nomme. Le sous-titre et les mentions de collection restent en sans-serif sobre, avec des filets fins pour cadrer la page.',k:['#e4dafc','#2a1530','#6a1f4f','#f26a2b','#fbb57e']};
 WK.pe={t:'Peau d’écran',c:'Couverture de livre · 1re et 4e de couverture · Cahiers de culture visuelle N° 02',a:'Le portrait à l’âge du pixel : combien de signes faut-il pour qu’un visage reste un visage ? La couverture répond en montrant la disparition progressive des détails.',p:'En 1re de couverture, un profil en noir et blanc se défait de gauche à droite : la peau devient trame de points, puis caractères ASCII. En 4e, un gros plan sur l’œil reprend le même passage de la photo au texte, au-dessus d’une présentation qui relie la sérigraphie de Warhol aux portraits ASCII de Vuk Ćosić.',y:'Grotesque grasse et compacte pour le titre, posée en blanc cassé sur le portrait. Texte courant et mentions dans la même famille, en vert profond sur un aplat vert acide qui reprend la couleur de la trame.',k:['#07221d','#526e52','#ccf363','#bacd91','#f3ecdc']};
 
+WK.dl={t:'Dans la légende',c:'Édition 10 ans · pochette d’album · PNL · concept non officiel',a:'Fêter les dix ans de « Dans la légende » sans refaire la pochette d’origine : garder le face-à-face des deux frères et faire entrer dans l’image le rêve d’ailleurs qui traverse l’album, un coucher de soleil sur la mer, avec une palmeraie au loin.',p:'Les deux visages, coupés par les bords, se regardent de part et d’autre d’un ciel nocturne qui ouvre un couloir au centre. L’horizon n’apparaît que dans les verres des lunettes, en orange et magenta, seule source chaude de l’image. Le logo de PNL flotte en haut de ce couloir, le titre le ferme en bas.',y:'Titre en capitales géométriques fines et très espacées, encadré de doubles filets, dans l’esprit des génériques des années 80. « Édition 10 ans » en capitales plus petites, dessous, pour ne pas concurrencer le titre.',k:['#111b46','#184774','#488da0','#c2318f','#ff7d3a']};
+
 const LC=typeof LCA!=='undefined'?LCA:{};
 const CATS=[
   {k:'sport',t:'Designs sportifs',d:'Affiches de match et de performance',items:[['f',1],['g',1],['h',1],['d'],['c'],['a'],['b']]},
   {k:'film',t:'Affiches de films',d:'Redesigns et posters de cinéma',items:[['e']]},
   {k:'livre',t:'Couvertures de livres',d:'1re et 4e de couverture · édition',items:[['pe',1],['fp',1]]},
-  {k:'album',t:'Covers d’album',d:'Pochettes et visuels musicaux',items:[],soon:'Les premières pochettes arrivent bientôt'},
+  {k:'album',t:'Covers d’album',d:'Pochettes et visuels musicaux',items:[['dl',1]]},
   {k:'logo',t:'Logos',d:'Identités et emblèmes',items:[['asptt'],['lcsb']]},
   {k:'autres',t:'Autres',d:'Concepts et projets hors cadre',items:[['f44']]}
 ];
