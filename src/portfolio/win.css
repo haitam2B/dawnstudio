@@ -84,3 +84,6 @@
 @media (max-height:540px){.wn-heroimg{height:58vh}.wn-title{font-size:2.6rem}}
 @media (prefers-reduced-motion:reduce){.wn-title span,.wc,.wn-row,.wn-heroc{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}
 .wc-proj.logo .wc-im{background:radial-gradient(circle at 50% 42%,#f6efe0,#d9ccb2 62%,#a99a80)}
+
+/* pochettes d'album : vignettes carrées */
+.wn-row[data-k=album] .wc-im{aspect-ratio:1/1}

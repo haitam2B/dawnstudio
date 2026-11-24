@@ -1089,6 +1089,9 @@ body.warp #s-accueil .sub{opacity:0!important;transition:opacity .5s}
 @media (prefers-reduced-motion:reduce){.wn-title span,.wc,.wn-row,.wn-heroc{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}
 .wc-proj.logo .wc-im{background:radial-gradient(circle at 50% 42%,#f6efe0,#d9ccb2 62%,#a99a80)}
 
+/* pochettes d'album : vignettes carrées */
+.wn-row[data-k=album] .wc-im{aspect-ratio:1/1}
+
 </style>
 </head>
 <body data-s="accueil">
@@ -3522,7 +3525,7 @@ if(!root||typeof WK==='undefined'||typeof IMG==='undefined')return;
 const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* nouvelles affiches */
-IMG.f='win/hakimi.webp';IMG.fp='win/fauxpli_spread.webp';IMG.dl='win/pnl_dll10.webp';IMG.pe='win/peau_spread.webp';
+IMG.f='win/hakimi.webp';IMG.fp='win/fauxpli_spread.webp';IMG.dl='win/pnl_dll10.webp';IMG.pr='win/psg_roma.webp';IMG.sb='win/starboy10.webp';IMG.pe='win/peau_spread.webp';
 const TH={fp:'win/fauxpli_c1.webp',pe:'win/peau_c1.webp'};
 IMG.g='win/wemby.webp';IMG.h='win/curry.webp';
 WK.f={t:'Hakimi',c:'Affiche de performance · Paris Saint-Germain',a:'Célébrer une soirée à 3 buts et 2 passes décisives par la joie plutôt que par la force : le sourire du joueur devient le sujet de l’affiche.',p:'Double exposition : le portrait en gros plan, à gauche, se dissout dans une brume bleu nuit et laisse place à la course de célébration sur la pelouse. Le nom descend lettre par lettre le long du bord gauche, les statistiques ferment le bas.',y:'Capitales sans empattements très espacées, blanc cassé. Le nom vertical rythme l’image comme une colonne, la ligne de stats se lit d’un seul coup d’œil.',k:['#06161b','#213826','#c8173a','#a89e91','#f1efe9']};
@@ -3535,12 +3538,15 @@ WK.pe={t:'Peau d’écran',c:'Couverture de livre · 1re et 4e de couverture · 
 
 WK.dl={t:'Dans la légende',c:'Édition 10 ans · pochette d’album · PNL · concept non officiel',a:'Fêter les dix ans de « Dans la légende » sans refaire la pochette d’origine : garder le face-à-face des deux frères et faire entrer dans l’image le rêve d’ailleurs qui traverse l’album, un coucher de soleil sur la mer, avec une palmeraie au loin.',p:'Les deux visages, coupés par les bords, se regardent de part et d’autre d’un ciel nocturne qui ouvre un couloir au centre. L’horizon n’apparaît que dans les verres des lunettes, en orange et magenta, seule source chaude de l’image. Le logo de PNL flotte en haut de ce couloir, le titre le ferme en bas.',y:'Titre en capitales géométriques fines et très espacées, encadré de doubles filets, dans l’esprit des génériques des années 80. « Édition 10 ans » en capitales plus petites, dessous, pour ne pas concurrencer le titre.',k:['#111b46','#184774','#488da0','#c2318f','#ff7d3a']};
 
+WK.pr={t:'PSG – AS Roma',c:'Affiche de match · Ligue des champions · concept non officiel',a:'Raconter le match du point de vue des visiteurs : les Romains arrivent à Paris, et la ville entière les attend. L’affiche joue le face-à-face avant le coup d’envoi, quand tout est encore possible.',p:'Trois joueurs parisiens dominent le haut de l’image comme des monuments, de part et d’autre de la tour Eiffel, au-dessus du Parc des Princes. Au premier plan, Dybala, Soulé et Mancini remontent de dos une avenue d’automne vers le stade, entre les supporters et les drapeaux giallorossi. Un drapeau romain flotte sur le bord droit et referme le cadre.',y:'Titre en linéale condensée très grasse, bleu nuit, calé en haut à gauche. Compétition et date en capitales espacées, en contrepoint à droite et en bas, sur un fond papier légèrement texturé qui donne un air d’affiche imprimée.',k:['#dfc9b8','#1f2a4d','#c0242f','#813b39','#e3a23b']};
+WK.sb={t:'Starboy',c:'Édition 10 ans · pochette d’album · The Weeknd · concept non officiel',a:'Pour les dix ans de Starboy, reprendre la croix lumineuse de la pochette d’origine et la transformer en porte : l’artiste ne pose plus devant elle, il y entre, de dos, comme on referme une époque.',p:'Le X rouge et bleu cobalt occupe le centre et se reflète au sol en longs faisceaux. La silhouette, seule source sombre au milieu de la lumière, marche vers le point de croisement. Le titre écrase tout le haut de l’image, les mentions restent discrètes dans les deux coins du bas.',y:'Titre en capitales très grasses et serrées, jaune, à la texture usée d’une impression sérigraphiée, en clin d’œil au lettrage d’origine. Mentions en linéale grasse crème, « The Weeknd » et la date en plus grand, le reste en dessous.',k:['#060609','#e3102b','#2b3fd6','#f2cd2e','#efe6d2']};
+
 const LC=typeof LCA!=='undefined'?LCA:{};
 const CATS=[
-  {k:'sport',t:'Designs sportifs',d:'Affiches de match et de performance',items:[['f',1],['g',1],['h',1],['d'],['c'],['a'],['b']]},
+  {k:'sport',t:'Designs sportifs',d:'Affiches de match et de performance',items:[['pr',1],['f',1],['g',1],['h',1],['d'],['c'],['a'],['b']]},
   {k:'film',t:'Affiches de films',d:'Redesigns et posters de cinéma',items:[['e']]},
   {k:'livre',t:'Couvertures de livres',d:'1re et 4e de couverture · édition',items:[['pe',1],['fp',1]]},
-  {k:'album',t:'Covers d’album',d:'Pochettes et visuels musicaux',items:[['dl',1]]},
+  {k:'album',t:'Covers d’album',d:'Pochettes et visuels musicaux',items:[['sb',1],['dl',1]]},
   {k:'logo',t:'Logos',d:'Identités et emblèmes',items:[['asptt'],['lcsb']]},
   {k:'autres',t:'Autres',d:'Concepts et projets hors cadre',items:[['f44']]}
 ];
@@ -3552,7 +3558,7 @@ const PROJ={
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let nProj=0;
 CATS.forEach((c,ci)=>{
-  const row=document.createElement('section');row.className='wn-row';row.setAttribute('aria-label',c.t);
+  const row=document.createElement('section');row.className='wn-row';row.dataset.k=c.k;row.setAttribute('aria-label',c.t);
   let h='<div class="wn-rh"><h3><i>0'+(ci+1)+'</i>'+esc(c.t)+'</h3><p>'+esc(c.d)+(c.items.length?' · '+c.items.length+' projet'+(c.items.length>1?'s':''):'')+'</p>'+
     '<div class="wn-nav"><button type="button" class="pv" aria-label="Projets précédents">←</button><button type="button" class="nx" aria-label="Projets suivants">→</button></div></div><div class="wn-track" role="list">';
   c.items.forEach((it,i)=>{
