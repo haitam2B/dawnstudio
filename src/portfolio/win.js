@@ -6,15 +6,22 @@ if(!root||typeof WK==='undefined'||typeof IMG==='undefined')return;
 const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* nouvelles affiches */
-IMG.f='win/hakimi.webp';IMG.g='win/wemby.webp';IMG.h='win/curry.webp';
+IMG.f='win/hakimi.webp';IMG.fp='win/fauxpli_spread.webp';IMG.pe='win/peau_spread.webp';
+const TH={fp:'win/fauxpli_c1.webp',pe:'win/peau_c1.webp'};
+IMG.g='win/wemby.webp';IMG.h='win/curry.webp';
 WK.f={t:'Hakimi',c:'Affiche de performance · Paris Saint-Germain',a:'Célébrer une soirée à 3 buts et 2 passes décisives par la joie plutôt que par la force : le sourire du joueur devient le sujet de l’affiche.',p:'Double exposition : le portrait en gros plan, à gauche, se dissout dans une brume bleu nuit et laisse place à la course de célébration sur la pelouse. Le nom descend lettre par lettre le long du bord gauche, les statistiques ferment le bas.',y:'Capitales sans empattements très espacées, blanc cassé. Le nom vertical rythme l’image comme une colonne, la ligne de stats se lit d’un seul coup d’œil.',k:['#06161b','#213826','#c8173a','#a89e91','#f1efe9']};
 WK.g={t:'Wemby',c:'Affiche de performance · San Antonio Spurs',a:'52 points, 24 rebonds, 8 contres : un soir hors norme mérite une image presque mythologique. Le cri du joueur sous un faisceau de lumière, comme une apparition.',p:'Joueur de profil, tête renversée vers la source lumineuse. Des ondes de lumière s’échappent de son dos comme des ailes. Score et logos en haut à droite, nom vertical à gauche, statistiques alignées en bas.',y:'Capitales romaines à empattements, ciselées dans un métal argent-or, pour donner au nom le poids d’une inscription gravée. Stats en capitales fines très espacées.',k:['#0d0f11','#1e1f21','#464140','#bfb8bb','#c9b98f']};
 WK.h={t:'Curry',c:'Affiche de performance · Golden State Warriors',a:'Prendre le contre-pied des affiches sombres : une version claire, aérienne, où le dribble de Curry suffit à raconter ses 44 points.',p:'Fond blanc, joueur en pied en plein dribble, légèrement décalé à droite. Une courbe du terrain et deux traits de vitesse donnent le mouvement, le reflet bleu et jaune au sol rappelle les couleurs des Warriors.',y:'Nom vertical en capitales géométriques très fines, bleu acier. Score et statistiques en sans-serif gras bleu marine pour rester lisibles sur le blanc.',k:['#fdfdfe','#1d428a','#ffc72c','#6b8fd6','#bbafac']};
+
+/* couvertures de livres : la vignette montre la 1re de couverture, la vue agrandie montre la 1re et la 4e */
+WK.fp={t:'Faux pli',c:'Couverture de livre · 1re et 4e de couverture · Cahiers de culture visuelle N° 01',a:'Un livre documentaire sur l’art digital, tiraillé entre la règle et l’accident. La couverture devait montrer cette tension en une seule image : une forme parfaitement calculée que quelque chose vient dérégler.',p:'Sur la 1re de couverture, un tube annelé noué sur lui-même occupe le haut de la page, tranché par de fines bandes décalées comme un bug d’affichage. Le titre s’installe dessous, très grand. En 4e, le même nœud remonte par le bas de la page et laisse le haut au texte de présentation, qui cite Bridget Riley, Vera Molnár et Rosa Menkman.',y:'Titre en serif classique, « Faux » en romain et « pli » en italique : la lettre penche comme le pli qu’elle nomme. Le sous-titre et les mentions de collection restent en sans-serif sobre, avec des filets fins pour cadrer la page.',k:['#e4dafc','#2a1530','#6a1f4f','#f26a2b','#fbb57e']};
+WK.pe={t:'Peau d’écran',c:'Couverture de livre · 1re et 4e de couverture · Cahiers de culture visuelle N° 02',a:'Le portrait à l’âge du pixel : combien de signes faut-il pour qu’un visage reste un visage ? La couverture répond en montrant la disparition progressive des détails.',p:'En 1re de couverture, un profil en noir et blanc se défait de gauche à droite : la peau devient trame de points, puis caractères ASCII. En 4e, un gros plan sur l’œil reprend le même passage de la photo au texte, au-dessus d’une présentation qui relie la sérigraphie de Warhol aux portraits ASCII de Vuk Ćosić.',y:'Grotesque grasse et compacte pour le titre, posée en blanc cassé sur le portrait. Texte courant et mentions dans la même famille, en vert profond sur un aplat vert acide qui reprend la couleur de la trame.',k:['#07221d','#526e52','#ccf363','#bacd91','#f3ecdc']};
 
 const LC=typeof LCA!=='undefined'?LCA:{};
 const CATS=[
   {k:'sport',t:'Designs sportifs',d:'Affiches de match et de performance',items:[['f',1],['g',1],['h',1],['d'],['c'],['a'],['b']]},
   {k:'film',t:'Affiches de films',d:'Redesigns et posters de cinéma',items:[['e']]},
+  {k:'livre',t:'Couvertures de livres',d:'1re et 4e de couverture · édition',items:[['pe',1],['fp',1]]},
   {k:'album',t:'Covers d’album',d:'Pochettes et visuels musicaux',items:[],soon:'Les premières pochettes arrivent bientôt'},
   {k:'logo',t:'Logos',d:'Identités et emblèmes',items:[['asptt'],['lcsb']]},
   {k:'autres',t:'Autres',d:'Concepts et projets hors cadre',items:[['f44']]}
@@ -42,7 +49,7 @@ document.getElementById('wnC').dataset.v=CATS.length;document.getElementById('wn
 
 /* chargement des images, une fois la scène ouverte */
 let loaded=false;
-function load(){if(loaded)return;loaded=true;root.querySelectorAll('img[data-src]').forEach(im=>{im.src=IMG[im.dataset.src]})}
+function load(){if(loaded)return;loaded=true;root.querySelectorAll('img[data-src]').forEach(im=>{im.src=TH[im.dataset.src]||IMG[im.dataset.src]})}
 
 /* ouverture : vue agrandie (affiches) ou projet complet */
 root.addEventListener('click',e=>{
