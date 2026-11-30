@@ -139,3 +139,7 @@ body.warp #s-accueil .sub{opacity:0!important;transition:opacity .5s}
 @media (max-height:540px){.vv-q{top:12%;font-size:1.2rem}.vv-opt{top:calc(55% + var(--oy)*30vh)}.vv-opt span{display:none}}
 .vv-fb[hidden]{display:none}
 @media (max-width:760px){.vv-past img{width:120px}}
+
+.vv-price{margin:-.2rem 0 1rem;font:italic 400 .95rem var(--serif);color:var(--dim)}.vv-price b{font:800 .95rem var(--sans);color:var(--ice);font-style:normal}
+.vv-next{margin:.2rem auto 1rem;max-width:30rem;font:italic 400 .95rem/1.5 var(--serif);color:#cfcfd8}
+.vv-svc{margin:-.6rem 0 1rem;font:italic 400 .92rem var(--serif);color:var(--dim)}.vv-svc b{font:700 .92rem var(--sans);color:var(--ink);font-style:normal}

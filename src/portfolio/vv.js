@@ -26,6 +26,9 @@ const F={
   format:{l:'Format',t:'chips',req:1,o:['A4','A3','A2','40 × 60 cm','50 × 70 cm','Story 9:16','Carré 1:1','Autre']},
   support:{l:'Impression ou numérique',t:'chips',req:1,o:['Impression','Numérique','Les deux']},
   sport:{l:'Sport',t:'chips',req:1,o:['Football','Basketball','Rugby'],def:'Football'},
+  formatPoch:{l:'Format',t:'chips',req:1,o:['Single','EP','Album']},
+  formatLivre:{l:'Couverture',t:'chips',req:1,o:['1re seule (ebook)','Couverture complète (impression)']},
+  title:{l:'Titre',t:'text',req:1,ph:'Titre du livre, de l’album ou du single'},
   qty:{l:'Nombre de maillots (facultatif)',t:'number',req:0,ph:'Ex. : 25'},
   platforms:{l:'Plateformes',t:'multi',req:1,o:['Instagram','TikTok','Facebook','LinkedIn','X','YouTube','Snapchat','Pinterest']},
   count:{l:'Nombre de posts',t:'chips',req:1,o:['1','3','5','10','20 et +']},
@@ -34,12 +37,15 @@ const F={
   comment:{l:'Commentaire',t:'area',req:0,ph:'Délais, budget, contraintes…'},
   email:{l:'Votre e-mail',t:'email',req:1,ph:'vous@exemple.fr'}
 };
+const PRICE={da:'à partir de 690 €',affiche:'à partir de 119 €',logo:'à partir de 269 €',reseaux:'à partir de 209 € les 3 visuels',sport:'sur devis',art:'à partir de 139 €',pochette:'à partir de 79 €',livre:'à partir de 139 €'};
 const TYPES={
   da:{t:'Refonte de direction artistique',k:'da',intro:'Racontez qui vous êtes : nous construirons l’univers ensemble.',prev:'da',f:['name','activity','vision','colorsOpt','files','email']},
   affiche:{t:'Affiche · poster',k:'gfx',intro:'Une feuille blanche, vos couleurs, votre message.',prev:'sheet',f:['colors','name','natureAff','format','support','files','comment','email']},
   logo:{t:'Logo',k:'gfx',intro:'Une étoile blanche à habiller de vos trois couleurs.',prev:'star',f:['colors','name','natureLogo','files','comment','email']},
   reseaux:{t:'Réseaux sociaux',k:'gfx',intro:'Choisissez vos plateformes et le rythme de publication.',prev:'soc',f:['platforms','count','postkind','colorsOpt','name','files','comment','email']},
   sport:{t:'Design sportif',k:'gfx',intro:'Faites tourner le maillot, il prend vos couleurs en direct.',prev:'jersey',f:['sport','colors','name','natureSport','qty','files','comment','email']},
+  pochette:{t:'Pochette d’album ou de single',k:'gfx',intro:'Un carré blanc pour donner un visage à votre musique.',prev:'sheet',f:['formatPoch','title','idea','colorsOpt','files','comment','email']},
+  livre:{t:'Couverture de livre',k:'gfx',intro:'Une couverture qui donne envie d’ouvrir le livre.',prev:'sheet',f:['formatLivre','title','idea','colorsOpt','files','comment','email']},
   art:{t:'Visuel artistique',k:'gfx',intro:'Une toile blanche pour votre idée.',prev:'sheet',f:['colors','name','idea','format','support','files','comment','email']}
 };
 
@@ -69,7 +75,7 @@ qa('.vv-opt[data-g]').forEach(b=>b.onclick=()=>openForm(b.dataset.g));
 /* ---------- formulaire ---------- */
 function openForm(type){
   S.type=type;S.val={};S.colors=[];S.files=[];const T=TYPES[type];
-  let h='<h2>'+esc(T.t)+'</h2><p class="vv-intro">'+esc(T.intro)+'</p><input class="vv-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">';
+  let h='<h2>'+esc(T.t)+'</h2><p class="vv-intro">'+esc(T.intro)+'</p><p class="vv-price">Tarif indicatif : <b>'+esc(S.svcPrice||PRICE[type]||'sur devis')+'</b> · devis gratuit sous 24 h (jours ouvrés)</p>'+(S.svc?'<p class="vv-svc">Prestation choisie : <b>'+esc(S.svc)+'</b></p>':'')+'<input class="vv-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">';
   for(const k of T.f){const d=F[k],id='vvf_'+k,lab=esc(d.l)+(d.req?' <em>*</em>':'');
     if(d.t==='text'||d.t==='email'||d.t==='number')h+='<div class="vv-f"><label for="'+id+'">'+lab+'</label><input id="'+id+'" data-k="'+k+'" type="'+d.t+'"'+(d.t==='email'?' autocomplete="email" inputmode="email"':'')+(d.t==='number'?' min="1" inputmode="numeric"':'')+' placeholder="'+esc(d.ph||'')+'"'+(d.req?' required':'')+'><p class="vv-err" data-e="'+k+'"></p></div>';
     else if(d.t==='area')h+='<div class="vv-f"><label for="'+id+'">'+lab+'</label><textarea id="'+id+'" data-k="'+k+'" placeholder="'+esc(d.ph||'')+'"'+(d.req?' required':'')+'></textarea></div>';
@@ -204,15 +210,15 @@ function jerseyTick(dt,t){if(!J||!J.on||S.step!=='form'||TYPES[S.type]?.prev!=='
 
 /* ---------- envoi ---------- */
 function summary(){
-  const T=TYPES[S.type],L=['Nouveau projet · Dawn Studio','Parcours : '+(S.kind==='da'?'Refonte de direction artistique':'Visuels graphiques'),'Type : '+T.t,''];
+  const T=TYPES[S.type],L=['Nouveau projet · Dawn Studio','Parcours : '+(S.kind==='da'?'Refonte de direction artistique':'Visuels graphiques'),'Type : '+T.t].concat(S.svc?['Prestation choisie : '+S.svc+' ('+(S.svcPrice||'')+')']:[]).concat(['']);
   for(const k of T.f){const d=F[k];let v;if(d.t==='colors')v=S.colors.join(', ');else if(d.t==='files')v=S.files.map(f=>f.name).join(', ');else{v=S.val[k];if(Array.isArray(v))v=v.join(', ')}
     if(v)L.push(d.l.replace(' (facultatif)','')+' : '+v)}
   return L.join('\n');
 }
 async function send(){
   const T=TYPES[S.type],fd=new FormData();
-  fd.append('_subject','Votre vision · '+T.t+' · '+(S.val.name||''));fd.append('_template','table');fd.append('_captcha','false');fd.append('_replyto',S.val.email||'');
-  fd.append('Parcours',S.kind==='da'?'Refonte de direction artistique':'Visuels graphiques');fd.append('Type',T.t);
+  fd.append('_subject','Votre vision · '+T.t+' · '+(S.val.name||S.val.title||''));fd.append('_template','table');fd.append('_captcha','false');fd.append('_replyto',S.val.email||'');
+  fd.append('Parcours',S.kind==='da'?'Refonte de direction artistique':'Visuels graphiques');fd.append('Type',T.t);if(S.svc)fd.append('Prestation choisie',S.svc+' ('+(S.svcPrice||'')+')');
   for(const k of T.f){const d=F[k];if(d.t==='files')continue;let v=d.t==='colors'?S.colors.join(', '):S.val[k];if(Array.isArray(v))v=v.join(', ');if(v)fd.append(d.l,v)}
   S.files.forEach((f,i)=>fd.append('attachment'+(i?i:''),f,f.name));
   try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);
@@ -302,7 +308,7 @@ function render(t,dt){
   ctx.globalCompositeOperation='source-over';
 }
 
-function reset(){S.kind='';S.type='';S.val={};S.colors=[];S.files=[];S.prog=0;S.hist=[];S.finT=0;els.form.innerHTML='';els.prev.innerHTML='';setPast();vv.style.removeProperty('--c1');vv.style.removeProperty('--c2');vv.style.removeProperty('--c3')}
+function reset(){S.svc='';S.svcPrice='';S.kind='';S.type='';S.val={};S.colors=[];S.files=[];S.prog=0;S.hist=[];S.finT=0;els.form.innerHTML='';els.prev.innerHTML='';setPast();vv.style.removeProperty('--c1');vv.style.removeProperty('--c2');vv.style.removeProperty('--c3')}
 window.vvOpen=function(){
   if(S.open)return;S.open=true;reset();size();vv.hidden=false;q('main').inert=true;q('nav').inert=true;
   S.L=0;S.Lt=.06;ax=0;show('spark',false);requestAnimationFrame(()=>vv.classList.add('in'));
@@ -313,6 +319,15 @@ window.vvClose=function(){
   setTimeout(()=>{if(!S.open){vv.hidden=true;try{q('#s-accueil .t a').focus({preventScroll:true})}catch(e){}}},RM?0:1200);
 };
 window.vvIsOpen=()=>S.open;
+/* ouverture directe d'une prestation depuis les tarifs */
+window.vvOpenService=function(type,o){
+  if(!TYPES[type])return window.vvOpen();o=o||{};
+  if(!S.open){S.open=true;reset();size();vv.hidden=false;q('main').inert=true;q('nav').inert=true;ax=0;requestAnimationFrame(()=>vv.classList.add('in'))}
+  S.svc=o.svc||'';S.svcPrice=o.price||'';S.L=.2;S.step='spark';S.hist=[];
+  S.kind=TYPES[type].k;show('kind');if(S.kind==='gfx')show('gfx');setPast();
+  openForm(type);
+  if(o.preset)for(const k in o.preset){const g=els.form.querySelector('.vv-chips[data-k="'+k+'"]');const b=g&&[...g.querySelectorAll('.vv-chip')].find(x=>x.dataset.v===o.preset[k]);if(b)b.click()}
+};
 window.vvTick=function(t){if(!S.open&&vv.hidden)return;const dt=Math.min(.05,(t-lt)/1000||.016);lt=t;render(t,dt);jerseyTick(dt,t)};
 window.__vv=S;
 })();

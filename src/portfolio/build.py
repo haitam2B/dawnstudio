@@ -19,11 +19,11 @@ def once(s,old,new):
     return s.replace(old,new)
 
 # 1. CSS
-s=once(base,'</style>',rd(SRC+'lc.css')+rd(SRC+'ap.css')+rd(SRC+'hm.css')+rd(SRC+'vv.css')+rd(SRC+'f44.css')+rd(SRC+'ct.css')+rd(SRC+'win.css')+'\n</style>')
+s=once(base,'</style>',rd(SRC+'lc.css')+rd(SRC+'ap.css')+rd(SRC+'hm.css')+rd(SRC+'vv.css')+rd(SRC+'f44.css')+rd(SRC+'ct.css')+rd(SRC+'win.css')+rd(SRC+'tf.css')+'\n</style>')
 
 # 2. scène Direction artistique : phrase d'indice + bulle
 old_sub='<p class="sub">Choisir l’image, le ton et la forme d’un projet, du logo à l’affiche, pour que tout se reconnaisse au premier regard.</p>'
-new_sub='<p class="sub">Choisir l’image, le ton et la forme d’un projet, du logo à l’affiche. Trois planètes de cristal flottent dans ce ciel : approchez-vous, puis cliquez pour ouvrir un projet.</p>\n    '+rd(SRC+'lc_orb.html')+'\n    '+rd(SRC+'f44_orb.html')+'\n    '+rd(SRC+'ct_orb.html')
+new_sub='<p class="sub">Choisir l’image, le ton et la forme d’un projet, du logo à l’affiche. Trois planètes de cristal et une étoile flottent dans ce ciel : approchez-vous, puis cliquez. L’étoile mène aux tarifs.</p>\n    '+rd(SRC+'tf_star.html')+'\n    '+rd(SRC+'lc_orb.html')+'\n    '+rd(SRC+'f44_orb.html')+'\n    '+rd(SRC+'ct_orb.html')
 s=once(s,old_sub,new_sub)
 
 # 2b. section Nouveauté : carte du dernier projet + nouvel e-mail de contact
@@ -77,14 +77,14 @@ s=s[:_wi]+rd(SRC+'win.html').rstrip('\n')+s[_wj:]
 three=rd(THREE)
 assert '</script' not in three.lower()
 marker='<script>const IMG='
-s=once(s,marker,rd(SRC+'f44.html')+rd(SRC+'vv.html')+rd(SRC+'ct.html')+rd(SRC+'lc_overlay.html')+'\n<script type="text/plain" id="three-src">'+three+'</script>\n'+marker)
+s=once(s,marker,rd(SRC+'f44.html')+rd(SRC+'vv.html')+rd(SRC+'tf.html')+rd(SRC+'ct.html')+rd(SRC+'lc_overlay.html')+'\n<script type="text/plain" id="three-src">'+three+'</script>\n'+marker)
 
 # 4. accroches dans le script existant
 s=once(s,'blur();spin();','blur();if(window.lcTick)lcTick(t);if(window.apTick)apTick(t);if(window.hmTick)hmTick(t);if(window.skyTick)skyTick(t);if(window.vvTick)vvTick(t);if(window.f44Tick)f44Tick(t);if(window.ctTick)ctTick(t);')
 s=once(s,"if(e.key==='Escape'){if(!lb.hidden)hide();else go('accueil')}","if(e.key==='Escape'){if(window.nwVidBig&&nwVidBig())nwVidSmall();else if(window.vvIsOpen&&vvIsOpen())vvClose();else if(window.f44IsOpen&&f44IsOpen())f44Close();else if(window.ctIsOpen&&ctIsOpen())ctClose();else if(window.lcIsOpen&&lcIsOpen())lcClose();else if(!lb.hidden)hide();else go('accueil')}")
 
 # 5. scripts du projet
-tail='<script>const LCA='+json.dumps(LCA,separators=(',',':'))+';</script>\n<script>\n'+rd(SRC+'lcsb3d.js')+'\n</script>\n<script>\n'+rd(SRC+'lc.js')+'\n</script>\n<script>\n'+rd(SRC+'ap.js')+'\n</script>\n<script>\n'+rd(SRC+'hm.js')+'\n</script>\n<script>\n'+rd(SRC+'sky.js')+'\n</script>\n<script>\n'+rd(SRC+'vv.js')+'\n</script>\n<script>\n'+rd(SRC+'f44.js').replace('/*F44META*/null',rd('/home/claude/f44/out/meta.json'))+'\n</script>\n<script>\n'+rd(SRC+'ct.js')+'\n</script>\n<script>\n'+rd(SRC+'win.js')+'\n</script>\n</body>'
+tail='<script>const LCA='+json.dumps(LCA,separators=(',',':'))+';</script>\n<script>\n'+rd(SRC+'lcsb3d.js')+'\n</script>\n<script>\n'+rd(SRC+'lc.js')+'\n</script>\n<script>\n'+rd(SRC+'ap.js')+'\n</script>\n<script>\n'+rd(SRC+'hm.js')+'\n</script>\n<script>\n'+rd(SRC+'sky.js')+'\n</script>\n<script>\n'+rd(SRC+'vv.js')+'\n</script>\n<script>\n'+rd(SRC+'f44.js').replace('/*F44META*/null',rd('/home/claude/f44/out/meta.json'))+'\n</script>\n<script>\n'+rd(SRC+'ct.js')+'\n</script>\n<script>\n'+rd(SRC+'win.js')+'\n</script>\n<script>\n'+rd(SRC+'tf.js')+'\n</script>\n</body>'
 s=once(s,'</body>',tail)
 open(OUT,'w',encoding='utf-8').write(s)
 b=open(OUT,'rb').read()
