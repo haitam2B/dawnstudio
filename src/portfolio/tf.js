@@ -50,7 +50,7 @@ function hide(quick){
   if(!open)return;open=false;clearTimeout(tm);main.inert=false;nav.inert=false;
   if(location.hash==='#tarifs'){try{history.replaceState(null,'',location.pathname+location.search+'#'+(typeof cur!=='undefined'?cur:'accueil'))}catch(e){}}
   const fin=()=>{tf.hidden=true;tf.classList.remove('in','warp','out');tf.style.transition='';tf.style.clipPath='';star&&star.classList.remove('go');if(!quick){try{(from||last)&&(from||last).focus({preventScroll:true})}catch(e){}}};
-  const vis=from&&from.getBoundingClientRect().width&&typeof cur!=='undefined'&&cur==='direction';
+  const vis=from&&from.getBoundingClientRect().width&&from.closest('.scene.on');
   if(RM){fin();return}
   if(vis&&!quick){const g=geom(from);star&&star.classList.remove('go');
     tf.style.transition='none';tf.style.clipPath='circle('+g.R+'px at '+g.cx+'px '+g.cy+'px)';tf.getBoundingClientRect();
@@ -61,7 +61,7 @@ function hide(quick){
 window.tfOpen=show;window.tfClose=()=>hide();window.tfIsOpen=()=>open;
 $('#tfX').onclick=()=>hide();
 $('#tfGo').onclick=()=>{hide(true);setTimeout(()=>window.vvOpen&&window.vvOpen(),RM?0:450)};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href="#tarifs"]');if(!a)return;e.preventDefault();show(a)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#tarifs"]');if(!a)return;e.preventDefault();e.stopPropagation();show(a)});
 document.addEventListener('keydown',e=>{if(open&&e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();hide()}},true);
 addEventListener('hashchange',()=>{if(location.hash==='#tarifs')show()});
 if(location.hash==='#tarifs')show();

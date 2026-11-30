@@ -57,3 +57,9 @@
   .ap-intro{gap:.4rem}.ap-eye{display:none}
 }
 @media (prefers-reduced-motion:reduce){.ap-eye,.ap-hint{opacity:1}}
+
+/* Tarifs & paiement */
+.ap-pay{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem!important}
+.ap-pay span{padding:.28rem .7rem;border-radius:999px;background:rgba(139,92,246,.16);border:1px solid rgba(169,139,255,.3);font:700 .7rem/1.2 var(--sans)!important;letter-spacing:.12em;text-transform:uppercase;color:#d9ccff!important}
+@media (max-width:760px){.ap-pay{margin-top:.6rem!important}.ap-pay span{font-size:.62rem!important;padding:.22rem .55rem}}
+@media (max-height:540px){.ap-pay{display:none}}

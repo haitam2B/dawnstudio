@@ -408,6 +408,12 @@ html{overflow:hidden}.scene{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.ap-eye,.ap-hint{opacity:1}}
 
+/* Tarifs & paiement */
+.ap-pay{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem!important}
+.ap-pay span{padding:.28rem .7rem;border-radius:999px;background:rgba(139,92,246,.16);border:1px solid rgba(169,139,255,.3);font:700 .7rem/1.2 var(--sans)!important;letter-spacing:.12em;text-transform:uppercase;color:#d9ccff!important}
+@media (max-width:760px){.ap-pay{margin-top:.6rem!important}.ap-pay span{font-size:.62rem!important;padding:.22rem .55rem}}
+@media (max-height:540px){.ap-pay{display:none}}
+
 /* ===== Accueil : DAWN STUDIO dans l'arche ===== */
 #s-accueil .t{position:absolute;left:50%;top:calc(var(--hy,53vh) - var(--r,30vh)*.42);translate:-50% -50%;margin:0;font-size:calc(var(--r,30vh)*.3);line-height:.9;letter-spacing:.01em;white-space:nowrap;text-shadow:0 0 34px rgba(139,92,246,.55),0 0 2px rgba(201,244,248,.5)}
 #s-accueil .t .w{display:block}
@@ -1238,15 +1244,22 @@ body.warp #s-accueil .sub{opacity:0!important;transition:opacity .5s}
         <h3>Créer avec vous</h3>
         <p>Dawn Studio ne crée pas pour vous, il crée avec vous. On écoute, on comprend ce que vous incarnez, puis on lui donne forme ensemble : votre vision devient la nôtre.</p>
       </article>
-      <article class="ap-card" data-pos="r" aria-hidden="true">
-        <p class="ap-n"><b>03</b> Contact</p>
+      <article class="ap-card ap-tf" data-pos="r" aria-hidden="true">
+        <p class="ap-n"><b>03</b> Tarifs &amp; paiement</p>
+        <h3>Des prix clairs</h3>
+        <p>Affiches dès 119&nbsp;€, pochettes dès 79&nbsp;€, logos dès 269&nbsp;€, refonte de direction artistique dès 690&nbsp;€. Devis gratuit sous 24&nbsp;h ouvrées, acompte de 40&nbsp;% pour démarrer, aperçus avec filigrane jusqu’au solde.</p>
+        <p class="ap-pay"><span>Virement</span><span>PayPal</span><span>Carte bancaire</span></p>
+        <p class="ap-links"><a href="#tarifs">Voir tous les tarifs →</a></p>
+      </article>
+      <article class="ap-card" data-pos="l" aria-hidden="true">
+        <p class="ap-n"><b>04</b> Contact</p>
         <h3>Entrer en orbite</h3>
         <p>Pour suivre les projets ou en lancer un, deux portes d’entrée pour l’instant.</p>
         <p class="ap-links"><a href="https://www.tiktok.com/@dawnstudio.design" target="_blank" rel="noopener noreferrer">TikTok · @dawnstudio.design ↗</a><a href="mailto:studiodawn.design@proton.me">studiodawn.design@proton.me</a></p>
       </article>
       <div class="ap-end" aria-hidden="true"><p class="ap-brand">DAWN STUDIO</p><button type="button" id="apBack">↑ Revenir au début</button></div>
       <div class="ap-rail" role="group" aria-label="Étapes du chemin">
-        <button type="button" aria-label="L’aube de l’innovation"></button><button type="button" aria-label="L’humain, augmenté"></button><button type="button" aria-label="Créer avec vous"></button><button type="button" aria-label="Entrer en orbite"></button><button type="button" aria-label="L’horizon Dawn Studio"></button>
+        <button type="button" aria-label="L’aube de l’innovation"></button><button type="button" aria-label="L’humain, augmenté"></button><button type="button" aria-label="Créer avec vous"></button><button type="button" aria-label="Des prix clairs : tarifs et paiement"></button><button type="button" aria-label="Entrer en orbite"></button><button type="button" aria-label="L’horizon Dawn Studio"></button>
       </div>
     </div>
   </section>
@@ -2436,8 +2449,8 @@ function flush(){
 }
 
 /* ---------- voyage ---------- */
-const TRAVEL=90,DF=14,Z=[30,55,80],SIDE=[-1,1,-1];
-const STEP=[0,(Z[0]-DF)/TRAVEL,(Z[1]-DF)/TRAVEL,(Z[2]-DF)/TRAVEL,1];
+const TRAVEL=115,DF=14,Z=[30,55,80,105],SIDE=[-1,1,-1,1];
+const STEP=[0,(Z[0]-DF)/TRAVEL,(Z[1]-DF)/TRAVEL,(Z[2]-DF)/TRAVEL,(Z[3]-DF)/TRAVEL,1];
 const PL=TRAVEL+40;
 const cxPath=z=>Math.sin(z*.07+.6)*1.1*Math.pow(1-clamp(z/PL,0,1),1.2);
 const PATH=[];for(let i=0;i<2600;i++){const z=rnd()*PL,g=gauss();PATH.push({z,u:g*.42,tw:rnd()*6.283,c:Math.abs(g)<.5?(rnd()<.5?4:3):(rnd()<.6?3:(rnd()<.5?1:5)),s:.6+rnd()*.9})}
@@ -2537,7 +2550,50 @@ function makeTree(){
   W9.forEach((w,i)=>{for(let j=0;j<90;j++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=.055*Math.cbrt(rnd());add(o,w[0]+s*Math.cos(t)*r,w[1]+u*r,w[2]+s*Math.sin(t)*r,j<20?4:(i<3?5:i<6?3:1),1.1,.7,.55+i*.04)}});
   return finalize(o,0,0);
 }
-/* 3 · galaxie */
+/* 3 · une main ouverte et une pièce frappée de l'arche Dawn Studio */
+function makeCoin(){
+  const o=Form('coin');o.yaw0=0;o.auto=0;o.sway=.42;
+  // silhouette de la main, de face, paume vers nous (distance signée)
+  const sdSeg=(px,py,ax,ay,bx,by,r)=>{const pax=px-ax,pay=py-ay,bax=bx-ax,bay=by-ay,h=clamp((pax*bax+pay*bay)/(bax*bax+bay*bay),0,1);return Math.hypot(pax-bax*h,pay-bay*h)-r};
+  const sdRB=(px,py,cx,cy,hx,hy,r)=>{const qx=Math.abs(px-cx)-hx+r,qy=Math.abs(py-cy)-hy+r;return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-r};
+  const FG=[[-.235,-.12,-.13,.44,.072],[-.08,-.1,-.04,.52,.078],[.075,-.1,.05,.49,.075],[.215,-.12,.15,.38,.064]].map(([x,y,a,l,r])=>[x,y,x+Math.sin(a)*l,y+Math.cos(a)*l,r]);
+  const TH=[[.24,-.5,.43,-.3,.088],[.43,-.3,.55,-.08,.074]];
+  function sd(x,y){let d=sdRB(x,y,0,-.36,.31,.31,.13);
+    for(const f of FG)d=Math.min(d,sdSeg(x,y,f[0],f[1],f[2],f[3],f[4]));
+    for(const t of TH)d=Math.min(d,sdSeg(x,y,t[0],t[1],t[2],t[3],t[4]));
+    d=Math.min(d,sdSeg(x,y,0,-.62,0,-.88,.235));return d}
+  const tilt=.36,ct=Math.cos(tilt),st=Math.sin(tilt);
+  const put=(x,y,z,c,s,a)=>add(o,x,y*ct-z*st,y*st+z*ct,c,s,a);
+  const fade=y=>y<-.62?Math.max(0,1-(-.62-y)/.28):1;
+  let nOut=0,nIn=0,tries=0;
+  while((nOut<2600||nIn<1700)&&tries<400000){tries++;
+    const x=-.62+rnd()*1.3,y=-.9+rnd()*1.4,d=sd(x,y);
+    if(Math.abs(d)<.007&&nOut<2600){nOut++;const fz=(rnd()<.5?-1:1)*.035;put(x,y,fz,rnd()<.45?2:(rnd()<.6?1:4),.9+rnd()*.5,.95*fade(y))}
+    else if(d<-.01&&nIn<1700){nIn++;put(x,y,(rnd()-.5)*.05,rnd()<.6?0:6,.7+rnd()*.5,(.22+.3*Math.min(1,-d/.06))*fade(y))}}
+  // plis des doigts et lignes de la main
+  for(const f of FG)for(const t of[.38,.68])for(let k=0;k<26;k++){const u=(rnd()*2-1)*f[4]*.8,mx=lerp(f[0],f[2],t),my=lerp(f[1],f[3],t),l=Math.hypot(f[2]-f[0],f[3]-f[1]),nx=(f[3]-f[1])/l,ny=-(f[2]-f[0])/l;put(mx+nx*u,my+ny*u,-.03,2,.8,.5)}
+  const curve=(pts,n,c,a)=>{for(let k=0;k<n;k++){const t=rnd()*(pts.length-1),i=Math.min(pts.length-2,t|0),f=t-i;put(lerp(pts[i][0],pts[i+1][0],f),lerp(pts[i][1],pts[i+1][1],f),-.04,c,.9,a)}};
+  curve([[-.26,-.2],[-.08,-.24],[.12,-.21],[.27,-.15]],150,3,.6);
+  curve([[-.25,-.3],[-.05,-.33],[.14,-.36]],110,3,.5);
+  curve([[.18,-.22],[.1,-.38],[.06,-.52],[.07,-.62]],140,3,.55);
+  // la pièce, qui flotte devant la paume
+  const CX=.02,CY=.7,CZ=-.1,R=.25,T=.04;o.cc=[CX,CY];
+  const c0=o.P.length;
+  const cp=(x,y,z,c,s,a)=>add(o,CX+x,CY+y,CZ+z,c,s,a);
+  for(let i=0;i<1000;i++){const a=rnd()*6.2832;cp(Math.cos(a)*R,Math.sin(a)*R,(rnd()*2-1)*T,rnd()<.55?4:3,.95,.9)}
+  for(const sg of[-1,1]){
+    for(let i=0;i<320;i++){const a=rnd()*6.2832;cp(Math.cos(a)*R*.87,Math.sin(a)*R*.87,sg*T,5,.8,.7)}
+    for(let i=0;i<650;i++){const a=rnd()*6.2832,r=R*.83*Math.sqrt(rnd());cp(Math.cos(a)*r,Math.sin(a)*r,sg*T,rnd()<.7?2:1,.7,.2)}
+    for(let i=0;i<460;i++){const a=Math.PI*rnd(),r=R*.5+(rnd()-.5)*.03;cp(Math.cos(a)*r,-.045+Math.sin(a)*r,sg*(T+.012),rnd()<.6?0:1,1.05,.95)}
+    for(let i=0;i<200;i++){const x=(rnd()*2-1)*R*.72;cp(x,-.065+(rnd()-.5)*.012,sg*(T+.012),rnd()<.6?5:3,1,(.5+.5*(1-Math.abs(x)/(R*.72)))*.95)}
+    for(let i=0;i<80;i++){const a=rnd()*6.2832;cp(Math.cos(a)*R*.95,Math.sin(a)*R*.95,sg*T,4,1.2,.9)}
+  }
+  o.coin=[c0,o.P.length];
+  // poussière d'étoiles qui tombe de la pièce dans la paume
+  for(let k=0;k<6;k++){const x0=(rnd()-.5)*.32,seq=[];for(let j=0;j<24;j++){const t=j/23;seq.push(add(o,x0*(1-t*.5),CY-R-.03-t*.9,CZ*(1-t)-.12*t,5,.6,.1))}o.PU.push({seq,o:rnd(),sp:.2+rnd()*.2})}
+  const r=finalize(o,0,-.02);let sx=0,sz=0;for(let j=o.coin[0];j<o.coin[1];j++){sx+=r.L[j*3];sz+=r.L[j*3+2]}const nC=o.coin[1]-o.coin[0];r.ccx=sx/nC;r.ccz=sz/nC;return r;
+}
+/* 4 · galaxie */
 function makeGalaxy(){
   const o=Form('galaxy');o.yaw0=0;o.auto=.05;o.tilt=1.12;
   for(let i=0;i<4400;i++){
@@ -2551,21 +2607,21 @@ function makeGalaxy(){
   for(let i=0;i<500;i++){const r=1+rnd()*.35,a=rnd()*6.283;add(o,Math.cos(a)*r,gauss()*.08,Math.sin(a)*r,rnd()<.5?0:3,.6,.18)}
   return finalize(o,0,0);
 }
-const F=[makeBrain(),makeTree(),makeGalaxy()];
+const F=[makeBrain(),makeTree(),makeCoin(),makeGalaxy()];
 F.forEach((o,i)=>{o.z=Z[i];o.side=SIDE[i]});
 
 /* ---------- mise à l'échelle ---------- */
 let W=0,H=0,DPR=1,f=1,hy=0,camY=1,MN=1,portrait=false,r0=1,r1=1,kf=1,stride=1;
-const FX=[0,0,0],FY=[0,0,0],FS=[1,1,1],HS=[1,1,1];
+const FX=[0,0,0,0],FY=[0,0,0,0],FS=[1,1,1,1],HS=[1,1,1,1];
 function size(){
   W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,1.5);
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
   portrait=W/H<.85;MN=Math.min(W,H);stride=W<760?2:1;
   hy=H*(portrait?.55:.63);f=H*.95;kf=f/DF;camY=.12*H*14/f;
   r0=MN*(portrait?.36:.27);r1=MN*(portrait?.47:.42);
-  for(let i=0;i<3;i++){
+  for(let i=0;i<F.length;i++){
     const sx=portrait?W/2:W/2+SIDE[i]*W*.2,sy=portrait?H*.29:H*.44;
-    let hs=portrait?W*.48:Math.min(H*.35,W*.22);if(i===2)hs*=1.18;
+    let hs=portrait?W*.48:Math.min(H*.35,W*.22);if(F[i].kind==='galaxy')hs*=1.18;
     FX[i]=(sx-W/2)/kf;FY[i]=camY-(sy-hy)/kf;FS[i]=hs/kf;HS[i]=hs;
   }
   root.style.setProperty('--hy',hy.toFixed(1)+'px');
@@ -2659,8 +2715,8 @@ function drawForm(i,t,cz,RM,dt){
   if(!(g&&g.mode==='rot'&&g.fi===i)){o.yaw+=o.vyaw+(RM?0:o.auto*dt);o.vyaw*=.95;if(!g)o.pitch*=.996}
   if(dz<DF*.3||dz>DF*3.6)return;
   const a=RM?1:sst(3.4*DF,1.45*DF,dz),A=a*sst(.32*DF,.7*DF,dz);if(A<.01)return;
-  const e=eio(a),grow=a*1.12,yw=o.yaw0+o.yaw,cy=Math.cos(yw),sy=Math.sin(yw),cp=Math.cos(o.pitch),sp=Math.sin(o.pitch);
-  let ca=1,sa=0,ct=1,st=0;if(o.kind==='galaxy'){const gg=RM?0:t*.00008;ca=Math.cos(gg);sa=Math.sin(gg);ct=Math.cos(o.tilt);st=Math.sin(o.tilt)}
+  const e=eio(a),grow=a*1.12,yw=o.yaw0+o.yaw+(o.sway&&!RM?Math.sin(t*.00045)*o.sway:0),cy=Math.cos(yw),sy=Math.sin(yw),cp=Math.cos(o.pitch),sp=Math.sin(o.pitch);
+  let ca=1,sa=0,ct=1,st=0,ccs=1,csn=0,cbob=0;if(o.kind==='coin'){const sp2=RM?.5:t*.0011;ccs=Math.cos(sp2);csn=Math.sin(sp2);cbob=RM?0:Math.sin(t*.0016)*.025}if(o.kind==='galaxy'){const gg=RM?0:t*.00008;ca=Math.cos(gg);sa=Math.sin(gg);ct=Math.cos(o.tilt);st=Math.sin(o.tilt)}
   const wx=FX[i],wy=FY[i],S=FS[i],n=o.n,L=o.L,SC=o.SC,sc=clamp(Math.sqrt(HS[i]/260),.75,1.15),T=t*.0018;
   // halo
   const c0=proj(wx,wy,o.z,cz);
@@ -2672,6 +2728,7 @@ function drawForm(i,t,cz,RM,dt){
     if(o.kind==='tree'){if(o.D[j]>grow)continue;x=L[j3];y=L[j3+1];z=L[j3+2]}
     else{x=SC[j3]+(L[j3]-SC[j3])*e;y=SC[j3+1]+(L[j3+1]-SC[j3+1])*e;z=SC[j3+2]+(L[j3+2]-SC[j3+2])*e}
     if(o.kind==='galaxy'){const x1=x*ca-z*sa,z1=x*sa+z*ca;const y2=y*ct-z1*st,z2=y*st+z1*ct;x=x1;y=y2;z=z2}
+    else if(o.kind==='coin'&&j>=o.coin[0]&&j<o.coin[1]){const dx0=x-o.ccx,dz0=z-o.ccz;x=o.ccx+dx0*ccs-dz0*csn;z=o.ccz+dx0*csn+dz0*ccs;y+=cbob}
     const x1=x*cy-z*sy,z1=x*sy+z*cy,y2=y*cp-z1*sp,z2=y*sp+z1*cp;
     const dzp=o.z+z2*S*.8-cz;if(dzp<.3)continue;const k=f/dzp;
     const X=W/2+(wx+x1*S)*k,Y=hy+(camY-(wy+y2*S))*k;
@@ -2713,7 +2770,7 @@ function render(t,dt){
   ctx.globalCompositeOperation='source-over';
   root.classList.toggle('gr',focus>=0);
   let near=0,best=9;STEP.forEach((s,i)=>{const d=Math.abs(s-p);if(d<best){best=d;near=i}});
-  for(let i=0;i<3;i++){
+  for(let i=0;i<F.length;i++){
     const dz=F[i].z-cz,v=sst(1.62*DF,1.42*DF,dz)*sst(.68*DF,.8*DF,dz)*(RM?1:clamp(it-2,0,1)),on=v>.5,c=cards[i];
     if(c.classList.contains('on')!==on){c.classList.toggle('on',on);c.setAttribute('aria-hidden',on?'false':'true')}
   }
@@ -3866,7 +3923,7 @@ function hide(quick){
   if(!open)return;open=false;clearTimeout(tm);main.inert=false;nav.inert=false;
   if(location.hash==='#tarifs'){try{history.replaceState(null,'',location.pathname+location.search+'#'+(typeof cur!=='undefined'?cur:'accueil'))}catch(e){}}
   const fin=()=>{tf.hidden=true;tf.classList.remove('in','warp','out');tf.style.transition='';tf.style.clipPath='';star&&star.classList.remove('go');if(!quick){try{(from||last)&&(from||last).focus({preventScroll:true})}catch(e){}}};
-  const vis=from&&from.getBoundingClientRect().width&&typeof cur!=='undefined'&&cur==='direction';
+  const vis=from&&from.getBoundingClientRect().width&&from.closest('.scene.on');
   if(RM){fin();return}
   if(vis&&!quick){const g=geom(from);star&&star.classList.remove('go');
     tf.style.transition='none';tf.style.clipPath='circle('+g.R+'px at '+g.cx+'px '+g.cy+'px)';tf.getBoundingClientRect();
@@ -3877,7 +3934,7 @@ function hide(quick){
 window.tfOpen=show;window.tfClose=()=>hide();window.tfIsOpen=()=>open;
 $('#tfX').onclick=()=>hide();
 $('#tfGo').onclick=()=>{hide(true);setTimeout(()=>window.vvOpen&&window.vvOpen(),RM?0:450)};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href="#tarifs"]');if(!a)return;e.preventDefault();show(a)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#tarifs"]');if(!a)return;e.preventDefault();e.stopPropagation();show(a)});
 document.addEventListener('keydown',e=>{if(open&&e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();hide()}},true);
 addEventListener('hashchange',()=>{if(location.hash==='#tarifs')show()});
 if(location.hash==='#tarifs')show();
