@@ -73,15 +73,15 @@ header{position:fixed;inset:0 0 auto;z-index:40;height:48px;background:rgba(22,2
 .c{text-align:center}
 
 /* démos : tuiles façon Apple */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
-.tile{position:relative;height:clamp(460px,52vw,620px);overflow:hidden;border-radius:4px;background:#111;color:#fff;text-align:center;isolation:isolate}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 16px;max-width:1500px;margin:0 auto}
+.tile{position:relative;height:clamp(460px,52vw,620px);overflow:hidden;border-radius:30px;background:#111;color:#fff;text-align:center;isolation:isolate}
 .tile.big{grid-column:span 2;height:clamp(520px,56vw,700px)}
 .tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.6s var(--ease)}
 .tile:hover>img{transform:scale(1.04)}
 .tile.big{background:#0b1526}
-.tile.big>img{top:auto;bottom:0;height:68%;object-fit:contain;object-position:50% 100%;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent);mask:radial-gradient(closest-side,#000 70%,transparent)}
+.tile.big>img{top:auto;bottom:0;height:72%;object-fit:contain;object-position:50% 100%;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent);mask:radial-gradient(closest-side,#000 70%,transparent)}
 .tile.big::before{background:none}
-.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.25) 38%,transparent 60%)}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.5) 34%,rgba(0,0,0,.08) 62%,transparent 75%)}
 .tile .tt{padding:clamp(2rem,4vw,3.2rem) 1.4rem 0}
 .t-eye{font-size:.82rem;font-weight:600;color:var(--gold2);margin:0 0 .4rem;letter-spacing:0}
 .tile h3{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.03em}
@@ -89,7 +89,7 @@ header{position:fixed;inset:0 0 auto;z-index:40;height:48px;background:rgba(22,2
 .tile p{font-size:clamp(1rem,1.6vw,1.3rem);margin:.35rem 0 1rem;color:#e8e8ed}
 .t-cta{display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:center;align-items:center}
 .t-cta .btn{font-size:.95rem;padding:.62rem 1.2rem}
-.t-cta .lnk{color:var(--gold2);font-size:.95rem}
+.t-cta .lnk{color:#fff;font-size:.95rem}
 
 /* formules en vrai */
 .seg2{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:0 auto 1rem}
@@ -101,7 +101,7 @@ header{position:fixed;inset:0 0 auto;z-index:40;height:48px;background:rgba(22,2
 .seg3 button small{font-size:.78rem}
 .seg3 button.on{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .cmp{display:grid;grid-template-columns:1.55fr .8fr;gap:1.2rem;align-items:stretch}
-.brw{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 30px 80px rgba(0,0,0,.12);display:flex;flex-direction:column}
+.brw{border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 30px 80px rgba(0,0,0,.12);display:flex;flex-direction:column}
 .bbar{display:flex;align-items:center;gap:.9rem;padding:.6rem .9rem;background:#f2f2f4;border-bottom:1px solid #e5e5ea}
 .bbar .dots{display:flex;gap:6px}.bbar .dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bbar .dots i:nth-child(2){background:#febc2e}.bbar .dots i:nth-child(3){background:#28c840}
 .bbar .url{flex:1;text-align:center;font-size:.8rem;color:var(--dim);background:#fff;border-radius:8px;padding:.32rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -114,7 +114,7 @@ header{position:fixed;inset:0 0 auto;z-index:40;height:48px;background:rgba(22,2
 .brw.ph .scrn{aspect-ratio:auto;flex:none;height:660px;width:min(360px,calc(100% - 2rem));margin:1.4rem auto;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #1d1d1f,0 30px 60px rgba(0,0,0,.25)}
 .brw.ph{background:#f5f5f7}
 .hint{margin:0;padding:.65rem 1rem;font-size:.8rem;color:var(--dim);border-top:1px solid #e5e5ea}
-.pside{border-radius:18px;background:var(--bg2);padding:2rem 1.8rem;display:flex;flex-direction:column}
+.pside{border-radius:28px;background:var(--bg2);padding:2rem 1.8rem;display:flex;flex-direction:column}
 .pside .lab{font-size:.8rem;font-weight:600;color:var(--goldd)}
 .pside h3{font-size:1.65rem;margin:.4rem 0 .5rem;line-height:1.15}
 .pside .dsc{color:var(--dim);margin:0 0 1.2rem;font-size:.98rem}
@@ -129,7 +129,7 @@ header{position:fixed;inset:0 0 auto;z-index:40;height:48px;background:rgba(22,2
 .rec .p{font-size:2rem;font-weight:600;letter-spacing:-.03em}
 
 /* avant / après */
-.ba{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;--p:50%;background:#ddd;-webkit-user-select:none;user-select:none;touch-action:pan-y;cursor:ew-resize;box-shadow:0 30px 80px rgba(0,0,0,.14)}
+.ba{position:relative;aspect-ratio:16/10;border-radius:30px;overflow:hidden;--p:50%;background:#ddd;-webkit-user-select:none;user-select:none;touch-action:pan-y;cursor:ew-resize;box-shadow:0 30px 80px rgba(0,0,0,.14)}
 .ba .vp{pointer-events:none}
 .ba .bef{z-index:2;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .ba .line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;translate:-1.5px 0;background:#fff;z-index:4;box-shadow:0 0 20px rgba(0,0,0,.3);pointer-events:none}
@@ -139,7 +139,7 @@ header{position:fixed;inset:0 0 auto;z-index:40;height:48px;background:rgba(22,2
 .ba input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .ba:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:4px}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.vs article{background:#fff;border-radius:18px;padding:1.8rem}
+.vs article{background:#fff;border-radius:26px;padding:1.8rem}
 .vs h3{font-size:1.2rem;margin:0 0 1rem}
 .vs ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;font-size:.98rem;color:var(--dim)}
 .vs li{display:flex;gap:.6rem}
@@ -148,8 +148,8 @@ header{position:fixed;inset:0 0 auto;z-index:40;height:48px;background:rgba(22,2
 .vs .yes li{color:var(--ink)}
 
 /* tarifs */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.plan{background:var(--bg2);border-radius:22px;padding:2.2rem 1.8rem;text-align:center;display:flex;flex-direction:column}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--bg2);border-radius:30px;padding:2.2rem 1.8rem;text-align:center;display:flex;flex-direction:column}
 .plan.hot{background:#000;color:#f5f5f7}
 .plan .badge{font-size:.75rem;font-weight:600;color:var(--gold2);margin-bottom:.4rem;min-height:1.1em}
 .plan h3{font-size:1.9rem}
@@ -162,26 +162,26 @@ header{position:fixed;inset:0 0 auto;z-index:40;height:48px;background:rgba(22,2
 .plan ul{list-style:none;margin:1.8rem 0 0;padding:0;text-align:left;font-size:.95rem}
 .plan li{padding:.75rem 0;border-top:1px solid var(--line)}
 .plan.hot li{border-color:#333}
-.care{margin-top:12px;background:var(--bg2);border-radius:22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1.6rem 2rem}
+.care{margin-top:16px;background:var(--bg2);border-radius:28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1.6rem 2rem}
 .care p{margin:.2rem 0 0;color:var(--dim);font-size:.95rem}
 .care .p{font-size:1.6rem;font-weight:600}.care .p small{font-size:.85rem;color:var(--dim);font-weight:400}
 
 /* comment ça marche */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.step{background:#fff;border-radius:22px;padding:2.2rem 1.8rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:#fff;border-radius:30px;padding:2.2rem 1.8rem}
 .step .n{font-size:3.2rem;font-weight:600;letter-spacing:-.04em;background:linear-gradient(180deg,var(--gold),#ff8a1f);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
 .step h3{font-size:1.35rem;margin:1rem 0 .5rem}
 .step p{margin:0;color:var(--dim);font-size:.98rem}
 
 /* pourquoi : la justification, en dernier */
-.ben{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.ben article{background:var(--bg2);border-radius:22px;padding:2rem 1.7rem;display:flex;flex-direction:column}
+.ben{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ben article{background:var(--bg2);border-radius:30px;padding:2rem 1.7rem;display:flex;flex-direction:column}
 .est b{display:block;font-size:2.6rem;font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--ink)}
 .est span{display:block;font-size:.88rem;color:var(--dim);margin-top:.4rem;line-height:1.4}
 .ben h3{font-size:1.2rem;margin:1.4rem 0 .4rem;line-height:1.25}
 .ben p{margin:0;color:var(--dim);font-size:.95rem}
 .proof{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
-.kpi{background:#000;color:#f5f5f7;border-radius:22px;padding:1.6rem}
+.kpi{background:#000;color:#f5f5f7;border-radius:28px;padding:1.6rem}
 .kpi .v{font-size:2.3rem;font-weight:600;letter-spacing:-.04em;line-height:1}
 .kpi .v small{font-size:.45em;color:#a1a1a6;font-weight:400;margin-left:.2rem}
 .kpi p{margin:.6rem 0 0;color:#a1a1a6;font-size:.85rem}
@@ -200,7 +200,7 @@ header{position:fixed;inset:0 0 auto;z-index:40;height:48px;background:rgba(22,2
 /* contact */
 .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
 .contact .h2{text-align:left}
-form{display:grid;gap:.9rem;background:#fff;border-radius:22px;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,.06)}
+form{display:grid;gap:.9rem;background:#fff;border-radius:30px;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,.06)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
 label{display:grid;gap:.35rem;font-size:.82rem;color:var(--dim)}
 input,select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg2);border:1px solid transparent;border-radius:12px;padding:.85rem 1rem;transition:border-color .2s,box-shadow .2s}
@@ -229,7 +229,7 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
 .mod.on .mframe{transform:none}
 .mframe.ph{width:min(390px,100%);border-radius:44px;box-shadow:0 0 0 10px #1d1d1f,0 40px 120px rgba(0,0,0,.25)}
 
-.rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv{opacity:0;transform:translateY(40px) scale(.985);transition:opacity 1.3s cubic-bezier(.16,1,.3,1),transform 1.3s cubic-bezier(.16,1,.3,1)}
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:1000px){
@@ -257,6 +257,10 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
   .mbar{flex-wrap:wrap}.mbar .t small{display:none}#modWant{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.h-eye,.hero h1,.h-sub,.h-cta{opacity:1}.scene .rays path{opacity:.3}}
+
+.sec.g .pside{background:#fff}
+.tile{box-shadow:0 30px 60px rgba(0,0,0,.08)}
+.step,.vs article,form{box-shadow:0 20px 50px rgba(0,0,0,.05)}
 
 /* ======== démos ======== */
 @font-face{font-family:'Anton';src:url(fonts/anton-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -609,16 +613,15 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2');font-weight:300 700;font-style:italic;font-display:swap}
 /* ---- Smash Club : burger qui s'empile ---- */
 .sns-h{height:660px}
-.stk{position:absolute;z-index:1;left:50%;top:40%;width:94%;aspect-ratio:1392/901;translate:-50% -50%}
-.stk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none;top:0}
-.stk .stk-s{clip-path:inset(calc(var(--t)/901*100%) 0 calc((901 - var(--b))/901*100%) 0)}
-.stk.go .stk-s{animation:stkd .75s cubic-bezier(.2,.9,.3,1.12) both;animation-delay:calc(.35s + var(--i)*.38s)}
-@keyframes stkd{from{transform:translateY(-55%);opacity:0}60%{opacity:1}}
-.stk.go .stk-base{animation:fin .9s 2.6s both}
-.stk-l{position:absolute;z-index:2;right:1%;top:calc(var(--y)/901*100%);translate:0 -50%;background:rgba(10,10,10,.75);color:var(--y);border:2px solid var(--y);padding:4px 9px;font-size:12px;white-space:nowrap}
-.stk.go .stk-l{animation:stkl .5s both;animation-delay:calc(.75s + var(--i)*.38s)}
+.stk{position:absolute;z-index:1;left:50%;top:42%;width:92%;aspect-ratio:1139/748;translate:-50% -50%;filter:drop-shadow(0 30px 35px rgba(0,0,0,.65))}
+.stk::before{content:"";position:absolute;inset:-10% -5%;background:radial-gradient(closest-side,rgba(255,170,40,.35),transparent);z-index:-1}
+.stk img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:none;top:0}
+.stk .stk-s{clip-path:inset(calc(var(--t)/748*100%) 0 calc((748 - var(--b))/748*100%) 0)}
+.stk.go .stk-s{animation:stkd .8s cubic-bezier(.22,1.1,.36,1) both;animation-delay:calc(.35s + var(--i)*.36s)}
+@keyframes stkd{from{transform:translateY(-70%);opacity:0}55%{opacity:1}}
+.stk-l{position:absolute;z-index:2;right:-2%;top:calc(var(--y)/748*100%);translate:0 -50%;background:rgba(10,10,10,.78);color:var(--y);border:1.5px solid var(--y);border-radius:999px;padding:4px 11px;font-size:12px;white-space:nowrap}
+.stk.go .stk-l{animation:stkl .6s both;animation-delay:calc(.8s + var(--i)*.36s)}
 @keyframes stkl{from{opacity:0;transform:translateX(24px)}}
-.stk.go .stk-l{animation-fill-mode:both}
 .sns-tx{position:relative;z-index:2}
 .sns-h>.sn-nv{position:absolute!important;top:0;left:0;right:0;z-index:3}
 .sns-h::after{z-index:1}
@@ -627,7 +630,7 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
 .sn-band img{width:100%;aspect-ratio:16/8;object-fit:cover}
 .sn-band .sn-stk{top:18px;left:18px}
 .sn-band p{position:absolute;left:20px;right:20px;bottom:16px;color:#fff;font-size:28px;line-height:.95;text-shadow:0 2px 20px rgba(0,0,0,.6)}
-@container (min-width:700px){.stk{left:64%;top:52%;width:62%}.sns-tx{max-width:520px}.sns-h{height:760px}.sn-band p{left:64px;font-size:54px;max-width:640px;bottom:34px}.sn-band img{aspect-ratio:21/8}.stk-l{font-size:15px;right:-4%}}
+@container (min-width:700px){.stk{left:64%;top:54%;width:58%}.sns-tx{max-width:520px}.sns-h{height:760px}.sn-band p{left:64px;font-size:54px;max-width:640px;bottom:34px}.sn-band img{aspect-ratio:21/8}.stk-l{font-size:15px;right:-4%}}
 /* ---- Maison Fade : galerie et lumière qui révèle la couleur ---- */
 .bb-gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4px}
 .bb-gal figure{margin:0;position:relative;overflow:hidden}
@@ -801,6 +804,53 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
   .bj-lp{grid-template-columns:1fr 1fr;gap:60px}
   .bj-mk{grid-template-columns:1fr 1fr;gap:64px;align-items:start}
 }
+/* ---- Delta Auto : pneus ---- */
+.tys .tyc{flex:0 0 205px;scroll-snap-align:start;background:#17191c;border:1px solid #ffffff14;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:5px;text-align:left;color:#e9ecef;transition:border-color .25s,background .25s,box-shadow .25s,transform .25s}
+.tys .tyc:hover{transform:translateY(-3px)}
+.tyw svg{width:100%;max-width:120px;height:auto;display:block;margin:0 auto 8px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.tyc:hover .tyw svg,.tyc.on .tyw svg{transform:rotate(40deg)}
+.tyb{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-style:italic;font-size:14px;color:var(--yl);text-transform:uppercase;letter-spacing:.04em}
+.tyc b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:19px;line-height:1.05}
+.tyc .tys{font-size:10px;letter-spacing:.12em;opacity:.6}
+.tyd{font-size:12px;opacity:.75;min-height:2.7em;line-height:1.35}
+.typ{display:flex;align-items:baseline;gap:6px;margin-top:auto;padding-top:9px;border-top:1px solid #ffffff14}
+.typ i{font-style:normal;font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:28px;color:#fff}
+.typ small{font-size:10px;opacity:.55}
+.tyc.on{border-color:var(--yl);background:#1f1d12;box-shadow:0 12px 30px rgba(245,196,0,.14)}
+.tyc.hide{display:none}
+.ty-f,.ty-sum{display:grid;gap:4px}
+.grs-intro{font-size:14px;opacity:.75;max-width:560px;margin:-6px 0 8px}
+.ty-inc{font-size:10px;letter-spacing:.12em;opacity:.5;margin:14px 0 16px}
+@container (min-width:700px){.ty-f,.ty-sum{grid-template-columns:auto 1fr;gap:44px;align-items:end}.tys .tyc{flex-basis:225px}}
+/* ---- formes adoucies, moins d'angles ---- */
+.sn-card{border-radius:22px;border-width:2px;box-shadow:0 14px 34px rgba(17,17,17,.14)}
+.sn-pic{border-radius:26px;border-width:3px;box-shadow:0 26px 50px rgba(17,17,17,.28);overflow:hidden;transform:rotate(1deg)}
+.sn-pic img{border-radius:22px}
+.sn-pic .sn-stk{top:14px;left:14px}.sn-stk2{right:14px;border-radius:12px}
+.sn-btn{border-radius:16px;box-shadow:0 10px 24px rgba(232,52,28,.3)}
+.sn-btn.alt{box-shadow:0 10px 24px rgba(17,17,17,.12);border-width:2px}
+.sn-cart{border-radius:999px;box-shadow:none}.sn-cart b{border-radius:999px}
+.sn-row button{border-radius:999px}
+.sn-tk{transform:none;margin:0}
+.sn-info{border-width:2px}.sn-info div{border-width:2px}
+.sns-rc{border-radius:24px;-webkit-mask:none;mask:none;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.sns-rc .ph{border-radius:16px}
+.sns .opt{border-radius:14px}.sns-trk div{border-radius:16px}
+.sn-band{border:0}
+.gr-btn,.gr-call{clip-path:none!important;border-radius:999px}
+.gr-it,.grs-tk,.car-sum,.gr-info,.grs-trk div{border-radius:14px}
+.gr .c2{border-radius:999px}
+.gr-info{overflow:hidden}.gr-plate{border-radius:10px}.gr-in{border-radius:10px!important}
+.gr-band{height:6px;opacity:.8}
+.bb .slot,.bb .c2,.bb-cta,.bb-btn{border-radius:999px}
+.bbs-card{border-radius:26px}
+.bb-gal figure{border-radius:18px}.bb-gal{gap:8px;padding:0 8px}
+.bj .c2,.bj-btn{border-radius:999px}
+.bj-grid figure{border-radius:22px;overflow:hidden}
+.bj-tk,.vit-card{border-radius:24px}.bj-ringbox{border-radius:32px}
+.loupe{border-radius:28px}
+@container (min-width:700px){.vit-ph{border-radius:26px;overflow:hidden}}
+.bj-ph img{border-radius:0 0 28px 28px}
 
 /* ancien site (volontairement daté) */
 /* ancien site : correct, mais oubliable */
@@ -838,7 +888,7 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
 <header id="hd">
   <div class="wrap nav">
     <a href="#top" class="logo" aria-label="DAWN Studio, accueil"><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><path d="M5 17a10 10 0 0 1 20 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M1 18.5h28" stroke="#f7c45f" stroke-width="1.6" stroke-linecap="round"/></svg><span>DAWN</span></a>
-    <ul id="menu"><li><a href="#demos">Démos</a></li><li><a href="#formules">Formules</a></li><li><a href="#avant-apres">Avant / après</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="#pourquoi">Pourquoi un site</a></li><li><a href="#contact">Contact</a></li></ul>
+    <ul id="menu"><li><a href="#comment">Concept</a></li><li><a href="#tarifs">Formules</a></li><li><a href="#demos">Démos</a></li><li><a href="#avant-apres">Pourquoi un site</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact</a></li></ul>
     <a href="#contact" class="nbtn">Démarrer</a>
     <button class="burger" id="bg" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
@@ -855,14 +905,28 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
     <div class="scene" id="scene" aria-hidden="true"></div>
   </section>
 
-  <section class="sec g" id="demos">
+  <section class="sec g" id="comment">
     <div class="haze" aria-hidden="true"></div>
-    <div class="wrap head rv"><h2>Des démos qui font dire « waouh ».</h2><p>Cinq commerces, cinq univers. Ouvrez-les, touchez, faites défiler : tout fonctionne.</p></div>
-    <div class="tiles"><article class="tile rv big"><img src="img/bijou-boucles.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Nouveau · Bijouterie</p><h3>Ophélie</h3><p>Une vitrine qui s'éclaire sous vos doigts.</p><div class="t-cta"><button class="btn" data-open="bijou">Voir la démo</button><button class="lnk" data-cmp="bijou">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/snack-burger.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Snack · fast-food</p><h3>Smash Club</h3><p>Le burger se monte sous vos yeux.</p><div class="t-cta"><button class="btn" data-open="snack">Voir la démo</button><button class="lnk" data-cmp="snack">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/barber-salon.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Barber · coiffure</p><h3>Maison Fade</h3><p>Le rendez-vous, composé sur mesure.</p><div class="t-cta"><button class="btn" data-open="barber">Voir la démo</button><button class="lnk" data-cmp="barber">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/garage-atelier.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Garage · mécanique</p><h3>Delta Auto</h3><p>Changez les jantes. Suivez la réparation.</p><div class="t-cta"><button class="btn" data-open="garage">Voir la démo</button><button class="lnk" data-cmp="garage">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/cafe-salle.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Coffee shop · café</p><h3>Grain de Ciel</h3><p>La tasse se remplit pendant que vous composez.</p><div class="t-cta"><button class="btn" data-open="coffee">Voir la démo</button><button class="lnk" data-cmp="coffee">Les 3 formules ›</button></div></div></article></div>
-    <p class="fine wrap c">Démos conceptuelles, entreprises fictives. Photos libres de droits.</p>
+    <div class="wrap">
+      <div class="head rv"><p class="eye">Le concept</p><h2>Simple comme un, deux, trois.</h2><p>Vous gérez votre commerce. On crée le site qui vous ramène des clients, du premier appel à la mise en ligne.</p></div>
+      <div class="steps">
+        <article class="step rv"><span class="n">1</span><h3>Vous nous parlez</h3><p>Un appel de 20 minutes : votre activité, vos clients, vos envies. Vous recevez un devis à prix fixe sous 24 h ouvrées.</p></article>
+        <article class="step rv"><span class="n">2</span><h3>On crée votre site</h3><p>Design, textes, version mobile. Vous voyez votre site avant tout le monde et vous demandez les ajustements.</p></article>
+        <article class="step rv"><span class="n">3</span><h3>Vos clients arrivent</h3><p>On met le site en ligne et on vous montre comment l'utiliser. Vos clients réservent, commandent ou vous appellent.</p></article>
+      </div>
+    </div>
   </section>
 
-  <section class="sec" id="formules">
+  <section class="sec" id="tarifs">
+    <div class="wrap">
+      <div class="head rv"><p class="eye">Les formules</p><h2>Des prix clairs. Avant de commencer.</h2><p>Le prix est affiché. Le devis le confirme selon votre projet, et rien ne s'ajoute sans votre accord.</p></div>
+      <div class="plans"><article class="plan rv"><p class="badge"></p><h3>Essential</h3><p class="for">Pour les indépendants</p><div class="price">500&nbsp;€</div><p class="ex">Idéal pour un barber, un food truck, un artisan.</p><a href="#contact" class="btn dk" data-plan="Essential">Choisir Essential</a><ul><li>Site d'une page</li><li>Design moderne</li><li>Parfait sur téléphone</li><li>Formulaire de contact</li><li>Référencement de base</li></ul></article><article class="plan rv hot"><p class="badge">Le plus choisi pour démarrer</p><h3>Business</h3><p class="for">Pour les commerces</p><div class="price">990&nbsp;€</div><p class="ex">Idéal pour un restaurant, un garage, un salon.</p><a href="#contact" class="btn" data-plan="Business">Choisir Business</a><ul><li>Jusqu'à 5 pages</li><li>Design personnalisé</li><li>Animations</li><li>Réservation, commande ou devis</li><li>Référencement optimisé</li></ul></article><article class="plan rv"><p class="badge"></p><h3>Signature</h3><p class="for">Pour les marques</p><div class="price">1&nbsp;990&nbsp;€</div><p class="ex">L'effet « waouh » : une expérience unique.</p><a href="#contact" class="btn dk" data-plan="Signature">Choisir Signature</a><ul><li>Site entièrement sur mesure</li><li>Direction artistique</li><li>Interactions avancées</li><li>Intégrations métier</li><li>Accompagnement</li></ul></article></div>
+      <div class="care rv"><div><b>DAWN Care</b><p>Maintenance, assistance et petites modifications, pour que votre site reste à jour.</p></div><div class="p"><small>à partir de </small>49&nbsp;€<small> /mois</small></div></div>
+      <p class="fine c">Acompte de 50 % à la commande, solde à la livraison. Paiement par virement ou carte bancaire.</p>
+    </div>
+  </section>
+
+  <section class="sec g" id="formules">
     <div class="wrap">
       <div class="head rv"><p class="eye">Les formules en vrai</p><h2>Un commerce. Trois formules.</h2><p>Choisissez un métier, puis passez d'Essential à Signature. Même commerce, trois niveaux d'ambition.</p></div>
       <div class="seg2 rv" id="pSec" role="tablist" aria-label="Métier"><button data-s="bijou">Bijouterie</button><button data-s="snack" class="on">Snack</button><button data-s="barber">Barber</button><button data-s="garage">Garage</button><button data-s="coffee">Coffee shop</button></div>
@@ -879,9 +943,15 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
     </div>
   </section>
 
+  <section class="sec" id="demos">
+    <div class="wrap head rv"><h2>Des démos qui font dire « waouh ».</h2><p>Cinq commerces, cinq univers. Ouvrez-les, touchez, faites défiler : tout fonctionne.</p></div>
+    <div class="tiles"><article class="tile rv big"><img src="img/bijou-boucles.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Nouveau · Bijouterie</p><h3>Ophélie</h3><p>Une vitrine qui s'éclaire sous vos doigts.</p><div class="t-cta"><button class="btn" data-open="bijou">Voir la démo</button><button class="lnk" data-cmp="bijou">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/snack-burger.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Snack · fast-food</p><h3>Smash Club</h3><p>Le burger se monte sous vos yeux.</p><div class="t-cta"><button class="btn" data-open="snack">Voir la démo</button><button class="lnk" data-cmp="snack">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/barber-salon.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Barber · coiffure</p><h3>Maison Fade</h3><p>Le rendez-vous, composé sur mesure.</p><div class="t-cta"><button class="btn" data-open="barber">Voir la démo</button><button class="lnk" data-cmp="barber">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/garage-atelier.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Garage · mécanique</p><h3>Delta Auto</h3><p>Changez les jantes. Suivez la réparation.</p><div class="t-cta"><button class="btn" data-open="garage">Voir la démo</button><button class="lnk" data-cmp="garage">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/cafe-salle.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Coffee shop · café</p><h3>Grain de Ciel</h3><p>La tasse se remplit pendant que vous composez.</p><div class="t-cta"><button class="btn" data-open="coffee">Voir la démo</button><button class="lnk" data-cmp="coffee">Les 3 formules ›</button></div></div></article></div>
+    <p class="fine wrap c">Démos conceptuelles, entreprises fictives. Photos libres de droits.</p>
+  </section>
+
   <section class="sec g" id="avant-apres">
     <div class="wrap">
-      <div class="head rv"><p class="eye">Avant / après</p><h2>Faites glisser. Voyez la différence.</h2><p>À gauche, un site comme beaucoup de commerces en ont : propre, fonctionnel, vite oublié. À droite, ce qu'on en fait.</p></div>
+      <div class="head rv"><p class="eye">Pourquoi un site · Avant / après</p><h2>Faites glisser. Voyez la différence.</h2><p>À gauche, un site comme beaucoup de commerces en ont : propre, fonctionnel, vite oublié. À droite, ce qu'on en fait.</p></div>
       <div class="ba rv" id="ba">
         <div class="vp aft" id="baA"></div><div class="vp bef" id="baB"></div>
         <span class="lbl a">Avant</span><span class="lbl b">Après · DAWN</span>
@@ -895,29 +965,9 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
     </div>
   </section>
 
-  <section class="sec" id="tarifs">
-    <div class="wrap">
-      <div class="head rv"><p class="eye">Tarifs</p><h2>Des prix clairs. Avant de commencer.</h2><p>Le prix est affiché. Le devis le confirme selon votre projet, et rien ne s'ajoute sans votre accord.</p></div>
-      <div class="plans"><article class="plan rv"><p class="badge"></p><h3>Essential</h3><p class="for">Pour les indépendants</p><div class="price">500&nbsp;€</div><p class="ex">Idéal pour un barber, un food truck, un artisan.</p><a href="#contact" class="btn dk" data-plan="Essential">Choisir Essential</a><ul><li>Site d'une page</li><li>Design moderne</li><li>Parfait sur téléphone</li><li>Formulaire de contact</li><li>Référencement de base</li></ul></article><article class="plan rv hot"><p class="badge">Le plus choisi pour démarrer</p><h3>Business</h3><p class="for">Pour les commerces</p><div class="price">990&nbsp;€</div><p class="ex">Idéal pour un restaurant, un garage, un salon.</p><a href="#contact" class="btn" data-plan="Business">Choisir Business</a><ul><li>Jusqu'à 5 pages</li><li>Design personnalisé</li><li>Animations</li><li>Réservation, commande ou devis</li><li>Référencement optimisé</li></ul></article><article class="plan rv"><p class="badge"></p><h3>Signature</h3><p class="for">Pour les marques</p><div class="price">1&nbsp;990&nbsp;€</div><p class="ex">L'effet « waouh » : une expérience unique.</p><a href="#contact" class="btn dk" data-plan="Signature">Choisir Signature</a><ul><li>Site entièrement sur mesure</li><li>Direction artistique</li><li>Interactions avancées</li><li>Intégrations métier</li><li>Accompagnement</li></ul></article></div>
-      <div class="care rv"><div><b>DAWN Care</b><p>Maintenance, assistance et petites modifications, pour que votre site reste à jour.</p></div><div class="p"><small>à partir de </small>49&nbsp;€<small> /mois</small></div></div>
-      <p class="fine c">Acompte de 50 % à la commande, solde à la livraison. Paiement par virement ou carte bancaire.</p>
-    </div>
-  </section>
-
-  <section class="sec g" id="comment">
-    <div class="wrap">
-      <div class="head rv"><p class="eye">Comment ça marche</p><h2>Simple comme un, deux, trois.</h2></div>
-      <div class="steps">
-        <article class="step rv"><span class="n">1</span><h3>Vous nous parlez</h3><p>Un appel de 20 minutes : votre activité, vos clients, vos envies. Vous recevez un devis à prix fixe sous 24 h ouvrées.</p></article>
-        <article class="step rv"><span class="n">2</span><h3>On crée votre site</h3><p>Design, textes, version mobile. Vous voyez votre site avant tout le monde et vous demandez les ajustements.</p></article>
-        <article class="step rv"><span class="n">3</span><h3>Vos clients arrivent</h3><p>On met le site en ligne et on vous montre comment l'utiliser. Vos clients réservent, commandent ou vous appellent.</p></article>
-      </div>
-    </div>
-  </section>
-
   <section class="sec" id="pourquoi">
     <div class="wrap">
-      <div class="head rv"><p class="eye">Et si vous hésitez encore</p><h2>Pourquoi un site ? Les chiffres.</h2><p>Un site, c'est un employé qui ne dort jamais. Voici ce qu'il change pour un commerce.</p></div>
+      <div class="head rv"><p class="eye">Pourquoi un site · Les chiffres</p><h2>Ce qu’un site change, vraiment.</h2><p>Un site, c'est un employé qui ne dort jamais. Voici ce qu'il change pour un commerce.</p></div>
       <div class="ben"><article class="rv"><div class="est"><b>76 %</b><span>des personnes qui cherchent un commerce proche sur leur téléphone s'y rendent dans la journée.¹</span></div><h3>On vous trouve quand on vous cherche</h3><p>Avant de se déplacer, vos clients cherchent sur leur téléphone. Un site bien construit vous place sur Google, avec vos horaires et votre adresse.</p></article><article class="rv"><div class="est"><b>1 sur 3</b><span>des rendez-vous en ligne d'un salon de coiffure sont pris en dehors des heures d'ouverture.²</span></div><h3>Ouvert même quand vous êtes fermé</h3><p>Votre site prend les commandes, les rendez-vous et les demandes de devis pendant que vous dormez ou que vous travaillez.</p></article><article class="rv"><div class="est"><b>22 h</b><span>de téléphone économisées par an et par salon grâce à la réservation en ligne.²</span></div><h3>Moins d'appels, plus de temps</h3><p>Horaires, prix, menu, adresse : le site répond aux questions qu'on vous pose cent fois par semaine.</p></article><article class="rv"><div class="est"><b>0,05 s</b><span>suffisent à un visiteur pour se faire une première impression d'un site.⁵</span></div><h3>La confiance avant la première visite</h3><p>Un site soigné montre que vous êtes sérieux. Un site daté, ou pas de site du tout, envoie le client chez le voisin.</p></article><article class="rv"><div class="est"><b>25 à 30 %</b><span>de commission prélevée par les plateformes de livraison sur chaque commande. Sur votre site : 0 %.³</span></div><h3>Chez vous, pas chez une plateforme</h3><p>Sur les plateformes, vos clients voient d'abord vos concurrents. Sur votre site, ils ne voient que vous.</p></article><article class="rv"><div class="est"><b>≈ 3 mois</b><span>pour rentabiliser un site Essential : un barber qui gagne 10 clients par mois à 25 €, avec 60 % de marge.⁴</span></div><h3>Un investissement, pas une dépense</h3><p>Le site est payé une fois. Ensuite, il présente votre commerce chaque jour, sans salaire ni congés.</p></article></div>
       <div class="proof">
         <div class="kpi rv"><span class="live">En direct</span><div class="v" id="kLoad">…</div><p>Temps de chargement de cette page sur votre appareil.</p></div>
@@ -942,6 +992,7 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
       </div>
     </div>
   </section>
+
 
   <section class="sec" id="contact">
     <div class="wrap contact">
@@ -1049,7 +1100,7 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
   <div class="sns-h">
     <nav class="sn-nv pad top"><span class="sn-logo cd">Smash<br>Club</span><span class="sn-lk cd"><span>Compose</span><span>Suivi</span><span>Fidélité</span></span><button class="sn-cart cd">Panier<b data-n>0</b></button></nav>
     <div class="sns-big cd" aria-hidden="true">SMASH</div>
-    <div class="stk go" data-stk role="img" aria-label="Le burger se monte couche par couche"><img src="img/snack-burger.jpg" alt="" class="stk-base" decoding="async"><img src="img/snack-burger.jpg" alt="" class="stk-s" style="--t:150;--b:375;--i:4"><img src="img/snack-burger.jpg" alt="" class="stk-s" style="--t:375;--b:505;--i:3"><img src="img/snack-burger.jpg" alt="" class="stk-s" style="--t:505;--b:590;--i:2"><img src="img/snack-burger.jpg" alt="" class="stk-s" style="--t:590;--b:690;--i:1"><img src="img/snack-burger.jpg" alt="" class="stk-s" style="--t:690;--b:895;--i:0"><span class="stk-l cd" style="--y:262;--i:4">Pain brioché toasté</span><span class="stk-l cd" style="--y:440;--i:3">Salade, tomate, sauce maison</span><span class="stk-l cd" style="--y:548;--i:2">Cheddar affiné</span><span class="stk-l cd" style="--y:640;--i:1">Steak smashé 150 g</span><span class="stk-l cd" style="--y:792;--i:0">Pain brioché</span></div>
+    <div class="stk go" data-stk role="img" aria-label="Le burger se monte couche par couche"><img src="img/snack-burger-cut.webp" alt="" class="stk-s" style="--t:0;--b:224;--i:4"><img src="img/snack-burger-cut.webp" alt="" class="stk-s" style="--t:224;--b:354;--i:3"><img src="img/snack-burger-cut.webp" alt="" class="stk-s" style="--t:354;--b:439;--i:2"><img src="img/snack-burger-cut.webp" alt="" class="stk-s" style="--t:439;--b:539;--i:1"><img src="img/snack-burger-cut.webp" alt="" class="stk-s" style="--t:539;--b:748;--i:0"><span class="stk-l cd" style="--y:112;--i:4">Pain brioché toasté</span><span class="stk-l cd" style="--y:289;--i:3">Salade, tomate, sauce maison</span><span class="stk-l cd" style="--y:396;--i:2">Cheddar affiné</span><span class="stk-l cd" style="--y:489;--i:1">Steak smashé 150 g</span><span class="stk-l cd" style="--y:644;--i:0">Pain brioché</span></div>
     <div class="pad sns-tx"><h1 class="cd">Monté couche<br>par couche.</h1><p>Chaque burger est assemblé à la commande. Compose le tien, suis-le en direct.</p><button class="sn-btn cd" data-add>Commander →</button><button class="sn-btn alt cd" data-restack>Rejouer ↻</button></div>
   </div>
   <div class="sn-tk cd"><div>SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · </div></div>
@@ -1110,18 +1161,18 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
   <div class="gr-hero">
     <nav class="gr-nv pad top" style="position:relative;z-index:3"><span class="gr-logo"><i></i>DELTA<b>AUTO</b></span><span class="gr-lk mn"><span>SERVICES</span><span>DEVIS</span><span>ATELIER</span></span><button class="gr-call">04 42 00 00 00</button></nav>
     <div class="gr-car"><img src="img/garage-atelier.jpg" alt="Voiture de sport rouge sur le pont élévateur de l'atelier" decoding="async"></div>
-    <div class="gr-tx pad"><span class="gr-tag mn">// ATELIER CONNECTÉ · LA CIOTAT</span><h1>Votre voiture,<br><span>en direct.</span></h1><p>Configurez, estimez, suivez la réparation étape par étape. Comme chez les grandes marques.</p><button class="gr-btn" data-goto=".grs-cfg">CONFIGURER MES JANTES</button><button class="gr-btn alt" data-goto=".grs-trk">SUIVRE MA VOITURE</button></div>
+    <div class="gr-tx pad"><span class="gr-tag mn">// ATELIER CONNECTÉ · LA CIOTAT</span><h1>Votre voiture,<br><span>en direct.</span></h1><p>Pneus des grandes marques posés en une heure, estimation immédiate, suivi de la réparation en direct.</p><button class="gr-btn" data-goto=".grs-ty">CHOISIR MES PNEUS</button><button class="gr-btn alt" data-goto=".grs-trk">SUIVRE MA VOITURE</button></div>
   </div>
   <div class="gr-band"></div>
-  <section class="gr-sec pad grs-cfg"><h2><span class="mn">01</span>Jantes &amp; teinte</h2>
-    <div class="car" data-car><img src="img/garage-voiture.jpg" alt="Voiture de sport, vue de profil" class="car-img">
-      <svg class="car-w" viewBox="0 0 1362 533" aria-hidden="true"><defs><linearGradient id="rl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fafafa"/><stop offset=".5" stop-color="#9aa0a6"/><stop offset="1" stop-color="#e5e7ea"/></linearGradient></defs>
-        <g transform="translate(425 340)"><g class="rim" data-rimslot></g></g><g transform="translate(997 345)"><g class="rim" data-rimslot></g></g></svg>
-      <span class="car-tag mn" data-cartag>JANTES D'ORIGINE · GIALLO</span></div>
-    <p class="grs-l mn">JANTES · FAITES DÉFILER</p><div class="rims" data-rims><button class="rimc on" data-rim="0" data-rn="Jantes d'origine" data-rp="0"><svg viewBox="-62 -62 124 124" aria-hidden="true"><circle r="60" fill="#0c0c0d"/><circle r="56" fill="none" stroke="#222" stroke-width="2"/><g data-rimsvg="0"></g></svg><b>Jantes d'origine</b><small class="mn">DE SÉRIE</small></button><button class="rimc" data-rim="1" data-rn="Rally 5 branches" data-rp="1290"><svg viewBox="-62 -62 124 124" aria-hidden="true"><circle r="60" fill="#0c0c0d"/><circle r="56" fill="none" stroke="#222" stroke-width="2"/><g data-rimsvg="1"></g></svg><b>Rally 5 branches</b><small class="mn">1 290 €</small></button><button class="rimc" data-rim="2" data-rn="Multi-rayons Sport" data-rp="1490"><svg viewBox="-62 -62 124 124" aria-hidden="true"><circle r="60" fill="#0c0c0d"/><circle r="56" fill="none" stroke="#222" stroke-width="2"/><g data-rimsvg="2"></g></svg><b>Multi-rayons Sport</b><small class="mn">1 490 €</small></button><button class="rimc" data-rim="3" data-rn="Turbine Noir" data-rp="1690"><svg viewBox="-62 -62 124 124" aria-hidden="true"><circle r="60" fill="#0c0c0d"/><circle r="56" fill="none" stroke="#222" stroke-width="2"/><g data-rimsvg="3"></g></svg><b>Turbine Noir</b><small class="mn">1 690 €</small></button><button class="rimc" data-rim="4" data-rn="Croisillons Or" data-rp="2190"><svg viewBox="-62 -62 124 124" aria-hidden="true"><circle r="60" fill="#0c0c0d"/><circle r="56" fill="none" stroke="#222" stroke-width="2"/><g data-rimsvg="4"></g></svg><b>Croisillons Or</b><small class="mn">2 190 €</small></button></div>
-    <div class="car-row"><div><p class="grs-l mn">TEINTE</p><div class="pnts"><button class="pnt on" data-paint="none" data-pn="Giallo" style="--c:#e8b10c" aria-label="Teinte Giallo"></button><button class="pnt" data-paint="hue-rotate(-42deg) saturate(1.35)" data-pn="Rosso" style="--c:#c8261b" aria-label="Teinte Rosso"></button><button class="pnt" data-paint="hue-rotate(170deg) saturate(.95) brightness(.85)" data-pn="Blu" style="--c:#1f4fa8" aria-label="Teinte Blu"></button><button class="pnt" data-paint="hue-rotate(80deg) saturate(.75) brightness(.8)" data-pn="Verde" style="--c:#2f6b3d" aria-label="Teinte Verde"></button><button class="pnt" data-paint="grayscale(1) brightness(.55) contrast(1.3)" data-pn="Nero" style="--c:#151515" aria-label="Teinte Nero"></button></div></div>
-      <div><p class="grs-l mn">PNEUS</p><div class="grs-ch" data-tires data-group><button class="c2 mn on" data-slot data-lbl="Pneus été" data-p="0" data-tp="0">Été</button><button class="c2 mn" data-slot data-lbl="Pneus hiver" data-p="0" data-tp="390">Hiver · +390 €</button><button class="c2 mn" data-slot data-lbl="Pneus 4 saisons" data-p="0" data-tp="460">4 saisons · +460 €</button></div></div></div>
-    <div class="car-sum mn"><span data-carsum>Configuration d'origine</span><b data-carp>0 €</b></div></section>
+  <section class="gr-sec pad grs-ty"><h2><span class="mn">01</span>Pneus : vente et montage</h2>
+    <p class="grs-intro">Choisissez votre taille, comparez les références : on s’occupe du montage, de l’équilibrage et du recyclage des anciens pneus.</p>
+    <div class="ty-f"><div><p class="grs-l mn">VOTRE TAILLE · INSCRITE SUR LE FLANC</p><div class="grs-ch" data-group data-size><button class="c2 mn" data-slot data-lbl="195/65 R15" data-p="0" data-k=".85">195/65 R15</button><button class="c2 mn on" data-slot data-lbl="205/55 R16" data-p="0" data-k="1">205/55 R16</button><button class="c2 mn" data-slot data-lbl="225/45 R17" data-p="0" data-k="1.25">225/45 R17</button><button class="c2 mn" data-slot data-lbl="235/45 R18" data-p="0" data-k="1.5">235/45 R18</button></div></div>
+      <div><p class="grs-l mn">SAISON</p><div class="grs-ch" data-group data-season><button class="c2 mn on" data-slot data-lbl="Toutes" data-p="0" data-v="all">Toutes</button><button class="c2 mn" data-slot data-lbl="Été" data-p="0" data-v="ete">Été</button><button class="c2 mn" data-slot data-lbl="Hiver" data-p="0" data-v="hiv">Hiver</button><button class="c2 mn" data-slot data-lbl="4 saisons" data-p="0" data-v="4s">4 saisons</button></div></div></div>
+    <p class="grs-l mn">LES RÉFÉRENCES · FAITES DÉFILER</p><div class="rims tys" data-rims><button class="tyc on" data-tire data-s="ete" data-b="Michelin" data-m="Primacy 4+" data-p="112"><span class="tyw" aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle r="57" fill="#121315"/><circle r="57" fill="none" stroke="#2a2c30" stroke-width="2" stroke-dasharray="3 4"/><circle r="38" fill="#1b1d20"/><circle r="38" fill="none" stroke="#3a3d42" stroke-width="1"/><circle r="22" fill="#26282c"/><circle r="5" fill="#0b0b0c"/><path id="ta0" d="M-47 0 A47 47 0 0 1 47 0" fill="none"/><text font-size="9" font-weight="700" letter-spacing="2" fill="#e9ecef"><textPath href="#ta0" startOffset="50%" text-anchor="middle">MICHELIN</textPath></text></svg></span><span class="tyb">Michelin</span><b>Primacy 4+</b><span class="tys mn">ÉTÉ</span><span class="tyd">Longévité, freinage sur sol mouillé</span><span class="typ"><i data-pp>112 €</i><small>le pneu, posé</small></span></button><button class="tyc" data-tire data-s="4s" data-b="Michelin" data-m="CrossClimate 2" data-p="128"><span class="tyw" aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle r="57" fill="#121315"/><circle r="57" fill="none" stroke="#2a2c30" stroke-width="2" stroke-dasharray="3 4"/><circle r="38" fill="#1b1d20"/><circle r="38" fill="none" stroke="#3a3d42" stroke-width="1"/><circle r="22" fill="#26282c"/><circle r="5" fill="#0b0b0c"/><path id="ta1" d="M-47 0 A47 47 0 0 1 47 0" fill="none"/><text font-size="9" font-weight="700" letter-spacing="2" fill="#e9ecef"><textPath href="#ta1" startOffset="50%" text-anchor="middle">MICHELIN</textPath></text></svg></span><span class="tyb">Michelin</span><b>CrossClimate 2</b><span class="tys mn">4 SAISONS</span><span class="tyd">Toute l’année, même par temps froid</span><span class="typ"><i data-pp>128 €</i><small>le pneu, posé</small></span></button><button class="tyc" data-tire data-s="ete" data-b="Michelin" data-m="Pilot Sport 5" data-p="139"><span class="tyw" aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle r="57" fill="#121315"/><circle r="57" fill="none" stroke="#2a2c30" stroke-width="2" stroke-dasharray="3 4"/><circle r="38" fill="#1b1d20"/><circle r="38" fill="none" stroke="#3a3d42" stroke-width="1"/><circle r="22" fill="#26282c"/><circle r="5" fill="#0b0b0c"/><path id="ta2" d="M-47 0 A47 47 0 0 1 47 0" fill="none"/><text font-size="9" font-weight="700" letter-spacing="2" fill="#e9ecef"><textPath href="#ta2" startOffset="50%" text-anchor="middle">MICHELIN</textPath></text></svg></span><span class="tyb">Michelin</span><b>Pilot Sport 5</b><span class="tys mn">ÉTÉ</span><span class="tyd">Précision et tenue de route sportive</span><span class="typ"><i data-pp>139 €</i><small>le pneu, posé</small></span></button><button class="tyc" data-tire data-s="ete" data-b="Goodyear" data-m="EfficientGrip Performance 2" data-p="98"><span class="tyw" aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle r="57" fill="#121315"/><circle r="57" fill="none" stroke="#2a2c30" stroke-width="2" stroke-dasharray="3 4"/><circle r="38" fill="#1b1d20"/><circle r="38" fill="none" stroke="#3a3d42" stroke-width="1"/><circle r="22" fill="#26282c"/><circle r="5" fill="#0b0b0c"/><path id="ta3" d="M-47 0 A47 47 0 0 1 47 0" fill="none"/><text font-size="9" font-weight="700" letter-spacing="2" fill="#e9ecef"><textPath href="#ta3" startOffset="50%" text-anchor="middle">GOODYEAR</textPath></text></svg></span><span class="tyb">Goodyear</span><b>EfficientGrip Performance 2</b><span class="tys mn">ÉTÉ</span><span class="tyd">Économie de carburant, kilométrage</span><span class="typ"><i data-pp>98 €</i><small>le pneu, posé</small></span></button><button class="tyc" data-tire data-s="4s" data-b="Goodyear" data-m="Vector 4Seasons Gen-3" data-p="109"><span class="tyw" aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle r="57" fill="#121315"/><circle r="57" fill="none" stroke="#2a2c30" stroke-width="2" stroke-dasharray="3 4"/><circle r="38" fill="#1b1d20"/><circle r="38" fill="none" stroke="#3a3d42" stroke-width="1"/><circle r="22" fill="#26282c"/><circle r="5" fill="#0b0b0c"/><path id="ta4" d="M-47 0 A47 47 0 0 1 47 0" fill="none"/><text font-size="9" font-weight="700" letter-spacing="2" fill="#e9ecef"><textPath href="#ta4" startOffset="50%" text-anchor="middle">GOODYEAR</textPath></text></svg></span><span class="tyb">Goodyear</span><b>Vector 4Seasons Gen-3</b><span class="tys mn">4 SAISONS</span><span class="tyd">Polyvalent, ville et route</span><span class="typ"><i data-pp>109 €</i><small>le pneu, posé</small></span></button><button class="tyc" data-tire data-s="hiv" data-b="Goodyear" data-m="UltraGrip Performance 3" data-p="115"><span class="tyw" aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle r="57" fill="#121315"/><circle r="57" fill="none" stroke="#2a2c30" stroke-width="2" stroke-dasharray="3 4"/><circle r="38" fill="#1b1d20"/><circle r="38" fill="none" stroke="#3a3d42" stroke-width="1"/><circle r="22" fill="#26282c"/><circle r="5" fill="#0b0b0c"/><path id="ta5" d="M-47 0 A47 47 0 0 1 47 0" fill="none"/><text font-size="9" font-weight="700" letter-spacing="2" fill="#e9ecef"><textPath href="#ta5" startOffset="50%" text-anchor="middle">GOODYEAR</textPath></text></svg></span><span class="tyb">Goodyear</span><b>UltraGrip Performance 3</b><span class="tys mn">HIVER</span><span class="tyd">Neige, glace et pluie froide</span><span class="typ"><i data-pp>115 €</i><small>le pneu, posé</small></span></button><button class="tyc" data-tire data-s="ete" data-b="Bridgestone" data-m="Turanza 6" data-p="104"><span class="tyw" aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle r="57" fill="#121315"/><circle r="57" fill="none" stroke="#2a2c30" stroke-width="2" stroke-dasharray="3 4"/><circle r="38" fill="#1b1d20"/><circle r="38" fill="none" stroke="#3a3d42" stroke-width="1"/><circle r="22" fill="#26282c"/><circle r="5" fill="#0b0b0c"/><path id="ta6" d="M-47 0 A47 47 0 0 1 47 0" fill="none"/><text font-size="9" font-weight="700" letter-spacing="2" fill="#e9ecef"><textPath href="#ta6" startOffset="50%" text-anchor="middle">BRIDGESTONE</textPath></text></svg></span><span class="tyb">Bridgestone</span><b>Turanza 6</b><span class="tys mn">ÉTÉ</span><span class="tyd">Confort et silence de roulement</span><span class="typ"><i data-pp>104 €</i><small>le pneu, posé</small></span></button><button class="tyc" data-tire data-s="ete" data-b="Continental" data-m="PremiumContact 7" data-p="118"><span class="tyw" aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle r="57" fill="#121315"/><circle r="57" fill="none" stroke="#2a2c30" stroke-width="2" stroke-dasharray="3 4"/><circle r="38" fill="#1b1d20"/><circle r="38" fill="none" stroke="#3a3d42" stroke-width="1"/><circle r="22" fill="#26282c"/><circle r="5" fill="#0b0b0c"/><path id="ta7" d="M-47 0 A47 47 0 0 1 47 0" fill="none"/><text font-size="9" font-weight="700" letter-spacing="2" fill="#e9ecef"><textPath href="#ta7" startOffset="50%" text-anchor="middle">CONTINENTAL</textPath></text></svg></span><span class="tyb">Continental</span><b>PremiumContact 7</b><span class="tys mn">ÉTÉ</span><span class="tyd">Adhérence et précision au volant</span><span class="typ"><i data-pp>118 €</i><small>le pneu, posé</small></span></button><button class="tyc" data-tire data-s="hiv" data-b="Continental" data-m="WinterContact TS 870" data-p="121"><span class="tyw" aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle r="57" fill="#121315"/><circle r="57" fill="none" stroke="#2a2c30" stroke-width="2" stroke-dasharray="3 4"/><circle r="38" fill="#1b1d20"/><circle r="38" fill="none" stroke="#3a3d42" stroke-width="1"/><circle r="22" fill="#26282c"/><circle r="5" fill="#0b0b0c"/><path id="ta8" d="M-47 0 A47 47 0 0 1 47 0" fill="none"/><text font-size="9" font-weight="700" letter-spacing="2" fill="#e9ecef"><textPath href="#ta8" startOffset="50%" text-anchor="middle">CONTINENTAL</textPath></text></svg></span><span class="tyb">Continental</span><b>WinterContact TS 870</b><span class="tys mn">HIVER</span><span class="tyd">Sécurité sur routes hivernales</span><span class="typ"><i data-pp>121 €</i><small>le pneu, posé</small></span></button><button class="tyc" data-tire data-s="4s" data-b="Pirelli" data-m="Cinturato All Season SF3" data-p="112"><span class="tyw" aria-hidden="true"><svg viewBox="-60 -60 120 120"><circle r="57" fill="#121315"/><circle r="57" fill="none" stroke="#2a2c30" stroke-width="2" stroke-dasharray="3 4"/><circle r="38" fill="#1b1d20"/><circle r="38" fill="none" stroke="#3a3d42" stroke-width="1"/><circle r="22" fill="#26282c"/><circle r="5" fill="#0b0b0c"/><path id="ta9" d="M-47 0 A47 47 0 0 1 47 0" fill="none"/><text font-size="9" font-weight="700" letter-spacing="2" fill="#e9ecef"><textPath href="#ta9" startOffset="50%" text-anchor="middle">PIRELLI</textPath></text></svg></span><span class="tyb">Pirelli</span><b>Cinturato All Season SF3</b><span class="tys mn">4 SAISONS</span><span class="tyd">Confort, toutes saisons</span><span class="typ"><i data-pp>112 €</i><small>le pneu, posé</small></span></button></div>
+    <div class="ty-sum"><div><p class="grs-l mn">QUANTITÉ</p><div class="grs-ch" data-group data-qty><button class="c2 mn" data-slot data-lbl="2 pneus" data-p="0" data-q="2">2 pneus</button><button class="c2 mn on" data-slot data-lbl="4 pneus" data-p="0" data-q="4">4 pneus</button></div></div>
+      <div class="car-sum mn"><span data-tysum>4 × Michelin Primacy 4+ · 205/55 R16</span><b data-typ>448 €</b></div></div>
+    <p class="ty-inc mn">MONTAGE · ÉQUILIBRAGE · VALVES · RECYCLAGE INCLUS · PRIX INDICATIFS</p>
+    <button class="gr-btn" data-confirm="Créneau de montage réservé, pneus commandés. (démo)">RÉSERVER LE MONTAGE</button><div class="ok mn" data-ok></div></section>
   <section class="gr-sec pad"><h2><span class="mn">02</span>Estimation instantanée</h2>
     <div class="grs-est"><div data-calc>
       <p class="grs-l mn">SERVICE</p><div class="grs-ch" data-group><button class="c2 mn on" data-slot data-lbl="Révision complète" data-p="129">Révision</button><button class="c2 mn" data-slot data-lbl="Freinage avant" data-p="89">Freinage</button><button class="c2 mn" data-slot data-lbl="Climatisation" data-p="69">Clim</button><button class="c2 mn" data-slot data-lbl="Diagnostic" data-p="49">Diagnostic</button></div>
@@ -1278,7 +1329,7 @@ document.addEventListener('click',e=>{
 
 /* ===== effets des versions Signature ===== */
 function lbl(ms,i){const g=ms.querySelectorAll('[data-calc] [data-group]')[i];const o=g&&g.querySelector('.on');return o?o.dataset:{} }
-function fx(ms){glass(ms);ring(ms);car(ms)}
+function fx(ms){glass(ms);ring(ms);car(ms);tires(ms)}
 const RCP={'Espresso':[.24,0,.05],'Flat white':[.26,.5,.08],'Latte':[.18,.56,.16],'Cappuccino':[.22,.32,.3]};
 const MILK={"Lait entier":'#efe2cf',"Lait d'avoine":'#e6d0ad',"Lait d'amande (+0,40 €)":'#f2e8da'};
 function glass(ms){const g=ms.querySelector('[data-glass]');if(!g)return;
@@ -1313,6 +1364,14 @@ document.addEventListener('click',e=>{const ms=e.target.closest('.ms');if(!ms)re
   const h=e.target.closest('[data-hs]');if(h){const v=ms.querySelector('[data-vit]');ms.querySelectorAll('[data-hs]').forEach(x=>x.classList.toggle('on',x===h));v.classList.add('sel');v.style.setProperty('--hx',h.style.getPropertyValue('--x'));v.style.setProperty('--hy',h.style.getPropertyValue('--y'));
     const c=ms.querySelector('[data-hscard]');c.querySelector('[data-hsn]').textContent=h.dataset.n;c.querySelector('[data-hsm]').textContent=h.dataset.m;c.querySelector('[data-hsp]').textContent=h.dataset.p;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
 },true);
+function tires(ms){const c=ms.querySelector('.tys');if(!c)return;const o=(s,d)=>(ms.querySelector(s)||{dataset:d}).dataset;
+  const sz=o('[data-size] .on',{k:1,lbl:'205/55 R16'}),k=+sz.k,sv=o('[data-season] .on',{v:'all'}).v,q=+o('[data-qty] .on',{q:4}).q;
+  c.querySelectorAll('[data-tire]').forEach(t=>{t.classList.toggle('hide',sv!=='all'&&t.dataset.s!==sv);t.querySelector('[data-pp]').textContent=Math.round(t.dataset.p*k)+' €'});
+  let on=c.querySelector('[data-tire].on:not(.hide)');if(!on){c.querySelectorAll('[data-tire]').forEach(x=>x.classList.remove('on'));on=c.querySelector('[data-tire]:not(.hide)');if(on)on.classList.add('on')}
+  if(!on)return;const u=Math.round(on.dataset.p*k);
+  ms.querySelector('[data-tysum]').textContent=q+' × '+on.dataset.b+' '+on.dataset.m+' · '+sz.lbl;
+  ms.querySelector('[data-typ]').textContent=(u*q).toLocaleString('fr-FR')+' €'}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tire]');if(!t)return;const ms=t.closest('.ms');if(ms.dataset.drag)return;ms.querySelectorAll('[data-tire]').forEach(x=>x.classList.toggle('on',x===t));tires(ms)});
 /* loupe et lumière qui suivent le doigt */
 document.addEventListener('pointermove',e=>{
   const l=e.target.closest&&e.target.closest('[data-loupe]');if(l)loupe(l,e.clientX,e.clientY);
