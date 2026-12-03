@@ -6,6 +6,8 @@
 <title>DAWN Studio · Des sites qui font dire « waouh »</title>
 <meta name="description" content="DAWN Studio crée des sites internet modernes, rapides et simples pour les commerçants. Démos interactives, prix fixes affichés, devis sous 24 h ouvrées. Site dès 500 €.">
 <meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#fff;--bg2:#f5f5f7;--ink:#1d1d1f;--dim:#6e6e73;--line:#d2d2d7;--gold:#f0a83c;--gold2:#f7c45f;--goldd:#b0620a;--dark:#000;--dark2:#161617;
@@ -261,6 +263,70 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
 .sec.g .pside{background:#fff}
 .tile{box-shadow:0 30px 60px rgba(0,0,0,.08)}
 .step,.vs article,form{box-shadow:0 20px 50px rgba(0,0,0,.05)}
+
+/* ===== ergonomie : on respire, on ouvre petit à petit ===== */
+.mob{display:none}
+.inc summary{list-style:none;cursor:pointer;font-size:.9rem;font-weight:500;color:var(--goldd);margin-top:1.2rem;display:none}
+.plan.hot .inc summary{color:var(--gold2)}
+.inc summary::-webkit-details-marker{display:none}
+.inc summary::after{content:" +";}
+.inc[open] summary::after{content:" −"}
+.ben{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;align-items:stretch}
+.exl{display:grid;gap:8px;align-content:start}
+.exl button{display:flex;align-items:baseline;gap:1rem;text-align:left;border:0;background:var(--bg2);border-radius:20px;padding:1rem 1.2rem;transition:background .35s,transform .35s,box-shadow .35s;color:var(--ink)}
+.exl button b{font-size:1.25rem;font-weight:600;letter-spacing:-.03em;min-width:5.2rem;color:var(--goldd)}
+.exl button span{font-size:.98rem;color:var(--dim)}
+.exl button:hover{transform:translateX(4px)}
+.exl button.on{background:#000;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.exl button.on span{color:#d2d2d7}.exl button.on b{color:var(--gold2)}
+.exp{position:relative;border-radius:32px;background:linear-gradient(160deg,#fff7e8,#f5f5f7 60%);overflow:hidden;min-height:360px}
+.exp article{position:absolute;inset:0;padding:clamp(1.8rem,4vw,3rem);display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.exp article.on{opacity:1;transform:none;pointer-events:auto}
+.exp .est b{font-size:clamp(3.4rem,7vw,5.6rem);background:linear-gradient(100deg,#1d1d1f 30%,var(--gold) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+.exp .est span{font-size:1.02rem;max-width:30rem}
+.exp h3{font-size:1.5rem;margin:1.6rem 0 .5rem}
+.exp p{margin:0;color:var(--dim);max-width:30rem}
+.dots{display:none;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:7px;height:7px;border-radius:999px;background:#d2d2d7;transition:width .35s,background .35s}
+.dots i.on{width:22px;background:var(--ink)}
+.scene .shim{transform-box:fill-box;transform-origin:center;animation:shim 3s ease-in-out infinite}
+@keyframes shim{50%{opacity:.18;transform:scaleX(.6)}}
+.scene .refl{animation:fin 3s 2.6s both}
+@media (max-width:820px){
+  .sec{padding:3.6rem 0}
+  .head{margin-bottom:1.6rem}
+  .head h2,.h2{font-size:clamp(1.9rem,8vw,2.5rem)}
+  .head p{font-size:1.02rem}
+  .mob{display:flex}
+  .seg3 small{display:none}
+  .sec.g .seg3{background:#e5e5ea}
+  .swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-1.25rem;margin-right:-1.25rem;padding:6px 1.25rem 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe>*{flex:0 0 84%;scroll-snap-align:center}
+  .tiles.swipe{margin:0;padding:6px 1rem 10px}
+  .tiles.swipe>.tile{flex-basis:86%;height:500px}
+  .tile.big>img{height:62%}
+  .proof.swipe>*{flex-basis:62%}
+  .dots{display:flex}
+  .plans{display:block}
+  .plan{display:none}.plan.cur{display:flex;animation:fadeIn .5s cubic-bezier(.16,1,.3,1)}
+  .plan .inc summary{display:block}
+  .vs{display:block}.vs article{display:none}.vs article.cur{display:block;animation:fadeIn .5s cubic-bezier(.16,1,.3,1)}
+  #vsTabs{margin-top:1rem;margin-bottom:.8rem}
+  .ben{grid-template-columns:1fr;gap:10px}
+  .exl{display:flex;overflow-x:auto;scrollbar-width:none;gap:8px;margin:0 -1.25rem;padding:2px 1.25rem 6px}
+  .exl::-webkit-scrollbar{display:none}
+  .exl button{flex:0 0 auto;flex-direction:column;gap:.15rem;padding:.75rem 1rem;border-radius:18px}
+  .exl button b{min-width:0;font-size:1.05rem}.exl button span{font-size:.78rem;max-width:9rem;white-space:normal}
+  .exl button:hover{transform:none}
+  .exp{min-height:330px;border-radius:28px}
+  .pside .ck,.pside .ideal{display:none}
+  .pside.open .ck{display:grid}.pside.open .ideal{display:block}
+  .pside .more{display:block}
+  .pside{padding:1.5rem}
+}
+.pside .more{display:none;border:0;background:none;color:var(--goldd);font-size:.92rem;font-weight:500;padding:0 0 1rem;text-align:left}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}}
 
 /* ======== démos ======== */
 @font-face{font-family:'Anton';src:url(fonts/anton-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -909,7 +975,7 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
     <div class="haze" aria-hidden="true"></div>
     <div class="wrap">
       <div class="head rv"><p class="eye">Le concept</p><h2>Simple comme un, deux, trois.</h2><p>Vous gérez votre commerce. On crée le site qui vous ramène des clients, du premier appel à la mise en ligne.</p></div>
-      <div class="steps">
+      <div class="steps swipe">
         <article class="step rv"><span class="n">1</span><h3>Vous nous parlez</h3><p>Un appel de 20 minutes : votre activité, vos clients, vos envies. Vous recevez un devis à prix fixe sous 24 h ouvrées.</p></article>
         <article class="step rv"><span class="n">2</span><h3>On crée votre site</h3><p>Design, textes, version mobile. Vous voyez votre site avant tout le monde et vous demandez les ajustements.</p></article>
         <article class="step rv"><span class="n">3</span><h3>Vos clients arrivent</h3><p>On met le site en ligne et on vous montre comment l'utiliser. Vos clients réservent, commandent ou vous appellent.</p></article>
@@ -920,7 +986,8 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
   <section class="sec" id="tarifs">
     <div class="wrap">
       <div class="head rv"><p class="eye">Les formules</p><h2>Des prix clairs. Avant de commencer.</h2><p>Le prix est affiché. Le devis le confirme selon votre projet, et rien ne s'ajoute sans votre accord.</p></div>
-      <div class="plans"><article class="plan rv"><p class="badge"></p><h3>Essential</h3><p class="for">Pour les indépendants</p><div class="price">500&nbsp;€</div><p class="ex">Idéal pour un barber, un food truck, un artisan.</p><a href="#contact" class="btn dk" data-plan="Essential">Choisir Essential</a><ul><li>Site d'une page</li><li>Design moderne</li><li>Parfait sur téléphone</li><li>Formulaire de contact</li><li>Référencement de base</li></ul></article><article class="plan rv hot"><p class="badge">Le plus choisi pour démarrer</p><h3>Business</h3><p class="for">Pour les commerces</p><div class="price">990&nbsp;€</div><p class="ex">Idéal pour un restaurant, un garage, un salon.</p><a href="#contact" class="btn" data-plan="Business">Choisir Business</a><ul><li>Jusqu'à 5 pages</li><li>Design personnalisé</li><li>Animations</li><li>Réservation, commande ou devis</li><li>Référencement optimisé</li></ul></article><article class="plan rv"><p class="badge"></p><h3>Signature</h3><p class="for">Pour les marques</p><div class="price">1&nbsp;990&nbsp;€</div><p class="ex">L'effet « waouh » : une expérience unique.</p><a href="#contact" class="btn dk" data-plan="Signature">Choisir Signature</a><ul><li>Site entièrement sur mesure</li><li>Direction artistique</li><li>Interactions avancées</li><li>Intégrations métier</li><li>Accompagnement</li></ul></article></div>
+      <div class="seg3 mob" id="planTabs" role="tablist" aria-label="Formules"><button data-i="0">Essential</button><button data-i="1" class="on">Business</button><button data-i="2">Signature</button></div>
+      <div class="plans" id="plans"><article class="plan rv"><p class="badge"></p><h3>Essential</h3><p class="for">Pour les indépendants</p><div class="price">500&nbsp;€</div><p class="ex">Idéal pour un barber, un food truck, un artisan.</p><a href="#contact" class="btn dk" data-plan="Essential">Choisir Essential</a><details class="inc" open><summary>Ce qui est inclus</summary><ul><li>Site d'une page</li><li>Design moderne</li><li>Parfait sur téléphone</li><li>Formulaire de contact</li><li>Référencement de base</li></ul></details></article><article class="plan rv hot"><p class="badge">Le plus choisi pour démarrer</p><h3>Business</h3><p class="for">Pour les commerces</p><div class="price">990&nbsp;€</div><p class="ex">Idéal pour un restaurant, un garage, un salon.</p><a href="#contact" class="btn" data-plan="Business">Choisir Business</a><details class="inc" open><summary>Ce qui est inclus</summary><ul><li>Jusqu'à 5 pages</li><li>Design personnalisé</li><li>Animations</li><li>Réservation, commande ou devis</li><li>Référencement optimisé</li></ul></details></article><article class="plan rv"><p class="badge"></p><h3>Signature</h3><p class="for">Pour les marques</p><div class="price">1&nbsp;990&nbsp;€</div><p class="ex">L'effet « waouh » : une expérience unique.</p><a href="#contact" class="btn dk" data-plan="Signature">Choisir Signature</a><details class="inc" open><summary>Ce qui est inclus</summary><ul><li>Site entièrement sur mesure</li><li>Direction artistique</li><li>Interactions avancées</li><li>Intégrations métier</li><li>Accompagnement</li></ul></details></article></div>
       <div class="care rv"><div><b>DAWN Care</b><p>Maintenance, assistance et petites modifications, pour que votre site reste à jour.</p></div><div class="p"><small>à partir de </small>49&nbsp;€<small> /mois</small></div></div>
       <p class="fine c">Acompte de 50 % à la commande, solde à la livraison. Paiement par virement ou carte bancaire.</p>
     </div>
@@ -929,7 +996,7 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
   <section class="sec g" id="formules">
     <div class="wrap">
       <div class="head rv"><p class="eye">Les formules en vrai</p><h2>Un commerce. Trois formules.</h2><p>Choisissez un métier, puis passez d'Essential à Signature. Même commerce, trois niveaux d'ambition.</p></div>
-      <div class="seg2 rv" id="pSec" role="tablist" aria-label="Métier"><button data-s="bijou">Bijouterie</button><button data-s="snack" class="on">Snack</button><button data-s="barber">Barber</button><button data-s="garage">Garage</button><button data-s="coffee">Coffee shop</button></div>
+      <div class="seg2 rv" id="pSec" role="tablist" aria-label="Métier"><button data-s="bijou">Bijouterie</button><button data-s="snack" class="on">Snack</button><button data-s="barber">Barber</button><button data-s="coffee">Coffee shop</button></div>
       <div class="seg3 rv" id="pTabs" role="tablist" aria-label="Formule"><button data-p="e" role="tab">Essential <small>500 €</small></button><button data-p="b" role="tab">Business <small>990 €</small></button><button data-p="s" role="tab" class="on">Signature <small>1 990 €</small></button></div>
       <div class="cmp">
         <div class="brw rv" id="brw">
@@ -945,7 +1012,7 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
 
   <section class="sec" id="demos">
     <div class="wrap head rv"><h2>Des démos qui font dire « waouh ».</h2><p>Cinq commerces, cinq univers. Ouvrez-les, touchez, faites défiler : tout fonctionne.</p></div>
-    <div class="tiles"><article class="tile rv big"><img src="img/bijou-boucles.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Nouveau · Bijouterie</p><h3>Ophélie</h3><p>Une vitrine qui s'éclaire sous vos doigts.</p><div class="t-cta"><button class="btn" data-open="bijou">Voir la démo</button><button class="lnk" data-cmp="bijou">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/snack-burger.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Snack · fast-food</p><h3>Smash Club</h3><p>Le burger se monte sous vos yeux.</p><div class="t-cta"><button class="btn" data-open="snack">Voir la démo</button><button class="lnk" data-cmp="snack">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/barber-salon.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Barber · coiffure</p><h3>Maison Fade</h3><p>Le rendez-vous, composé sur mesure.</p><div class="t-cta"><button class="btn" data-open="barber">Voir la démo</button><button class="lnk" data-cmp="barber">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/garage-atelier.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Garage · mécanique</p><h3>Delta Auto</h3><p>Changez les jantes. Suivez la réparation.</p><div class="t-cta"><button class="btn" data-open="garage">Voir la démo</button><button class="lnk" data-cmp="garage">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/cafe-salle.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Coffee shop · café</p><h3>Grain de Ciel</h3><p>La tasse se remplit pendant que vous composez.</p><div class="t-cta"><button class="btn" data-open="coffee">Voir la démo</button><button class="lnk" data-cmp="coffee">Les 3 formules ›</button></div></div></article></div>
+    <div class="tiles swipe"><article class="tile rv big"><img src="img/bijou-boucles.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Nouveau · Bijouterie</p><h3>Ophélie</h3><p>Une vitrine qui s'éclaire sous vos doigts.</p><div class="t-cta"><button class="btn" data-open="bijou">Voir la démo</button><button class="lnk" data-cmp="bijou">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/snack-burger.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Snack · fast-food</p><h3>Smash Club</h3><p>Le burger se monte sous vos yeux.</p><div class="t-cta"><button class="btn" data-open="snack">Voir la démo</button><button class="lnk" data-cmp="snack">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/barber-salon.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Barber · coiffure</p><h3>Maison Fade</h3><p>Le rendez-vous, composé sur mesure.</p><div class="t-cta"><button class="btn" data-open="barber">Voir la démo</button><button class="lnk" data-cmp="barber">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/garage-atelier.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Garage · mécanique</p><h3>Atelier Apex</h3><p>Un vrai site en ligne, à visiter.</p><div class="t-cta"><a class="btn" href="https://atelier-apex-dawn.auralmorningglory.chatgpt.site" target="_blank" rel="noopener">Visiter le site ↗</a></div></div></article><article class="tile rv"><img src="img/coffee.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Coffee shop · café</p><h3>Grain de Ciel</h3><p>La tasse se remplit pendant que vous composez.</p><div class="t-cta"><button class="btn" data-open="coffee">Voir la démo</button><button class="lnk" data-cmp="coffee">Les 3 formules ›</button></div></div></article></div>
     <p class="fine wrap c">Démos conceptuelles, entreprises fictives. Photos libres de droits.</p>
   </section>
 
@@ -958,7 +1025,8 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
         <div class="line"><div class="knob"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L1 7l5 5M16 2l5 5-5 5"/></svg></div></div>
         <input type="range" id="baR" min="0" max="100" value="50" aria-label="Comparer l'ancien site et le nouveau">
       </div>
-      <div class="vs">
+      <div class="seg3 mob" id="vsTabs"><button data-i="0">Avant</button><button data-i="1" class="on">Après</button></div>
+      <div class="vs" id="vs">
         <article class="no rv"><h3>Avant</h3><ul><li>Correct, mais ressemble à des milliers d'autres</li><li>Menu en PDF à télécharger</li><li>Commande uniquement par téléphone</li><li>Bannière générique, rien qui donne faim</li><li>Rien qui donne envie de revenir</li></ul></article>
         <article class="yes rv"><h3>Après</h3><ul><li>Une identité qu'on reconnaît</li><li>Menu clair, avec les prix</li><li>Commande en ligne, à toute heure</li><li>Horaires, adresse et itinéraire en un geste</li><li>Une expérience qu'on a envie de montrer</li></ul></article>
       </div>
@@ -968,8 +1036,8 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
   <section class="sec" id="pourquoi">
     <div class="wrap">
       <div class="head rv"><p class="eye">Pourquoi un site · Les chiffres</p><h2>Ce qu’un site change, vraiment.</h2><p>Un site, c'est un employé qui ne dort jamais. Voici ce qu'il change pour un commerce.</p></div>
-      <div class="ben"><article class="rv"><div class="est"><b>76 %</b><span>des personnes qui cherchent un commerce proche sur leur téléphone s'y rendent dans la journée.¹</span></div><h3>On vous trouve quand on vous cherche</h3><p>Avant de se déplacer, vos clients cherchent sur leur téléphone. Un site bien construit vous place sur Google, avec vos horaires et votre adresse.</p></article><article class="rv"><div class="est"><b>1 sur 3</b><span>des rendez-vous en ligne d'un salon de coiffure sont pris en dehors des heures d'ouverture.²</span></div><h3>Ouvert même quand vous êtes fermé</h3><p>Votre site prend les commandes, les rendez-vous et les demandes de devis pendant que vous dormez ou que vous travaillez.</p></article><article class="rv"><div class="est"><b>22 h</b><span>de téléphone économisées par an et par salon grâce à la réservation en ligne.²</span></div><h3>Moins d'appels, plus de temps</h3><p>Horaires, prix, menu, adresse : le site répond aux questions qu'on vous pose cent fois par semaine.</p></article><article class="rv"><div class="est"><b>0,05 s</b><span>suffisent à un visiteur pour se faire une première impression d'un site.⁵</span></div><h3>La confiance avant la première visite</h3><p>Un site soigné montre que vous êtes sérieux. Un site daté, ou pas de site du tout, envoie le client chez le voisin.</p></article><article class="rv"><div class="est"><b>25 à 30 %</b><span>de commission prélevée par les plateformes de livraison sur chaque commande. Sur votre site : 0 %.³</span></div><h3>Chez vous, pas chez une plateforme</h3><p>Sur les plateformes, vos clients voient d'abord vos concurrents. Sur votre site, ils ne voient que vous.</p></article><article class="rv"><div class="est"><b>≈ 3 mois</b><span>pour rentabiliser un site Essential : un barber qui gagne 10 clients par mois à 25 €, avec 60 % de marge.⁴</span></div><h3>Un investissement, pas une dépense</h3><p>Le site est payé une fois. Ensuite, il présente votre commerce chaque jour, sans salaire ni congés.</p></article></div>
-      <div class="proof">
+      <div class="ben rv"><div class="exl" role="tablist"><button class="on" data-x="0"><b>76 %</b><span>On vous trouve quand on vous cherche</span></button><button class="" data-x="1"><b>1 sur 3</b><span>Ouvert même quand vous êtes fermé</span></button><button class="" data-x="2"><b>22 h</b><span>Moins d'appels, plus de temps</span></button><button class="" data-x="3"><b>0,05 s</b><span>La confiance avant la première visite</span></button><button class="" data-x="4"><b>25 à 30 %</b><span>Chez vous, pas chez une plateforme</span></button><button class="" data-x="5"><b>≈ 3 mois</b><span>Un investissement, pas une dépense</span></button></div><div class="exp"><article class="on" data-x="0"><div class="est"><b>76 %</b><span>des personnes qui cherchent un commerce proche sur leur téléphone s'y rendent dans la journée.¹</span></div><h3>On vous trouve quand on vous cherche</h3><p>Avant de se déplacer, vos clients cherchent sur leur téléphone. Un site bien construit vous place sur Google, avec vos horaires et votre adresse.</p></article><article class="" data-x="1"><div class="est"><b>1 sur 3</b><span>des rendez-vous en ligne d'un salon de coiffure sont pris en dehors des heures d'ouverture.²</span></div><h3>Ouvert même quand vous êtes fermé</h3><p>Votre site prend les commandes, les rendez-vous et les demandes de devis pendant que vous dormez ou que vous travaillez.</p></article><article class="" data-x="2"><div class="est"><b>22 h</b><span>de téléphone économisées par an et par salon grâce à la réservation en ligne.²</span></div><h3>Moins d'appels, plus de temps</h3><p>Horaires, prix, menu, adresse : le site répond aux questions qu'on vous pose cent fois par semaine.</p></article><article class="" data-x="3"><div class="est"><b>0,05 s</b><span>suffisent à un visiteur pour se faire une première impression d'un site.⁵</span></div><h3>La confiance avant la première visite</h3><p>Un site soigné montre que vous êtes sérieux. Un site daté, ou pas de site du tout, envoie le client chez le voisin.</p></article><article class="" data-x="4"><div class="est"><b>25 à 30 %</b><span>de commission prélevée par les plateformes de livraison sur chaque commande. Sur votre site : 0 %.³</span></div><h3>Chez vous, pas chez une plateforme</h3><p>Sur les plateformes, vos clients voient d'abord vos concurrents. Sur votre site, ils ne voient que vous.</p></article><article class="" data-x="5"><div class="est"><b>≈ 3 mois</b><span>pour rentabiliser un site Essential : un barber qui gagne 10 clients par mois à 25 €, avec 60 % de marge.⁴</span></div><h3>Un investissement, pas une dépense</h3><p>Le site est payé une fois. Ensuite, il présente votre commerce chaque jour, sans salaire ni congés.</p></article></div></div>
+      <div class="proof swipe">
         <div class="kpi rv"><span class="live">En direct</span><div class="v" id="kLoad">…</div><p>Temps de chargement de cette page sur votre appareil.</p></div>
         <div class="kpi rv"><span class="live">En direct</span><div class="v" id="kWeight">…</div><p>Poids de cette page, photos des démos comprises.</p></div>
         <div class="kpi rv"><div class="v">0</div><p>Traceur publicitaire. Vos visiteurs ne sont pas espionnés.</p></div>
@@ -1385,6 +1453,20 @@ document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-rims
   const up=()=>{removeEventListener('pointermove',mm);removeEventListener('pointerup',up);c.style.scrollSnapType='';setTimeout(()=>delete ms.dataset.drag,30)};
   addEventListener('pointermove',mm);addEventListener('pointerup',up)});
 
+/* ===== ergonomie : onglets et carrousels ===== */
+const mq=matchMedia('(max-width:820px)');
+function tabs(bar,items,cls){if(!bar)return;const set=i=>{bar.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));items.forEach((x,k)=>x.classList.toggle(cls,k===i))};
+  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.i)});set(+(bar.querySelector('.on')||{dataset:{i:0}}).dataset.i)}
+tabs($('#planTabs'),$$('#plans .plan'),'cur');
+tabs($('#vsTabs'),$$('#vs article'),'cur');
+function inc(){$$('.inc').forEach(d=>{if(mq.matches)d.removeAttribute('open');else d.setAttribute('open','')})}inc();mq.addEventListener('change',inc);
+/* explorateur « pourquoi un site » */
+$$('.exl button').forEach(b=>b.addEventListener('click',()=>{const i=b.dataset.x;$$('.exl button').forEach(x=>x.classList.toggle('on',x===b));$$('.exp article').forEach(a=>a.classList.toggle('on',a.dataset.x===i));if(mq.matches)b.scrollIntoView({behavior:RM?'auto':'smooth',inline:'center',block:'nearest'})}));
+/* points sous les carrousels */
+$$('.swipe').forEach(s=>{const d=document.createElement('div');d.className='dots';d.setAttribute('aria-hidden','true');const n=s.children.length;for(let i=0;i<n;i++)d.appendChild(document.createElement('i'));s.after(d);
+  const upd=()=>{const w=s.children[0]?s.children[0].getBoundingClientRect().width+12:1,i=Math.round(s.scrollLeft/w);[...d.children].forEach((x,k)=>x.classList.toggle('on',k===Math.min(i,n-1)))};s.addEventListener('scroll',upd,{passive:true});upd()});
+document.addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(!m)return;const p=$('#pSide');p.classList.toggle('open');m.textContent=p.classList.contains('open')?'Ce qui est inclus −':'Ce qui est inclus +'});
+
 /* ===== héros : le logo DAWN, blanc, se lève à l'horizon dans une lueur dorée ===== */
 let FX=800,HY=600;
 function rnd(a){let x=a||7;return()=>(x=(x*16807)%2147483647)/2147483647}
@@ -1414,9 +1496,17 @@ function dawnSVG(){const cx=FX,y=HY,R=170;let g='';
 <path d="${A}" fill="none" stroke="#f7c45f" stroke-width="24" filter="url(#b6)"/>
 <path d="${A}" fill="none" stroke="#ffffff" stroke-width="5"/></g></g>
 <rect x="-2000" y="${y}" width="6000" height="2000" fill="#000"/>
-<g mask="url(#gk)" stroke="#f7c45f" stroke-opacity=".28" stroke-width="1" fill="none" class="fade" style="animation-delay:1.3s">${g}</g>
+${reflet(cx,y,R,A)}
 <ellipse cx="${cx}" cy="${y+6}" rx="720" ry="40" fill="#f0a83c" opacity=".45" filter="url(#b20)" class="bloom"/>
 <g class="hzx"><rect x="-400" y="${y-3}" width="2400" height="7" fill="url(#hl)" filter="url(#b6)"/><rect x="-400" y="${y-1}" width="2400" height="2.2" fill="url(#hl)"/></g>`}
+/* reflets dorés sous l'horizon, comme un soleil qui se lève sur l'eau */
+function reflet(cx,y,R,A){const r=rnd(29);let s='';
+  for(let k=0;k<26;k++){const yy=y+10+k*k*.62+k*6,w=R*2.3*(1-k/34)*(.45+r()*.6),x=cx-w/2+(r()-.5)*28*(k/8);
+    s+='<rect class="shim" style="animation-delay:'+(r()*3).toFixed(2)+'s" x="'+x.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(1.6+k*.16).toFixed(2)+'" rx="2" fill="'+(k<6?'#fff3d6':'#f7c45f')+'" opacity="'+(.85-k*.026).toFixed(2)+'"/>'}
+  return '<defs><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1604"/><stop offset=".35" stop-color="#0d0702"/><stop offset="1" stop-color="#000"/></linearGradient></defs>'+
+  '<rect x="-2000" y="'+y+'" width="6000" height="2000" fill="url(#wt)"/>'+
+  '<g class="refl" mask="url(#gk)"><g transform="translate(0 '+(2*y)+') scale(1 -1)"><path d="'+A+'" fill="none" stroke="#f7c45f" stroke-width="30" opacity=".35" filter="url(#b20)"/><path d="'+A+'" fill="none" stroke="#fff3d6" stroke-width="4" opacity=".28" filter="url(#b6)"/></g>'+
+  '<ellipse cx="'+cx+'" cy="'+(y+40)+'" rx="'+(R*2.6)+'" ry="70" fill="#f0a83c" opacity=".22" filter="url(#b60)"/>'+s+'</g>'}
 function frameScene(){const sv=$('#scene svg');if(!sv)return;const b=$('#scene').getBoundingClientRect(),w=b.width,h=b.height,s=Math.min(w/1150,h/470),vw=w/s,vh=h/s;
   sv.setAttribute('viewBox',(FX-vw/2).toFixed(0)+' '+(HY-vh*.78).toFixed(0)+' '+vw.toFixed(0)+' '+vh.toFixed(0))}
 function scene(){$('#scene').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">'+dawnSVG()+'</svg>';frameScene()}
@@ -1483,7 +1573,7 @@ function pShow(k,quiet){pk=k;const d=PF[psec][k],nm=PL[k][0];
   $$('#pSec button').forEach(b=>{const on=b.dataset.s===psec;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   mount(pVp,psec+(k==='b'?'':'-'+k),pdev==='ph'?390:1280);pVp.scrollTop=0;
   $('#pUrl').textContent=PF[psec].u;
-  $('#pSide').innerHTML='<span class="lab">'+D[psec].n+' · Formule '+nm+'</span><h3>'+d.h+'</h3><p class="dsc">'+d.d+'</p><ul class="ck">'+d.f.map((x,i)=>'<li'+(k!=='e'&&i>0?' class="new"':'')+'>'+x+'</li>').join('')+'</ul><p class="ideal"><b>Idéal si</b> '+d.i+'</p><div class="rec"><div><small>Prix de la formule</small><b>'+nm+'</b></div><div class="p">'+PL[k][1]+'</div></div><a href="#contact" class="btn btn-v" data-pf="'+nm+'">Je veux ce niveau</a>';
+  $('#pSide').innerHTML='<span class="lab">'+D[psec].n+' · Formule '+nm+'</span><h3>'+d.h+'</h3><p class="dsc">'+d.d+'</p><button class="more" data-more>Ce qui est inclus +</button><ul class="ck">'+d.f.map((x,i)=>'<li'+(k!=='e'&&i>0?' class="new"':'')+'>'+x+'</li>').join('')+'</ul><p class="ideal"><b>Idéal si</b> '+d.i+'</p><div class="rec"><div><small>Prix de la formule</small><b>'+nm+'</b></div><div class="p">'+PL[k][1]+'</div></div><a href="#contact" class="btn btn-v" data-pf="'+nm+'">Je veux ce niveau</a>';
   if(!RM&&!quiet)[pVp,$('#pSide')].forEach(el=>el.animate([{opacity:.1},{opacity:1}],{duration:450}));
 }
 $('#pSec').onclick=e=>{const b=e.target.closest('button');if(b){psec=b.dataset.s;pShow(pk)}};
