@@ -192,123 +192,292 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
-/* ======== sites de démonstration : une maquette, deux mises en page ======== */
-.ms{container-type:inline-size;min-height:100%;font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.45;text-align:left}
+@font-face{font-family:'Anton';src:url(fonts/anton-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Bodoni Moda';src:url(fonts/bodoni-moda-latin-400-normal.woff2) format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Bodoni Moda';src:url(fonts/bodoni-moda-latin-400-italic.woff2) format('woff2');font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(fonts/barlow-condensed-latin-800-normal.woff2) format('woff2');font-weight:700 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(fonts/barlow-condensed-latin-800-italic.woff2) format('woff2');font-weight:700 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-400-normal.woff2) format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-400-italic.woff2) format('woff2');font-weight:400 700;font-style:italic;font-display:swap}
+/* ======== sites de démonstration : chaque métier a son propre ADN ======== */
+.ms{container-type:inline-size;min-height:100%;-webkit-font-smoothing:antialiased;line-height:1.45;text-align:left;font-family:var(--sans)}
 .ms *{box-sizing:border-box}
-.ms .nv{display:flex;align-items:center;justify-content:space-between;padding:50px 22px 14px;font-size:13px}
-.ms .nv .lg{font-weight:900;letter-spacing:.06em;font-size:16px}
-.ms .nv .lk{display:none;gap:22px;opacity:.75}
-.ms .chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;border:0;font-family:inherit}
-.ms .hr{display:grid;gap:18px;padding:18px 22px 30px}
-.ms .hr .tg{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.ms .hr h1{font-size:34px;line-height:1.02;letter-spacing:-.03em;margin:8px 0 10px}
-.ms .hr p{margin:0 0 16px;font-size:14px;opacity:.8}
-.ms .bt{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;font-weight:800;font-size:13px;border:0;cursor:pointer;font-family:inherit;margin:0 6px 6px 0}
-.ms .vis{position:relative;height:210px;border-radius:22px;overflow:hidden;display:grid;place-items:center}
-.ms .sc{padding:26px 22px}
-.ms .sc h2{font-size:22px;letter-spacing:-.02em;margin:0 0 14px;max-width:none;line-height:1.1}
-.ms .grid{display:grid;gap:10px}
-.ms .it{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border-radius:14px}
-.ms .it b{display:block;font-size:14px}.ms .it small{display:block;font-size:12px;opacity:.65}
-.ms .it .pr{font-weight:800;font-size:14px;white-space:nowrap;margin-left:auto}
-.ms .add{width:30px;height:30px;border-radius:50%;border:0;font-size:18px;font-weight:700;cursor:pointer;flex:none;line-height:1;font-family:inherit}
-.ms .slots{display:flex;flex-wrap:wrap;gap:8px}
-.ms .slot{padding:9px 13px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid transparent;font-family:inherit;transition:all .2s}
-.ms .info{display:grid;gap:10px;font-size:13px}
-.ms .info div{padding:14px;border-radius:14px}
-.ms .info b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
-.ms .ok{font-size:13px;font-weight:700;min-height:1.2em;margin-top:10px}
-.ms .ftr{padding:26px 22px 40px;font-size:12px;opacity:.55}
+.ms img{display:block;max-width:100%}
+:where(.ms) button,:where(.ms) input{font:inherit;color:inherit}
+:where(.ms) button{cursor:pointer;border:0;background:none}
+.ms h1,.ms h2,.ms h3{margin:0;max-width:none;letter-spacing:normal;font-weight:inherit}
+.ms p{margin:0}
+.ms .pad{padding-left:20px;padding-right:20px}
+.ms .top{padding-top:50px}
+@container (min-width:700px){.ms .pad{padding-left:64px;padding-right:64px}.ms .top{padding-top:24px}}
+
+/* --- SMASH CLUB : street food, néo-brutaliste, jaune moutarde et noir --- */
+.sn{--y:#ffd400;--k:#111;--r:#e8341c;--c:#fff8e6;background:var(--y);color:var(--k);font-family:"Arial Black","Helvetica Neue",Arial,sans-serif}
+.sn .cd{font-family:Anton,Impact,Haettenschweiler,"Arial Narrow Bold","Franklin Gothic Bold","Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.01em;font-weight:400}
+.sn-nv{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:4px solid var(--k)}
+.sn-logo{font-size:22px;line-height:.85;display:inline-block;transform:rotate(-3deg)}
+.sn-lk{display:none;gap:26px;font-size:13px}
+.sn-cart{background:var(--k)!important;color:var(--y)!important;padding:9px 14px;font-size:13px;box-shadow:4px 4px 0 var(--r)}
+.sn-cart b{background:var(--y);color:var(--k);padding:0 6px;margin-left:6px}
+.sn-hero{display:grid;gap:26px;padding-top:24px;padding-bottom:34px}
+.sn-hero h1{font-size:62px;line-height:.86}
+.sn-hero h1 span{color:var(--r);-webkit-text-stroke:2px var(--k)}
+.sn-hero p{font-family:var(--sans);font-weight:600;font-size:15px;max-width:380px;margin:14px 0 20px}
+.sn-btn{background:var(--k)!important;color:var(--y)!important;padding:15px 22px;font-size:18px;box-shadow:6px 6px 0 var(--r);transition:transform .15s,box-shadow .15s;margin:0 10px 10px 0}
+.sn-btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--r)}
+.sn-btn.alt{background:var(--c)!important;color:var(--k)!important;box-shadow:6px 6px 0 var(--k);border:3px solid var(--k)}
+.sn-pic{position:relative;border:4px solid var(--k);box-shadow:10px 10px 0 var(--k);transform:rotate(1.5deg);background:#000}
+.sn-pic img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.sn-stk{position:absolute;top:-22px;left:-14px;width:96px;height:96px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-content:center;text-align:center;font-size:28px;line-height:.9;transform:rotate(-12deg);border:3px solid var(--k)}
+.sn-stk small{display:block;font-size:11px;font-family:var(--sans);font-weight:800}
+.sn-stk2{position:absolute;right:-10px;bottom:16px;background:var(--y);border:3px solid var(--k);padding:6px 10px;font-size:16px;transform:rotate(4deg)}
+.sn-tk{background:var(--k);color:var(--y);overflow:hidden;white-space:nowrap;padding:13px 0;font-size:22px;transform:rotate(-1.5deg);margin:6px -10px}
+.sn-tk div{display:inline-block;animation:sntk 22s linear infinite}
+@keyframes sntk{to{transform:translateX(-50%)}}
+.sn-sec{padding-top:38px;padding-bottom:38px}
+.sn-sec h2{font-size:48px;line-height:.9;margin-bottom:22px}
+.sn-grid{display:grid;gap:16px}
+.sn-card{background:var(--c);border:3px solid var(--k);box-shadow:6px 6px 0 var(--k);padding:16px 16px 14px;display:flex;flex-direction:column;gap:4px}
+.sn-card .n{font-size:13px;color:var(--r)}
+.sn-card h3{font-size:26px;line-height:1}
+.sn-card p{font-family:var(--sans);font-weight:500;font-size:13px;opacity:.75}
+.sn-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:2px dashed var(--k)}
+.sn-row b{font-size:24px;font-family:Anton,Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;font-weight:400}
+.sn-row button{background:var(--y)!important;border:2px solid var(--k)!important;padding:6px 10px;font-size:12px}
+.sn-info{display:grid;gap:0;border-top:4px solid var(--k);border-bottom:4px solid var(--k)}
+.sn-info div{padding:18px 20px;border-bottom:3px solid var(--k)}
+.sn-info div:last-child{border-bottom:0}
+.sn-info b{display:block;font-size:12px;color:var(--r);margin-bottom:4px}
+.sn-info span{font-size:20px}
+.sn-ft{padding-top:22px;padding-bottom:40px;font-family:var(--sans);font-size:12px;font-weight:700}
+.sn-list .sn-row{margin:0;padding:14px 0;border-top:0;border-bottom:3px solid var(--k)}
+.sn-list .sn-row span{font-size:22px}
+.sn-list .sn-row small{display:block;font-family:var(--sans);font-size:12px;font-weight:600;opacity:.7;text-transform:none}
 @container (min-width:700px){
-  .ms .nv,.ms .hr,.ms .sc,.ms .ftr{padding-left:64px;padding-right:64px}
-  .ms .nv{padding-top:22px;font-size:14px}.ms .nv .lk{display:flex}
-  .ms .hr{grid-template-columns:1.1fr .9fr;align-items:center;padding-top:40px;padding-bottom:60px;gap:40px}
-  .ms .hr h1{font-size:58px}.ms .hr p{font-size:17px}
-  .ms .vis{height:360px}
-  .ms .sc{padding-top:40px;padding-bottom:40px}.ms .sc h2{font-size:34px}
-  .ms .grid{grid-template-columns:1fr 1fr;gap:14px}
-  .ms .info{grid-template-columns:repeat(3,1fr)}
-  .ms .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .sn-logo{font-size:30px}.sn-lk{display:flex}
+  .sn-hero{grid-template-columns:1.05fr .95fr;align-items:center;padding-top:44px;padding-bottom:70px;gap:50px}
+  .sn-hero h1{font-size:118px}.sn-hero p{font-size:18px}
+  .sn-stk{width:130px;height:130px;font-size:38px}
+  .sn-tk{font-size:30px}
+  .sn-sec h2{font-size:84px}
+  .sn-grid{grid-template-columns:repeat(4,1fr)}
+  .sn-info{grid-template-columns:repeat(3,1fr)}.sn-info div{border-bottom:0;border-right:3px solid var(--k);padding:26px 64px 26px 20px}.sn-info div:first-child{padding-left:64px}.sn-info div:last-child{border-right:0}
+  .sn-info span{font-size:28px}
 }
-.ms.snack{background:#140906;color:#fff4e8}
-.snack .lg{color:#ffd23f}.snack .chip{background:#ff4d1f;color:#fff}
-.snack .tg{color:#ffd23f}.snack h1 em{font-style:normal;color:#ff4d1f}
-.snack .b1{background:#ff4d1f;color:#fff}.snack .b2{background:rgba(255,255,255,.08);color:#fff4e8}
-.snack .vis{background:radial-gradient(circle at 50% 60%,#ff4d1f55,transparent 65%),#1f0e08}
-.bgr{position:relative;width:150px;height:130px}
-.bgr i{position:absolute;left:50%;translate:-50% 0;display:block}
-.bgr .t{top:0;width:150px;height:56px;border-radius:80px 80px 18px 18px;background:linear-gradient(#ffb347,#e58a1f)}
-.bgr .s{top:52px;width:160px;height:14px;background:#5ac85a;clip-path:polygon(0 0,100% 0,96% 100%,86% 40%,76% 100%,64% 40%,52% 100%,40% 40%,28% 100%,16% 40%,4% 100%)}
-.bgr .c{top:62px;width:156px;height:14px;background:#ffd23f;clip-path:polygon(0 0,100% 0,100% 40%,80% 100%,64% 45%,40% 100%,20% 45%,0 60%)}
-.bgr .p{top:72px;width:146px;height:28px;border-radius:12px;background:linear-gradient(#5a2a12,#3a1808)}
-.bgr .b{top:100px;width:146px;height:26px;border-radius:6px 6px 22px 22px;background:linear-gradient(#e58a1f,#c96f12)}
-.snack .vis .bgr{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
-.snack .it{background:rgba(255,255,255,.05)}.snack .add{background:#ff4d1f;color:#fff}.snack .pr{color:#ffd23f}
-.snack .info div{background:rgba(255,255,255,.05)}
-.ms.barber{background:#0c0c0c;color:#f2ece1}
-.barber .lg{font-family:Georgia,serif;font-style:italic;letter-spacing:0;font-weight:700;color:#c9a35b}
-.barber .chip{background:#c9a35b;color:#0c0c0c}
-.barber .tg{color:#c9a35b}.barber h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.01em}
-.barber h1 em{color:#c9a35b}
-.barber .b1{background:#c9a35b;color:#0c0c0c}.barber .b2{background:transparent;color:#f2ece1;box-shadow:inset 0 0 0 1px #f2ece155}
-.barber .vis{background:radial-gradient(circle,#2a2216,#141414 70%)}
-.pole{width:54px;height:170px;border-radius:30px;border:6px solid #2a2a2a;background:repeating-linear-gradient(135deg,#b91c1c 0 14px,#f2ece1 14px 28px,#1d4ed8 28px 42px,#f2ece1 42px 56px);background-size:100% 158px;animation:pole 3s linear infinite;box-shadow:0 0 40px #c9a35b33}
-@keyframes pole{to{background-position:0 158px}}
-.barber .it{background:#161616;border:1px solid #232323}.barber .pr{color:#c9a35b}
-.barber .slot{background:#161616;color:#f2ece1;border-color:#2a2a2a}.barber .slot.on{background:#c9a35b;color:#0c0c0c}
-.barber .info div{background:#161616}.barber .ok{color:#c9a35b}
-.ms.garage{background:#0b1622;color:#eaf2fb}
-.garage .lg{color:#ffcc00}.garage .chip{background:#ffcc00;color:#0b1622}
-.garage .tg{color:#ffcc00}.garage h1 em{font-style:normal;color:#ffcc00}
-.garage .b1{background:#ffcc00;color:#0b1622}.garage .b2{background:rgba(255,255,255,.08);color:#eaf2fb}
-.garage .vis{background:radial-gradient(circle,#13304d,#0b1622 70%)}
-@property --g{syntax:'<angle>';inherits:false;initial-value:60deg}
-.gauge{width:180px;height:180px;border-radius:50%;background:conic-gradient(from 225deg,#ffcc00 0 var(--g),rgba(255,255,255,.1) 0 270deg,transparent 0);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);animation:gg 3.5s ease-in-out infinite alternate}
-@keyframes gg{from{--g:60deg}to{--g:230deg}}
-.gtx{position:absolute;text-align:center;font-weight:900;font-size:30px;line-height:1}.gtx small{display:block;font-size:10px;letter-spacing:.14em;opacity:.6;margin-top:4px}
-.garage .it{background:rgba(255,255,255,.05);cursor:pointer;border:1px solid transparent;transition:all .2s}
-.garage .it.on{border-color:#ffcc00;background:rgba(255,204,0,.08)}
-.garage input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:14px;margin:0 0 10px;box-shadow:none}
-.garage input.pl{text-transform:uppercase;letter-spacing:.12em}
-.garage .info div{background:rgba(255,255,255,.05)}.garage .ok{color:#ffcc00}
-.ms.coffee{background:#f4ece1;color:#2b1d14}
-.coffee .lg{font-family:Georgia,serif;letter-spacing:.02em;font-weight:700}
-.coffee .chip{background:#2b1d14;color:#f4ece1}
-.coffee .tg{color:#6f8560}.coffee h1{font-family:Georgia,serif;font-weight:400}
-.coffee h1 em{color:#6f8560}
-.coffee .b1{background:#2b1d14;color:#f4ece1}.coffee .b2{background:#e7dccb;color:#2b1d14}
-.coffee .vis{background:radial-gradient(circle at 50% 70%,#e2d2bb,#efe5d6)}
-.cup{position:relative;width:120px;height:92px;margin-top:40px;border-radius:0 0 50px 50px;background:linear-gradient(#fff,#ece3d6);box-shadow:0 20px 30px #2b1d1422}
-.cup::before{content:"";position:absolute;right:-30px;top:18px;width:34px;height:36px;border:9px solid #ece3d6;border-left:0;border-radius:0 24px 24px 0}
-.cup::after{content:"";position:absolute;left:10px;right:10px;top:6px;height:14px;border-radius:50%;background:#6b4226}
-.steam{position:absolute;top:-70px;left:50%;translate:-50% 0;display:flex;gap:16px}
-.steam i{display:block;width:6px;height:46px;border-radius:6px;background:linear-gradient(transparent,#2b1d1433);animation:st 2.6s ease-in-out infinite}
-.steam i:nth-child(2){animation-delay:.6s}.steam i:nth-child(3){animation-delay:1.2s}
-@keyframes st{0%{opacity:0;transform:translateY(16px) scaleY(.6)}50%{opacity:1}100%{opacity:0;transform:translateY(-14px) scaleY(1.1)}}
-.coffee .it{background:#fbf6ef;border:1px solid #e7dccb}.coffee .add{background:#2b1d14;color:#f4ece1}.coffee .pr{color:#6f8560}
-.coffee .info div{background:#fbf6ef;border:1px solid #e7dccb}
-.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
-.stamps button{aspect-ratio:1;border-radius:50%;border:2px dashed #c9b79e;background:none;cursor:pointer;font-size:16px;color:#2b1d14;transition:all .25s;padding:0}
-.stamps button.on{border-style:solid;border-color:#2b1d14;background:#2b1d14;color:#f4ece1}
-.coffee .ok{color:#6f8560}
+/* Smash Club · Signature */
+.sns{background:#0a0a0a;color:var(--c)}
+.sns .sn-nv{position:absolute;top:0;left:0;right:0;z-index:3;border:0;color:var(--y)}
+.sns-h{position:relative;height:640px;overflow:hidden;background:#000;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:30px}
+.sns-h img{position:absolute;left:0;top:8%;width:100%;height:80%;object-fit:cover;object-position:50% 40%;transform:translateY(calc(var(--sy,0) * .3px));z-index:1}
+.sns-h::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#000 4%,transparent 28%,transparent 55%,#000 92%)}
+.sns-big{position:absolute;left:0;right:0;top:120px;z-index:0;text-align:center;font-size:150px;line-height:.8;color:transparent;-webkit-text-stroke:2px var(--y);opacity:.9}
+.sns-h>.pad{position:relative;z-index:2}
+.sns-h h1{font-size:54px;line-height:.86;color:var(--y)}
+.sns-h p{font-family:var(--sans);font-weight:500;font-size:14px;max-width:400px;margin:10px 0 18px;color:#fff}
+.sns .sn-tk{background:var(--y);color:var(--k)}
+.sns .sn-sec h2{color:var(--y)}
+.sns-bld{display:grid;gap:22px}
+.sns-rc{background:var(--c);color:var(--k);padding:22px 20px 18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;position:relative;box-shadow:8px 8px 0 var(--r);-webkit-mask:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) 0 0/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) 0 0/18px 100% repeat-x}
+.sns-rc .ph{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:14px;filter:contrast(1.05)}
+.sns-rc .hd{text-align:center;font-weight:800;letter-spacing:.2em;margin-bottom:10px}
+.sns-rc .ln{display:flex;justify-content:space-between;padding:3px 0;animation:rcin .35s both}
+@keyframes rcin{from{opacity:0;transform:translateY(-6px)}}
+.sns-rc .tt{display:flex;justify-content:space-between;border-top:2px dashed var(--k);margin-top:10px;padding-top:10px;font-weight:800;font-size:18px}
+.sns-op .pat,.sns-op .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.sns-op .opts{grid-template-columns:1fr 1fr}
+.sns .opt{background:#1a1a1a!important;border:2px solid #333!important;padding:12px;font-size:13px;text-align:left;display:flex;justify-content:space-between;gap:6px;color:#fff!important;font-family:var(--sans);font-weight:800}
+.sns .opt small{opacity:.6}
+.sns .opt.on{background:var(--y)!important;color:var(--k)!important;border-color:var(--y)!important;box-shadow:4px 4px 0 var(--r)}
+.sns .sn-btn{background:var(--y)!important;color:var(--k)!important}
+.sns-trk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.sns-trk div{border:3px solid #333;padding:14px 12px;font-size:16px;transition:all .4s}
+.sns-trk div small{display:block;font-family:var(--sans);font-size:11px;opacity:.6;text-transform:none}
+.sns-trk div.on{background:var(--r);border-color:var(--r);color:#fff;box-shadow:5px 5px 0 var(--y)}
+.sns .ok{font-family:var(--sans);font-weight:800;color:var(--y);min-height:1.3em;margin-top:6px;font-size:13px}
+.sns .sn-info{border-color:#333}.sns .sn-info div{border-color:#333}.sns .sn-info b{color:var(--y)}
+@container (min-width:700px){
+  .sns-h{height:760px;padding-bottom:60px}.sns-big{font-size:330px;top:70px}
+  .sns-h h1{font-size:96px}.sns-h p{font-size:18px}
+  .sns-bld{grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+}
 
+/* --- MAISON FADE : barbier, éditorial noir, ivoire et or, typographie Didot --- */
+.bb{--g:#b8975a;--iv:#efe8dc;background:#0b0a09;color:var(--iv);font-family:var(--sans)}
+.bb .dd{font-family:"Bodoni Moda",Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif}
+.bb-nv{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid #efe8dc22;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.bb-logo{font-size:22px;letter-spacing:.02em;text-transform:none}.bb-logo i{color:var(--g)}
+.bb-lk{display:none;gap:30px;opacity:.7}
+.bb-cta{border:1px solid var(--g)!important;color:var(--g)!important;padding:9px 16px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.bb-hero{position:relative}
+.bb-ph{position:relative}
+.bb-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.35) contrast(1.05)}
+.bb-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#0b0a09)}
+.bb-txt{position:relative;margin-top:-120px;padding-bottom:40px}
+.bb-k{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--g)}
+.bb-txt h1{font-size:54px;line-height:.95;margin:14px 0 16px;font-weight:400}
+.bb-txt h1 em{color:var(--g)}
+.bb-txt p{font-size:14px;opacity:.7;max-width:340px;margin-bottom:24px;line-height:1.6}
+.bb-btn{background:var(--g)!important;color:#0b0a09!important;padding:15px 26px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.bb-sec{padding-top:46px;padding-bottom:46px;border-top:1px solid #efe8dc1a}
+.bb-h{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+.bb-h span{font-size:11px;letter-spacing:.2em;color:var(--g)}
+.bb-h h2{font-size:38px;font-weight:400;font-style:italic}
+.bb-list{list-style:none;margin:0;padding:0}
+.bb-list li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding:16px 0;border-bottom:1px solid #efe8dc1a}
+.bb-list .no{font-size:10px;letter-spacing:.2em;color:var(--g)}
+.bb-list b{display:block;font-size:20px;font-weight:400}
+.bb-list small{display:block;font-size:12px;opacity:.55;margin-top:2px}
+.bb-list .pr{font-size:22px;color:var(--g)}
+.bb-mid{display:grid;grid-template-columns:38% 1fr;align-items:center;border-top:1px solid #efe8dc1a}
+.bb-mid img{width:100%;aspect-ratio:9/16;object-fit:cover}
+.bb-mid blockquote{margin:0;font-size:24px;line-height:1.25;font-style:italic}
+.bb-mid cite{display:block;margin-top:16px;font-style:normal;font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--g)}
+.bb-days,.bb-hrs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bb .slot{border:1px solid #efe8dc33!important;padding:10px 14px;font-size:12px;letter-spacing:.1em;transition:all .25s}
+.bb .slot.on{background:var(--iv)!important;color:#0b0a09!important;border-color:var(--iv)!important}
+.bb .ok{color:var(--g);font-size:13px;min-height:1.3em;margin-top:12px;letter-spacing:.06em}
+.bb-info{display:grid;gap:18px;font-size:13px}
+.bb-info b{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--g);font-weight:500;margin-bottom:4px}
+.bb-ft{padding-top:30px;padding-bottom:44px;font-size:11px;letter-spacing:.14em;opacity:.45;text-transform:uppercase}
+@container (min-width:700px){
+  .bb-lk{display:flex}.bb-logo{font-size:28px}
+  .bb-hero{display:grid;grid-template-columns:1fr 1fr;align-items:end;min-height:660px}
+  .bb-ph img{aspect-ratio:auto;height:660px}.bb-ph::after{background:linear-gradient(90deg,transparent 60%,#0b0a09)}
+  .bb-txt{margin:0;padding-bottom:80px;padding-left:40px!important}
+  .bb-txt h1{font-size:96px}.bb-txt p{font-size:16px}
+  .bb-sec{padding-top:80px;padding-bottom:80px}
+  .bb-h h2{font-size:64px}
+  .bb-cols{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+  .bb-list b{font-size:24px}
+  .bb-mid{grid-template-columns:30% 1fr}.bb-mid img{aspect-ratio:3/4}
+  .bb-mid blockquote{font-size:48px;max-width:760px}
+  .bb-info{grid-template-columns:repeat(3,1fr)}
+}
 
-/* photos réelles dans les démos (si une photo ne charge pas, l'illustration dessous reste visible) */
-.ms .vis img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.ms .vis:has(img.ph)::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.3))}
-.ms .gal{display:grid;grid-template-columns:1.3fr 1fr;grid-auto-rows:118px;gap:10px}
-.ms .gal figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:var(--gb,#222)}
-.ms .gal figure:first-child{grid-row:span 2}
-.ms .gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ms .gal figcaption{position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.ms .gal figcaption:empty{display:none}
-.ms .gal .tile{border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;line-height:1.3;background:var(--gt,#222)}
-.ms .gal .tile b{display:block;font-size:22px;line-height:1;margin-bottom:4px;letter-spacing:-.02em}
-@container (min-width:700px){.ms .gal{grid-auto-rows:190px;gap:14px}.ms .gal .tile b{font-size:34px}.ms .gal .tile{font-size:14px;padding:22px}}
-.snack{--gb:radial-gradient(circle,#ff4d1f66,#1f0e08);--gt:#ff4d1f}.snack .tile{color:#140906}
-.barber{--gb:radial-gradient(circle,#2a2216,#141414);--gt:#c9a35b}.barber .tile{color:#0c0c0c}
-.garage{--gb:radial-gradient(circle,#13304d,#0b1622);--gt:#ffcc00}.garage .tile{color:#0b1622}
-.coffee{--gb:radial-gradient(circle,#e2d2bb,#efe5d6);--gt:#6f8560}.coffee .tile{color:#fbf6ef}
+/* --- DELTA AUTO : garage, univers sport auto, graphite, jaune course, données techniques --- */
+.gr{--yl:#f5c400;--gp:#0f1012;background:var(--gp);color:#e9ecef;font-family:var(--sans)}
+.gr .mn{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.gr-nv{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;font-size:12px}
+.gr-logo{display:flex;align-items:center;gap:8px;font-weight:900;font-style:italic;font-size:22px;font-family:"Barlow Condensed",sans-serif;letter-spacing:-.02em}
+.gr-logo i{width:26px;height:14px;background:repeating-linear-gradient(115deg,var(--yl) 0 4px,transparent 4px 8px)}
+.gr-logo b{color:var(--yl)}
+.gr-lk{display:none;gap:28px;letter-spacing:.14em;opacity:.7}
+.gr-call{background:var(--yl)!important;color:#000!important;font-weight:800;font-size:12px;padding:9px 14px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.gr-hero{position:relative}
+.gr-tx{padding-top:18px;padding-bottom:22px}
+.gr-tag{font-size:11px;letter-spacing:.14em;color:var(--yl)}
+.gr-tx h1{font-family:"Barlow Condensed",sans-serif;font-size:58px;line-height:.88;font-weight:900;font-style:italic;letter-spacing:-.01em;margin:12px 0 14px;text-transform:uppercase}
+.gr-tx h1 span{color:transparent;-webkit-text-stroke:1.5px var(--yl)}
+.gr-tx p{font-size:14px;opacity:.72;max-width:380px;margin-bottom:20px}
+.gr-btn{background:var(--yl)!important;color:#000!important;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:16px;padding:14px 22px;letter-spacing:.06em;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);margin:0 8px 8px 0}
+.gr-btn.alt{background:#ffffff14!important;color:#fff!important}
+.gr-car{position:relative}
+.gr-car img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:60% 50%}
+.gr-car::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--gp),transparent 25%,transparent 75%,var(--gp))}
+.gr-hud{position:absolute;z-index:2;font-size:10px;letter-spacing:.1em;color:var(--yl);border-left:1px solid var(--yl);padding-left:8px;line-height:1.5}
+.gr-hud.a{left:20px;top:22%}.gr-hud.b{right:20px;bottom:18%;text-align:right;border:0;border-right:1px solid var(--yl);padding:0 8px 0 0}
+.gr-spec{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a}
+.gr-spec div{padding:16px 0 16px 14px;border-left:1px solid #ffffff1a}
+.gr-spec div:first-child{border-left:0;padding-left:0}
+.gr-spec b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:900;font-style:italic;color:var(--yl);line-height:1}
+.gr-spec small{font-size:9px;letter-spacing:.14em;opacity:.6}
+.gr-sec{padding-top:40px;padding-bottom:40px}
+.gr-sec h2{font-family:"Barlow Condensed",sans-serif;font-size:36px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:0;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.gr-sec h2 span{font-size:12px;font-style:normal;color:#000;background:var(--yl);padding:3px 7px;letter-spacing:0}
+.gr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr-it{position:relative;background:#17191c;border:1px solid #ffffff14;padding:14px;cursor:pointer;transition:all .2s;overflow:hidden}
+.gr-it .mn{font-size:10px;opacity:.5;letter-spacing:.1em}
+.gr-it b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:800;margin:6px 0 2px}
+.gr-it small{font-size:12px;color:var(--yl)}
+.gr-it.on{border-color:var(--yl);background:#1f1d12}
+.gr-it.on::after{content:"";position:absolute;right:0;top:0;width:26px;height:26px;background:var(--yl);clip-path:polygon(0 0,100% 0,100% 100%)}
+.gr-steps{display:flex;gap:6px;margin-bottom:16px}
+.gr-steps i{flex:1;height:4px;background:#ffffff1a}.gr-steps i.on{background:var(--yl)}
+.gr-plate{display:flex;align-items:stretch;border:2px solid #222;border-radius:6px;overflow:hidden;background:#fff;margin-bottom:10px;max-width:340px}
+.gr-plate span{background:#003399;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 9px}
+.gr-plate input{border:0!important;background:#fff!important;color:#111!important;font-weight:900;font-size:24px;letter-spacing:.12em;text-transform:uppercase;padding:9px 12px;width:100%;text-align:center;box-shadow:none!important;border-radius:0}
+.gr-in{width:100%;max-width:340px;background:#17191c!important;border:1px solid #ffffff22!important;color:#fff;padding:12px 14px;font-size:14px;margin-bottom:12px;border-radius:0!important;box-shadow:none!important}
+.gr .ok{color:var(--yl);font-size:13px;min-height:1.3em;margin-top:8px}
+.gr-info{display:grid;gap:1px;background:#ffffff14;border:1px solid #ffffff14}
+.gr-info div{background:var(--gp);padding:16px}
+.gr-info b{display:block;font-size:10px;letter-spacing:.14em;color:var(--yl);margin-bottom:3px}
+.gr-ft{padding-top:24px;padding-bottom:40px;font-size:11px;opacity:.45}
+.gr-band{height:10px;background:repeating-linear-gradient(115deg,var(--yl) 0 14px,#000 14px 28px)}
+@container (min-width:700px){
+  .gr-lk{display:flex}.gr-logo{font-size:24px}
+  .gr-hero{height:640px;overflow:hidden}
+  .gr-car{position:absolute;inset:0}.gr-car img{height:100%;aspect-ratio:auto}
+  .gr-car::before{background:linear-gradient(90deg,var(--gp) 8%,rgba(15,16,18,.55) 38%,transparent 60%),linear-gradient(180deg,transparent 70%,var(--gp))}
+  .gr-tx{position:relative;z-index:2;padding-top:70px;max-width:640px}
+  .gr-tx h1{font-size:112px}.gr-tx p{font-size:17px}
+  .gr-hud.a{left:auto;right:64px;top:90px}.gr-hud.b{right:64px;bottom:120px}
+  .gr-spec{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(15,16,18,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .gr-spec div{padding:20px 0 20px 24px}.gr-spec b{font-size:46px}
+  .gr-sec h2{font-size:64px}
+  .gr-cols{display:grid;grid-template-columns:1.3fr 1fr;gap:56px}
+  .gr-grid{grid-template-columns:repeat(3,1fr)}
+  .gr-info{grid-template-columns:repeat(3,1fr)}
+}
+
+/* --- GRAIN DE CIEL : coffee shop, doux et organique, crème, expresso et sauge --- */
+.cf{--cr:#f3ebe0;--es:#3b2a20;--sg:#7d8f63;--ca:#c98b5b;background:var(--cr);color:var(--es);font-family:Fraunces,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.cf .sn2{font-family:var(--sans)}
+.cf-nv{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;font-size:14px}
+.cf-logo{font-size:22px;font-style:italic;letter-spacing:-.01em}
+.cf-logo::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ca);margin-right:8px;vertical-align:2px}
+.cf-lk{display:none;gap:26px;font-style:italic;opacity:.75}
+.cf-bag{background:var(--es)!important;color:var(--cr)!important;border-radius:999px;padding:8px 15px;font-family:var(--sans);font-size:12px;font-weight:600}
+.cf-hero{position:relative;padding-top:20px;padding-bottom:50px;display:grid;gap:26px}
+.cf-k{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sg);font-weight:600}
+.cf-hero h1{font-size:50px;line-height:1;margin:12px 0 14px;font-weight:400;letter-spacing:-.02em}
+.cf-hero h1 em{color:var(--ca)}
+.cf-hero p{font-size:16px;opacity:.75;max-width:360px;margin-bottom:20px;line-height:1.55}
+.cf-btn{background:var(--es)!important;color:var(--cr)!important;border-radius:999px;padding:14px 22px;font-family:var(--sans);font-size:13px;font-weight:600;margin:0 8px 8px 0}
+.cf-btn.alt{background:transparent!important;color:var(--es)!important;box-shadow:inset 0 0 0 1.5px var(--es)}
+.cf-vis{position:relative;height:420px}
+.cf-arch{position:absolute;right:0;top:0;width:68%;height:100%;border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 30px 60px #3b2a2033}
+.cf-arch img{width:100%;height:100%;object-fit:cover}
+.cf-round{position:absolute;left:0;bottom:16px;width:46%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid var(--cr);box-shadow:0 20px 40px #3b2a2033}
+.cf-round img{width:100%;height:100%;object-fit:cover}
+.cf-badge{position:absolute;left:30%;top:6%;width:96px;height:96px;animation:cfr 18s linear infinite}
+.cf-badge text{font-family:var(--sans);font-size:10.5px;letter-spacing:2.6px;text-transform:uppercase;fill:var(--es);font-weight:600}
+@keyframes cfr{to{transform:rotate(360deg)}}
+.cf-sec{padding-top:46px;padding-bottom:46px}
+.cf-sec h2{font-size:40px;font-weight:400;font-style:italic;margin-bottom:6px}
+.cf-sub{font-family:var(--sans);font-size:13px;opacity:.6;margin-bottom:22px!important}
+.cf-menu{background:#fbf6ee;border-radius:30px;margin:0 12px;box-shadow:0 1px 0 #e6d9c6}
+.cf-col h3{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sg);font-weight:700;margin:6px 0 6px}
+.cf-it{display:flex;align-items:baseline;gap:10px;padding:12px 0}
+.cf-it b{font-size:19px;font-weight:400}
+.cf-it small{display:block;font-family:var(--sans);font-size:12px;opacity:.55}
+.cf-it .dots{flex:1;border-bottom:1.5px dotted #3b2a2044;transform:translateY(-4px)}
+.cf-it .pr{font-size:17px;color:var(--ca)}
+.cf-it .add{width:28px;height:28px;border-radius:50%;background:var(--sg)!important;color:#fff!important;font-family:var(--sans);font-weight:700;flex:none;align-self:center}
+.cf-fid{display:grid;gap:22px;align-items:center}
+.cf-card{background:var(--es);color:var(--cr);border-radius:24px;padding:22px;position:relative;overflow:hidden}
+.cf-card::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--ca);opacity:.25}
+.cf-card .hd{display:flex;justify-content:space-between;font-style:italic;font-size:18px;margin-bottom:14px}
+.cf-card .hd small{font-family:var(--sans);font-style:normal;font-size:11px;opacity:.6;letter-spacing:.1em;text-transform:uppercase;align-self:center}
+.cf .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;position:relative;z-index:1}
+.cf .stamps button{aspect-ratio:1;border-radius:50%;border:1.5px dashed #f3ebe066!important;font-size:15px;color:var(--cr);transition:all .25s;padding:0}
+.cf .stamps button.on{border:0!important;background:var(--ca)!important;color:var(--es)}
+.cf .ok{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--sg);min-height:1.3em;margin-top:12px}
+.cf-info{background:var(--sg);color:#fff;border-radius:30px 30px 0 0;margin-top:20px;padding-top:36px;padding-bottom:20px;display:grid;gap:18px}
+.cf-info b{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.75;font-weight:600;margin-bottom:3px}
+.cf-info span{font-size:18px;font-style:italic}
+.cf-ft{background:var(--sg);color:#ffffffaa;padding-top:10px;padding-bottom:40px;font-family:var(--sans);font-size:11px}
+@container (min-width:700px){
+  .cf-lk{display:flex}.cf-logo{font-size:28px}
+  .cf-hero{grid-template-columns:1fr 1fr;align-items:center;padding-top:50px;padding-bottom:80px;gap:40px}
+  .cf-hero h1{font-size:88px}.cf-hero p{font-size:19px}
+  .cf-vis{height:560px}.cf-badge{width:130px;height:130px}
+  .cf-menu{margin:0 40px}
+  .cf-cols{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+  .cf-sec h2{font-size:64px}
+  .cf-fid{grid-template-columns:1fr 1fr;gap:64px}
+  .cf-info{grid-template-columns:repeat(3,1fr);border-radius:60px 60px 0 0}
+}
 
 /* ======== pourquoi un site ======== */
 .ben{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
@@ -400,55 +569,6 @@ input[type=range]{padding:0;border:0;background:none;box-shadow:none!important;a
 .pside .ideal{font-size:.9rem;color:var(--dim);padding:1rem 1.1rem;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin:0 0 1rem}
 .pside .ideal b{color:var(--ink)}
 
-/* Smash Club · Essential (plus sobre) et Signature (immersif) */
-.ess .vis{height:200px}
-.ms.sig{background:#0d0604}
-.sig .sg-h{position:relative;height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 34px;background:radial-gradient(circle at 70% 30%,#ff4d1f88,transparent 60%),#1a0a05}
-.sig .sg-h img.ph{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;z-index:0;transform:translateY(calc(var(--sy,0) * .35px)) scale(1.04)}
-.sig .sg-h::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,6,4,.7),rgba(13,6,4,.05) 30%,rgba(13,6,4,.35) 55%,#0d0604)}
-.sig .sg-h>:not(.ph){position:relative;z-index:2}
-.sig .nv{position:absolute!important;top:0;left:0;right:0;z-index:3!important}
-.sig .tg{color:#ffd23f;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.sig .big{font-size:72px;line-height:.84;font-weight:900;letter-spacing:-.055em;margin:10px 0 16px;text-transform:uppercase;max-width:none}
-.sig .big span{display:block;color:transparent;-webkit-text-stroke:2px #ffd23f}
-.sig .sg-h p{margin:0 0 18px;font-size:14px;opacity:.85;max-width:420px}
-.sig .tk{overflow:hidden;white-space:nowrap;background:#ff4d1f;color:#140906;font-weight:900;font-size:13px;letter-spacing:.1em;padding:12px 0;text-transform:uppercase}
-.sig .tk div{display:inline-block;animation:tk 20s linear infinite}
-@keyframes tk{to{transform:translateX(-50%)}}
-.sig .bld{display:grid;gap:22px}
-.sig .stack{height:300px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:30px;border-radius:24px;background:radial-gradient(circle at 50% 75%,#ff4d1f40,transparent 60%),#1a0b06}
-.stack i{display:block;width:176px;margin-top:-3px;animation:drop .5s cubic-bezier(.2,.9,.25,1.25) both}
-@keyframes drop{from{transform:translateY(-70px);opacity:0}}
-.stack .l-top{width:184px;height:62px;border-radius:92px 92px 16px 16px;background:radial-gradient(ellipse 3px 2px at 50% 50%,#fbe3b0 98%,transparent) 0 0/23px 15px,linear-gradient(#ffb347,#e08417)}
-.stack .l-salad{width:190px;height:13px;background:#5ac85a;clip-path:polygon(0 0,100% 0,96% 100%,86% 40%,76% 100%,64% 40%,52% 100%,40% 40%,28% 100%,16% 40%,4% 100%)}
-.stack .l-truffe{width:172px;height:8px;border-radius:8px;background:#3b2a1a}
-.stack .l-onion{width:174px;height:10px;border-radius:6px;background:repeating-linear-gradient(90deg,#c27a2c 0 12px,#8a4a12 12px 20px)}
-.stack .l-pickles{width:160px;height:9px;background:radial-gradient(circle,#7aa63a 0 5px,transparent 6px) 0 0/24px 9px}
-.stack .l-jalap{width:166px;height:9px;background:radial-gradient(circle,transparent 0 2px,#3f9a2e 3px 5px,transparent 6px) 0 0/22px 9px}
-.stack .l-bacon{width:186px;height:11px;border-radius:4px;background:repeating-linear-gradient(90deg,#b83224 0 14px,#f2b2a2 14px 20px);transform:skewX(-10deg)}
-.stack .l-cheese{width:186px;height:13px;background:#ffd23f;clip-path:polygon(0 0,100% 0,100% 40%,80% 100%,64% 45%,40% 100%,20% 45%,0 60%)}
-.stack .l-patty{width:178px;height:26px;border-radius:13px;background:linear-gradient(#6a3216,#3a1808)}
-.stack .l-bot{width:178px;height:28px;border-radius:6px 6px 24px 24px;background:linear-gradient(#e58a1f,#c26c10)}
-.sig .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sig .opt{display:flex;justify-content:space-between;gap:8px;padding:12px 13px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);cursor:pointer;color:inherit;font:inherit;font-size:13px;font-weight:700;text-align:left;transition:all .2s}
-.sig .opt small{opacity:.6;font-weight:600}
-.sig .opt.on{border-color:#ff4d1f;background:#ff4d1f22}
-.sig .pat{display:flex;gap:8px;margin-bottom:10px}
-.sig .pat .opt{flex:1;justify-content:center}
-.sig .tot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
-.sig .tot b{font-size:26px;font-weight:900;color:#ffd23f;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.sig .trk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
-.sig .trk div{padding:14px 12px;border-radius:14px;background:rgba(255,255,255,.05);font-size:12px;font-weight:800;transition:all .4s}
-.sig .trk div small{display:block;font-weight:600;opacity:.6;margin-top:2px}
-.sig .trk div.on{background:#ff4d1f;color:#140906}
-.sig .lead2{font-size:13px;opacity:.7;margin:-6px 0 14px}
-@container (min-width:700px){
-  .sig .sg-h{height:700px;padding:0 64px 60px}
-  .sig .big{font-size:150px}.sig .sg-h p{font-size:18px}
-  .sig .bld{grid-template-columns:1fr 1fr;align-items:center;gap:48px}
-  .sig .stack{height:380px}
-  .sig .tk{font-size:16px;padding:16px 0}
-}
 
 @media (max-width:1000px){
   .hero{grid-template-columns:1fr;padding-top:7rem}
@@ -729,101 +849,90 @@ input[type=range]{padding:0;border:0;background:none;box-shadow:none!important;a
   </div>
 </footer>
 
-<template id="t-snack"><div class="ms snack">
-  <div class="nv"><span class="lg">SMASH&nbsp;CLUB</span><span class="lk"><span>Menu</span><span>Infos</span><span>Contact</span></span><button class="chip">Panier · <span data-n>0</span></button></div>
-  <div class="hr"><div><span class="tg">Ouvert · jusqu'à 23 h</span><h1>Le smash burger qui fait <em>parler la ville.</em></h1><p>Commandez en ligne, récupérez en 15 minutes. Viande fraîche, pain brioché, frites maison.</p><button class="bt b1" data-add>Commander en click &amp; collect</button><button class="bt b2">Voir le menu</button></div>
-    <div class="vis"><div class="bgr"><i class="t"></i><i class="s"></i><i class="c"></i><i class="p"></i><i class="b"></i></div><img class="ph" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=900&q=70" alt="Smash burger au cheddar" loading="lazy" decoding="async"></div></div>
-  <div class="sc"><h2>Le menu</h2><div class="grid">
-    <div class="it"><div><b>Classic Smash</b><small>Double steak, cheddar, oignons</small></div><span class="pr">9,90 €</span><button class="add" data-add aria-label="Ajouter au panier">+</button></div>
-    <div class="it"><div><b>Truffle Smash</b><small>Crème de truffe, emmental</small></div><span class="pr">12,50 €</span><button class="add" data-add aria-label="Ajouter au panier">+</button></div>
-    <div class="it"><div><b>Chicken Crispy</b><small>Poulet pané, sauce maison</small></div><span class="pr">10,90 €</span><button class="add" data-add aria-label="Ajouter au panier">+</button></div>
-    <div class="it"><div><b>Frites maison</b><small>Sel de Guérande</small></div><span class="pr">3,90 €</span><button class="add" data-add aria-label="Ajouter au panier">+</button></div>
-  </div></div>
-  <div class="sc"><h2>En images</h2><div class="gal"><figure><img class="" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1000&q=70" alt="Burger et frites maison" loading="lazy" decoding="async"><figcaption>Frites maison</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1766589221384-020850a0a772?auto=format&fit=crop&w=700&q=70" alt="Burgers servis sur table en bois" loading="lazy" decoding="async"><figcaption>Sur place</figcaption></figure><div class="tile"><b>15 min</b>Commandé en ligne, prêt au comptoir</div></div></div>
-  <div class="sc"><div class="info"><div><b>Horaires</b>Tous les jours, 11 h 30 – 23 h</div><div><b>Adresse</b>12 rue du Port, 13600</div><div><b>Retrait</b>Prêt en 15 minutes</div></div></div>
-  <div class="ftr">© Smash Club · Démo DAWN Studio</div>
+<template id="t-snack"><div class="ms sn">
+  <nav class="sn-nv pad top"><span class="sn-logo cd">Smash<br>Club</span><span class="sn-lk cd"><span>Menu</span><span>Infos</span><span>Contact</span></span><button class="sn-cart cd">Panier<b data-n>0</b></button></nav>
+  <div class="sn-hero pad"><div><h1 class="cd">Le smash<br>qui fait<br><span>parler</span><br>la ville.</h1><p>Viande fraîche écrasée à la plancha, pain brioché, frites maison. Commandez, récupérez en 15 minutes.</p><button class="sn-btn cd" data-add>Commander →</button><button class="sn-btn alt cd">Le menu</button></div>
+    <div class="sn-pic"><img src="img/snack-burger.jpg" alt="Cheeseburger maison, salade et tomate" decoding="async"><span class="sn-stk cd">9,90€<small>le classic</small></span><span class="sn-stk2 cd">Prêt en 15 min</span></div></div>
+  <div class="sn-tk cd"><div>SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · </div></div>
+  <section class="sn-sec pad"><h2 class="cd">Le menu</h2><div class="sn-grid"><article class="sn-card"><span class="n cd">N°01</span><h3 class="cd">Classic Smash</h3><p>Double steak, cheddar, oignons</p><div class="sn-row"><b>9,90 €</b><button class="cd" data-add>+ Ajouter</button></div></article><article class="sn-card"><span class="n cd">N°02</span><h3 class="cd">Truffle Smash</h3><p>Crème de truffe, emmental</p><div class="sn-row"><b>12,50 €</b><button class="cd" data-add>+ Ajouter</button></div></article><article class="sn-card"><span class="n cd">N°03</span><h3 class="cd">Chicken Crispy</h3><p>Poulet pané, sauce maison</p><div class="sn-row"><b>10,90 €</b><button class="cd" data-add>+ Ajouter</button></div></article><article class="sn-card"><span class="n cd">N°04</span><h3 class="cd">Frites maison</h3><p>Sel de Guérande</p><div class="sn-row"><b>3,90 €</b><button class="cd" data-add>+ Ajouter</button></div></article></div></section>
+  <div class="sn-info cd"><div><b>Horaires</b><span>7J/7 · 11H30 – 23H</span></div><div><b>Adresse</b><span>12 rue du Port</span></div><div><b>Retrait</b><span>Prêt en 15 min</span></div></div>
+  <div class="sn-ft pad">© Smash Club · Démo DAWN Studio</div>
 </div></template>
 
-<template id="t-barber"><div class="ms barber">
-  <div class="nv"><span class="lg">Maison Fade</span><span class="lk"><span>Prestations</span><span>Réserver</span><span>Le salon</span></span><button class="chip">Réserver</button></div>
-  <div class="hr"><div><span class="tg">Barbier · coupes &amp; barbes</span><h1>La coupe parfaite, <em>réservée en 30 secondes.</em></h1><p>Dégradés, tailles de barbe, soins. Choisissez votre créneau, on s'occupe du reste.</p><button class="bt b1">Prendre rendez-vous</button><button class="bt b2">Nos prestations</button></div>
-    <div class="vis"><div class="pole"></div><img class="ph" src="https://images.unsplash.com/photo-1634480257305-7f4ca3582e6a?auto=format&fit=crop&w=900&q=70" alt="Barbier en train de couper les cheveux d'un client" loading="lazy" decoding="async"></div></div>
-  <div class="sc two"><div><h2>Prestations</h2><div class="grid" style="grid-template-columns:1fr">
-    <div class="it"><div><b>Coupe homme</b><small>30 min</small></div><span class="pr">20 €</span></div>
-    <div class="it"><div><b>Dégradé américain</b><small>40 min</small></div><span class="pr">25 €</span></div>
-    <div class="it"><div><b>Taille de barbe</b><small>20 min</small></div><span class="pr">15 €</span></div>
-    <div class="it"><div><b>Coupe + barbe</b><small>50 min</small></div><span class="pr">35 €</span></div></div></div>
-  <div><h2>Votre créneau</h2><div class="slots" data-group style="margin-bottom:12px"><button class="slot on" data-slot>Aujourd'hui</button><button class="slot" data-slot>Demain</button><button class="slot" data-slot>Samedi</button></div>
-    <div class="slots" data-group><button class="slot" data-slot>10:00</button><button class="slot" data-slot>11:30</button><button class="slot on" data-slot>14:00</button><button class="slot" data-slot>15:30</button><button class="slot" data-slot>17:00</button><button class="slot" data-slot>18:30</button></div>
-    <button class="bt b1" style="margin-top:16px" data-confirm="Rendez-vous réservé ✓ (démo)">Confirmer le rendez-vous</button><div class="ok" data-ok></div></div></div>
-  <div class="sc"><h2>En images</h2><div class="gal"><figure><img class="" src="https://images.unsplash.com/photo-1702865272115-5afdbae975af?auto=format&fit=crop&w=1000&q=70" alt="Fauteuil de barbier face au miroir" loading="lazy" decoding="async"><figcaption>Le fauteuil</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1675599193990-33d71150902b?auto=format&fit=crop&w=700&q=70" alt="Salon de barbier, mur de briques" loading="lazy" decoding="async"><figcaption>Le salon</figcaption></figure><div class="tile"><b>30 s</b>pour réserver, sans appeler</div></div></div>
-  <div class="sc"><div class="info"><div><b>Horaires</b>Mar – Sam, 9 h – 19 h</div><div><b>Adresse</b>4 avenue des Pins, 13600</div><div><b>Paiement</b>Carte, espèces</div></div></div>
-  <div class="ftr">© Maison Fade · Démo DAWN Studio</div>
+<template id="t-barber"><div class="ms bb">
+  <nav class="bb-nv pad top"><span class="bb-logo dd">Maison <i>Fade</i></span><span class="bb-lk"><span>La carte</span><span>Le salon</span><span>Réserver</span></span><button class="bb-cta">Réserver</button></nav>
+  <div class="bb-hero"><div class="bb-ph"><img src="img/barber-coupe.jpg" alt="Barbier et son client après un dégradé" decoding="async"></div>
+    <div class="bb-txt pad"><span class="bb-k">Barbier · La Ciotat · depuis 2019</span><h1 class="dd">L'art de la<br><em>coupe</em> parfaite.</h1><p>Dégradés, tailles de barbe, rasage à l'ancienne. Sur rendez-vous, sans attente.</p><button class="bb-btn">Prendre rendez-vous</button></div></div>
+  <section class="bb-sec pad"><div class="bb-h"><span>01</span><h2 class="dd">La carte</h2></div><ol class="bb-list"><li><span class="no">N° 01</span><div><b class="dd">Coupe homme</b><small>Shampoing, coupe, coiffage · 30 min</small></div><span class="pr dd">20 €</span></li><li><span class="no">N° 02</span><div><b class="dd">Dégradé américain</b><small>Fondu à la tondeuse, finitions · 40 min</small></div><span class="pr dd">25 €</span></li><li><span class="no">N° 03</span><div><b class="dd">Taille de barbe</b><small>Contours au rasoir, serviette chaude · 20 min</small></div><span class="pr dd">15 €</span></li><li><span class="no">N° 04</span><div><b class="dd">Coupe & barbe</b><small>Le rituel complet · 50 min</small></div><span class="pr dd">35 €</span></li></ol></section>
+  <section class="bb-mid"><img src="img/barber-poteau.jpg" alt="Enseigne de barbier lumineuse" decoding="async"><blockquote class="pad dd">« Prenez le temps. On s'occupe du reste. »<cite>Karim · maître barbier</cite></blockquote></section>
+  <section class="bb-sec pad"><div class="bb-cols"><div><div class="bb-h"><span>02</span><h2 class="dd">Réserver</h2></div><p style="opacity:.6;font-size:14px;max-width:340px;line-height:1.6">Choisissez votre jour et votre heure. Confirmation immédiate, rappel la veille.</p></div>
+    <div><div class="bb-days" data-group><button class="slot on" data-slot>Aujourd'hui</button><button class="slot" data-slot>Demain</button><button class="slot" data-slot>Samedi</button></div>
+    <div class="bb-hrs" data-group><button class="slot" data-slot>10:00</button><button class="slot" data-slot>11:30</button><button class="slot on" data-slot>14:00</button><button class="slot" data-slot>15:30</button><button class="slot" data-slot>17:00</button><button class="slot" data-slot>18:30</button></div>
+    <button class="bb-btn" style="margin-top:10px" data-confirm="Rendez-vous confirmé. À bientôt. (démo)">Confirmer</button><div class="ok" data-ok></div></div></div></section>
+  <section class="bb-sec pad"><div class="bb-info"><div><b>Horaires</b>Mardi – samedi, 9 h – 19 h</div><div><b>Adresse</b>4 avenue des Pins, La Ciotat</div><div><b>Paiement</b>Carte, espèces</div></div></section>
+  <div class="bb-ft pad">© Maison Fade · Démo DAWN Studio</div>
 </div></template>
 
-<template id="t-garage"><div class="ms garage">
-  <div class="nv"><span class="lg">DELTA&nbsp;AUTO</span><span class="lk"><span>Services</span><span>Devis</span><span>Contact</span></span><button class="chip">Appeler</button></div>
-  <div class="hr"><div><span class="tg">Garage toutes marques</span><h1>Votre voiture entre de <em>bonnes mains.</em></h1><p>Entretien, réparation, diagnostic. Demandez votre devis en ligne, réponse le jour même.</p><button class="bt b1">Demander un devis</button><button class="bt b2">Nos services</button></div>
-    <div class="vis"><div class="gauge"></div><div class="gtx">24 h<small>RÉPONSE DEVIS</small></div><img class="ph" src="https://images.unsplash.com/photo-1771340012319-0b4fca008b54?auto=format&fit=crop&w=900&q=70" alt="Mécanicien au travail sur un moteur" loading="lazy" decoding="async"></div></div>
-  <div class="sc two"><div><h2>Quel service ?</h2><div class="grid" data-group style="grid-template-columns:1fr 1fr">
-    <div class="it on" data-slot><div><b>Révision</b><small>dès 129 €</small></div></div>
-    <div class="it" data-slot><div><b>Freins</b><small>dès 89 €</small></div></div>
-    <div class="it" data-slot><div><b>Pneus</b><small>sur devis</small></div></div>
-    <div class="it" data-slot><div><b>Diagnostic</b><small>dès 49 €</small></div></div>
-    <div class="it" data-slot><div><b>Climatisation</b><small>dès 69 €</small></div></div>
-    <div class="it" data-slot><div><b>Distribution</b><small>sur devis</small></div></div></div></div>
-  <div><h2>Votre véhicule</h2><input class="pl" placeholder="AB-123-CD" aria-label="Plaque d'immatriculation" maxlength="9"><input placeholder="Votre téléphone" aria-label="Téléphone">
-    <button class="bt b1" data-confirm="Demande envoyée ✓ (démo)">Recevoir mon devis</button><div class="ok" data-ok></div></div></div>
-  <div class="sc"><h2>En images</h2><div class="gal"><figure><img class="" src="https://images.unsplash.com/photo-1727893119356-1702fe921cf9?auto=format&fit=crop&w=1000&q=70" alt="Mécaniciens dans l'atelier" loading="lazy" decoding="async"><figcaption>L'atelier</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1771340012319-0b4fca008b54?auto=format&fit=crop&w=700&q=70" alt="Moteur en cours de réparation" loading="lazy" decoding="async"><figcaption>Diagnostic</figcaption></figure><div class="tile"><b>24 h</b>pour recevoir votre devis</div></div></div>
-  <div class="sc"><div class="info"><div><b>Horaires</b>Lun – Ven, 8 h – 18 h</div><div><b>Adresse</b>ZA des Écluses, 13600</div><div><b>Véhicule de prêt</b>Sur réservation</div></div></div>
-  <div class="ftr">© Delta Auto · Démo DAWN Studio</div>
-</div></template>
-
-<template id="t-coffee"><div class="ms coffee">
-  <div class="nv"><span class="lg">Grain de Ciel</span><span class="lk"><span>Carte</span><span>Fidélité</span><span>Nous trouver</span></span><button class="chip">Commande · <span data-n>0</span></button></div>
-  <div class="hr"><div><span class="tg">Café de spécialité</span><h1>Torréfié lentement, <em>servi avec le sourire.</em></h1><p>Espresso, filtre, pâtisseries maison. À emporter ou en terrasse face à la mer.</p><button class="bt b1" data-add>Commander à emporter</button><button class="bt b2">Voir la carte</button></div>
-    <div class="vis"><div class="cup"><div class="steam"><i></i><i></i><i></i></div></div><img class="ph" src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=900&q=70" alt="Latte avec dessin dans la mousse" loading="lazy" decoding="async"></div></div>
-  <div class="sc two"><div><h2>La carte</h2><div class="grid" style="grid-template-columns:1fr">
-    <div class="it"><div><b>Flat white</b><small>Lait entier ou avoine</small></div><span class="pr">4,20 €</span><button class="add" data-add aria-label="Ajouter à la commande">+</button></div>
-    <div class="it"><div><b>Espresso tonic</b><small>Agrumes, glace</small></div><span class="pr">4,80 €</span><button class="add" data-add aria-label="Ajouter à la commande">+</button></div>
-    <div class="it"><div><b>Cookie noisette</b><small>Fait maison chaque matin</small></div><span class="pr">3,00 €</span><button class="add" data-add aria-label="Ajouter à la commande">+</button></div></div></div>
-  <div><h2>Carte fidélité</h2><p style="font-size:13px;opacity:.75;margin:0">Touchez pour tamponner. Le 10e café est offert.</p><div class="stamps" data-stamps></div><div class="ok" data-ok></div></div></div>
-  <div class="sc"><h2>En images</h2><div class="gal"><figure><img class="" src="https://images.unsplash.com/photo-1710880694325-eb78a76ca2c7?auto=format&fit=crop&w=1000&q=70" alt="Tasse de café tenue à la main" loading="lazy" decoding="async"><figcaption>À emporter</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=700&q=70" alt="Latte art" loading="lazy" decoding="async"><figcaption>Latte art</figcaption></figure><div class="tile"><b>10e</b>café offert avec la carte fidélité</div></div></div>
-  <div class="sc"><div class="info"><div><b>Horaires</b>Tous les jours, 7 h 30 – 18 h</div><div><b>Adresse</b>2 quai du Port, 13600</div><div><b>Wi-Fi</b>Gratuit, prises partout</div></div></div>
-  <div class="ftr">© Grain de Ciel · Démo DAWN Studio</div>
-</div></template>
-
-<template id="t-snack-e"><div class="ms snack ess">
-  <div class="nv"><span class="lg">SMASH&nbsp;CLUB</span><button class="chip">Appeler</button></div>
-  <div class="hr"><div><span class="tg">Smash burgers · La Ciotat</span><h1>Le smash burger qui fait <em>parler la ville.</em></h1><p>Viande fraîche, pain brioché, frites maison. Sur place ou à emporter.</p><button class="bt b1">Appeler pour commander</button><button class="bt b2">Itinéraire</button></div>
-    <div class="vis"><div class="bgr"><i class="t"></i><i class="s"></i><i class="c"></i><i class="p"></i><i class="b"></i></div><img class="ph" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=900&q=70" alt="Smash burger au cheddar" loading="lazy" decoding="async"></div></div>
-  <div class="sc"><h2>Le menu</h2><div class="grid"><div class="it"><div><b>Classic Smash</b><small>Double steak, cheddar, oignons</small></div><span class="pr">9,90 €</span></div><div class="it"><div><b>Truffle Smash</b><small>Crème de truffe, emmental</small></div><span class="pr">12,50 €</span></div><div class="it"><div><b>Chicken Crispy</b><small>Poulet pané, sauce maison</small></div><span class="pr">10,90 €</span></div><div class="it"><div><b>Frites maison</b><small>Sel de Guérande</small></div><span class="pr">3,90 €</span></div></div></div>
-  <div class="sc"><div class="info"><div><b>Horaires</b>Tous les jours, 11 h 30 – 23 h</div><div><b>Adresse</b>12 rue du Port, 13600</div><div><b>Téléphone</b>04 42 00 00 00</div></div></div>
-  <div class="ftr">© Smash Club · Démo DAWN Studio</div>
-</div></template>
-
-<template id="t-snack-s"><div class="ms snack sig">
-  <div class="sg-h"><img class="ph" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=1600&q=70" alt="Smash burger au cheddar en gros plan" loading="lazy" decoding="async">
-    <div class="nv"><span class="lg">SMASH&nbsp;CLUB</span><span class="lk"><span>Compose</span><span>Suivi</span><span>Fidélité</span></span><button class="chip">Panier · <span data-n>0</span></button></div>
-    <span class="tg">La Ciotat · depuis 2021</span>
-    <h1 class="big">Smash.<span>Club.</span></h1>
-    <p>Écrasé à la plancha, servi en 15 minutes. Compose ton burger, suis ta commande en direct.</p>
-    <div><button class="bt b1" data-add>Commander maintenant</button><button class="bt b2" data-goto=".bld">Compose ton burger ↓</button></div>
+<template id="t-garage"><div class="ms gr">
+  <div class="gr-hero">
+    <nav class="gr-nv pad top" style="position:relative;z-index:3"><span class="gr-logo"><i></i>DELTA<b>AUTO</b></span><span class="gr-lk mn"><span>SERVICES</span><span>DEVIS</span><span>ATELIER</span></span><button class="gr-call">04 42 00 00 00</button></nav>
+    <div class="gr-car"><img src="img/garage-voiture.jpg" alt="Voiture de sport jaune dans un atelier" decoding="async"><span class="gr-hud a mn">DIAG. ÉLECTRONIQUE<br>TOUTES MARQUES</span><span class="gr-hud b mn">COLLECTION &amp;<br>QUOTIDIEN</span></div>
+    <div class="gr-tx pad"><span class="gr-tag mn">// ATELIER MÉCANIQUE · LA CIOTAT</span><h1>Précision<br><span>mécanique.</span></h1><p>Entretien, diagnostic, réparation. De la citadine à la voiture de collection, avec le même soin.</p><button class="gr-btn">DEVIS EN LIGNE</button><button class="gr-btn alt">NOS SERVICES</button></div>
+    <div class="gr-spec pad"><div><b>24 h</b><small class="mn">RÉPONSE DEVIS</small></div><div><b>12 ans</b><small class="mn">D'EXPÉRIENCE</small></div><div><b>1 an</b><small class="mn">GARANTIE PIÈCES</small></div></div>
   </div>
-  <div class="tk"><div>Viande fraîche · Pain brioché · Frites maison · Prêt en 15 min · Viande fraîche · Pain brioché · Frites maison · Prêt en 15 min · Viande fraîche · Pain brioché · Frites maison · Prêt en 15 min · Viande fraîche · Pain brioché · Frites maison · Prêt en 15 min · </div></div>
-  <div class="sc"><div class="bld">
-    <div class="stack" data-build aria-hidden="true"></div>
-    <div><h2>Compose ton burger</h2><p class="lead2">Touche les ingrédients, le burger se construit sous tes yeux.</p>
-      <div class="pat"><button class="opt on" data-patty="1">1 steak</button><button class="opt" data-patty="2">2 steaks</button><button class="opt" data-patty="3">3 steaks</button></div>
-      <div class="opts"><button class="opt on" data-ing="cheese">Cheddar<small>+1 €</small></button><button class="opt" data-ing="bacon">Bacon<small>+1,50 €</small></button><button class="opt on" data-ing="onion">Oignons confits<small>+0,80 €</small></button><button class="opt" data-ing="pickles">Pickles<small>+0,50 €</small></button><button class="opt" data-ing="truffe">Sauce truffe<small>+1,50 €</small></button><button class="opt" data-ing="jalap">Jalapeños<small>+0,50 €</small></button></div>
-      <div class="tot"><b data-tot>9,70 €</b><button class="bt b1" data-add style="margin:0">Ajouter au panier</button></div>
-    </div></div></div>
-  <div class="sc"><h2>Ta commande, en direct</h2><p class="lead2">Fini de demander au comptoir si c'est prêt.</p>
-    <div class="trk"><div>Reçue<small>On s'y met</small></div><div>En cuisson<small>À la plancha</small></div><div>Prête<small>Viens la chercher</small></div></div>
-    <button class="bt b1" data-track>Simuler une commande</button><div class="ok" data-ok style="color:#ffd23f"></div></div>
-  <div class="sc"><h2>En images</h2><div class="gal"><figure><img class="" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1000&q=70" alt="Burger et frites maison" loading="lazy" decoding="async"><figcaption>Frites maison</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1766589221384-020850a0a772?auto=format&fit=crop&w=700&q=70" alt="Burgers servis sur table en bois" loading="lazy" decoding="async"><figcaption>Sur place</figcaption></figure><div class="tile"><b>10e</b>burger offert, fidélité intégrée</div></div></div>
-  <div class="sc"><div class="info"><div><b>Horaires</b>Tous les jours, 11 h 30 – 23 h</div><div><b>Adresse</b>12 rue du Port, 13600</div><div><b>Retrait</b>Prêt en 15 minutes</div></div></div>
-  <div class="ftr">© Smash Club · Démo DAWN Studio</div>
+  <div class="gr-band"></div>
+  <section class="gr-sec pad"><div class="gr-cols"><div><h2><span class="mn">01</span>Services</h2><div class="gr-grid" data-group><div class="gr-it on" data-slot><span class="mn">SRV-01</span><b>Révision</b><small class="mn">DÈS 129 €</small></div><div class="gr-it" data-slot><span class="mn">SRV-02</span><b>Freinage</b><small class="mn">DÈS 89 €</small></div><div class="gr-it" data-slot><span class="mn">SRV-03</span><b>Pneumatiques</b><small class="mn">SUR DEVIS</small></div><div class="gr-it" data-slot><span class="mn">SRV-04</span><b>Diagnostic</b><small class="mn">DÈS 49 €</small></div><div class="gr-it" data-slot><span class="mn">SRV-05</span><b>Climatisation</b><small class="mn">DÈS 69 €</small></div><div class="gr-it" data-slot><span class="mn">SRV-06</span><b>Distribution</b><small class="mn">SUR DEVIS</small></div></div></div>
+    <div><h2><span class="mn">02</span>Devis express</h2><div class="gr-steps"><i class="on"></i><i class="on"></i><i></i></div>
+      <div class="gr-plate"><span>F</span><input placeholder="AB-123-CD" aria-label="Plaque d'immatriculation" maxlength="9"></div>
+      <input class="gr-in" placeholder="Votre téléphone" aria-label="Téléphone">
+      <button class="gr-btn" data-confirm="Demande reçue. Devis sous 24 h. (démo)">RECEVOIR MON DEVIS</button><div class="ok mn" data-ok></div></div></div></section>
+  <section class="pad" style="padding-bottom:10px"><div class="gr-info mn"><div><b>HORAIRES</b>Lun – ven · 8 h – 18 h</div><div><b>ADRESSE</b>ZA des Écluses, La Ciotat</div><div><b>VÉHICULE DE PRÊT</b>Sur réservation</div></div></section>
+  <div class="gr-ft pad mn">© DELTA AUTO · DÉMO DAWN STUDIO</div>
+</div></template>
+
+<template id="t-coffee"><div class="ms cf">
+  <nav class="cf-nv pad top"><span class="cf-logo">grain de ciel</span><span class="cf-lk"><span>la carte</span><span>fidélité</span><span>nous trouver</span></span><button class="cf-bag">commande · <span data-n>0</span></button></nav>
+  <div class="cf-hero pad"><div><span class="cf-k">café de spécialité · torréfié sur place</span><h1>Un café qui<br>prend <em>son temps.</em></h1><p>Espresso, filtre, pâtisseries maison. À emporter ou en terrasse, face à la mer.</p><button class="cf-btn" data-add>commander à emporter</button><button class="cf-btn alt">voir la carte</button></div>
+    <div class="cf-vis"><div class="cf-arch"><img src="img/cafe-cappuccino.jpg" alt="Cappuccino à la cannelle, grains de café" decoding="async"></div><div class="cf-round"><img src="img/cafe-latte.jpg" alt="Deux lattes avec dessin dans la mousse" decoding="async"></div>
+      <svg class="cf-badge" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="cfc" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><circle cx="50" cy="50" r="48" fill="#f3ebe0"/><text><textPath href="#cfc">fait maison · chaque matin · </textPath></text><circle cx="50" cy="50" r="6" fill="#c98b5b"/></svg></div></div>
+  <section class="cf-sec cf-menu pad"><h2>la carte</h2><p class="cf-sub">Lait entier ou avoine, sans supplément.</p>
+    <div class="cf-cols"><div class="cf-col"><h3>à boire</h3><div class="cf-it"><div><b>Flat white</b><small>double ristretto, lait soyeux</small></div><span class="dots"></span><span class="pr">4,20 €</span><button class="add" data-add aria-label="Ajouter">+</button></div><div class="cf-it"><div><b>Cappuccino cannelle</b><small>mousse épaisse, cannelle</small></div><span class="dots"></span><span class="pr">4,50 €</span><button class="add" data-add aria-label="Ajouter">+</button></div><div class="cf-it"><div><b>Espresso tonic</b><small>agrumes, glace</small></div><span class="dots"></span><span class="pr">4,80 €</span><button class="add" data-add aria-label="Ajouter">+</button></div></div>
+    <div class="cf-col"><h3>à grignoter</h3><div class="cf-it"><div><b>Cookie noisette</b><small>fait maison chaque matin</small></div><span class="dots"></span><span class="pr">3,00 €</span><button class="add" data-add aria-label="Ajouter">+</button></div><div class="cf-it"><div><b>Banana bread</b><small>beurre salé</small></div><span class="dots"></span><span class="pr">3,50 €</span><button class="add" data-add aria-label="Ajouter">+</button></div><div class="cf-it"><div><b>Cinnamon roll</b><small>glaçage vanille</small></div><span class="dots"></span><span class="pr">3,80 €</span><button class="add" data-add aria-label="Ajouter">+</button></div></div></div></section>
+  <section class="cf-sec pad"><div class="cf-fid"><div><h2>la carte fidélité</h2><p class="cf-sub" style="margin:0!important">Touchez pour tamponner. Le dixième café est offert.</p></div>
+    <div class="cf-card"><div class="hd">grain de ciel<small>carte n° 0427</small></div><div class="stamps" data-stamps></div><div class="ok" data-ok style="color:#e9c9a8"></div></div></div></section>
+  <section class="cf-info pad"><div><b>horaires</b><span>tous les jours, 7 h 30 – 18 h</span></div><div><b>adresse</b><span>2 quai du Port, La Ciotat</span></div><div><b>sur place</b><span>wi-fi et prises partout</span></div></section>
+  <div class="cf-ft pad">© Grain de Ciel · Démo DAWN Studio</div>
+</div></template>
+
+<template id="t-snack-e"><div class="ms sn">
+  <nav class="sn-nv pad top"><span class="sn-logo cd">Smash<br>Club</span><button class="sn-cart cd">Appeler</button></nav>
+  <div class="sn-hero pad"><div><h1 class="cd">Le smash<br>qui fait<br><span>parler</span><br>la ville.</h1><p>Viande fraîche, pain brioché, frites maison. Sur place ou à emporter.</p><button class="sn-btn cd">Appeler pour commander</button><button class="sn-btn alt cd">Itinéraire</button></div>
+    <div class="sn-pic"><img src="img/snack-burger.jpg" alt="Cheeseburger maison, salade et tomate" decoding="async"></div></div>
+  <section class="sn-sec pad sn-list"><h2 class="cd">Le menu</h2><div class="sn-row cd"><span>Classic Smash<small>Double steak, cheddar, oignons</small></span><b>9,90 €</b></div><div class="sn-row cd"><span>Truffle Smash<small>Crème de truffe, emmental</small></span><b>12,50 €</b></div><div class="sn-row cd"><span>Chicken Crispy<small>Poulet pané, sauce maison</small></span><b>10,90 €</b></div><div class="sn-row cd"><span>Frites maison<small>Sel de Guérande</small></span><b>3,90 €</b></div></section>
+  <div class="sn-info cd"><div><b>Horaires</b><span>7J/7 · 11H30 – 23H</span></div><div><b>Adresse</b><span>12 rue du Port</span></div><div><b>Retrait</b><span>Prêt en 15 min</span></div></div>
+  <div class="sn-ft pad">© Smash Club · Démo DAWN Studio</div>
+</div></template>
+
+<template id="t-snack-s"><div class="ms sn sns">
+  <div class="sns-h">
+    <nav class="sn-nv pad top"><span class="sn-logo cd">Smash<br>Club</span><span class="sn-lk cd"><span>Compose</span><span>Suivi</span><span>Fidélité</span></span><button class="sn-cart cd">Panier<b data-n>0</b></button></nav>
+    <div class="sns-big cd" aria-hidden="true">SMASH</div>
+    <img src="img/snack-burger.jpg" alt="Cheeseburger maison en gros plan" decoding="async">
+    <div class="pad"><h1 class="cd">Écrasé à la plancha.<br>Servi en 15 min.</h1><p>Compose ton burger, suis ta commande en direct, cumule tes points.</p><button class="sn-btn cd" data-add>Commander →</button><button class="sn-btn alt cd" data-goto=".sns-bld">Compose ton burger ↓</button></div>
+  </div>
+  <div class="sn-tk cd"><div>SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · SMASH · FRESH · CHEESE · FRITES MAISON · PRÊT EN 15 MIN · </div></div>
+  <section class="sn-sec pad"><h2 class="cd">Compose ton burger</h2>
+    <div class="sns-bld">
+      <div class="sns-rc"><img src="img/snack-burger.jpg" alt="Ton burger" class="ph" decoding="async"><div class="hd">TA RECETTE</div><div data-build></div><div class="tt"><span>TOTAL</span><span data-tot>9,70 €</span></div></div>
+      <div class="sns-op cd"><div class="pat"><button class="opt on" data-patty="1">1 steak</button><button class="opt" data-patty="2">2 steaks</button><button class="opt" data-patty="3">3 steaks</button></div>
+        <div class="opts"><button class="opt on" data-ing="cheese" data-lbl="Cheddar" data-p="1">Cheddar<small>+1,00 €</small></button><button class="opt" data-ing="bacon" data-lbl="Bacon" data-p="1.5">Bacon<small>+1,50 €</small></button><button class="opt on" data-ing="onion" data-lbl="Oignons confits" data-p="0.8">Oignons confits<small>+0,80 €</small></button><button class="opt" data-ing="pickles" data-lbl="Pickles" data-p="0.5">Pickles<small>+0,50 €</small></button><button class="opt" data-ing="truffe" data-lbl="Sauce truffe" data-p="1.5">Sauce truffe<small>+1,50 €</small></button><button class="opt" data-ing="jalap" data-lbl="Jalapeños" data-p="0.5">Jalapeños<small>+0,50 €</small></button></div>
+        <button class="sn-btn" data-add style="margin-top:8px">Ajouter au panier →</button></div>
+    </div></section>
+  <section class="sn-sec pad"><h2 class="cd">Ta commande en direct</h2>
+    <div class="sns-trk cd"><div>Reçue<small>On s'y met</small></div><div>En cuisson<small>À la plancha</small></div><div>Prête<small>Viens la chercher</small></div></div>
+    <button class="sn-btn cd" data-track>Simuler une commande</button><div class="ok" data-ok></div></section>
+  <div class="sn-info cd"><div><b>Horaires</b><span>7J/7 · 11H30 – 23H</span></div><div><b>Adresse</b><span>12 rue du Port</span></div><div><b>Retrait</b><span>Prêt en 15 min</span></div></div>
+  <div class="sn-ft pad">© Smash Club · Démo DAWN Studio</div>
 </div></template>
 
 <template id="t-old"><div class="oldw"><div class="old">
@@ -864,11 +973,11 @@ function mount(vp,key,w){
   build(n);fit(vp,n,w);return n;
 }
 function build(ms){const b=ms.querySelector('[data-build]');if(!b)return;
-  const p=+((ms.querySelector('[data-patty].on')||{dataset:{patty:1}}).dataset.patty),on=[...ms.querySelectorAll('[data-ing].on')].map(x=>x.dataset.ing),h=k=>on.includes(k);
-  const L=['top'];if(h('truffe'))L.push('truffe');L.push('salad');if(h('onion'))L.push('onion');if(h('pickles'))L.push('pickles');if(h('jalap'))L.push('jalap');if(h('bacon'))L.push('bacon');for(let i=0;i<p;i++){if(h('cheese'))L.push('cheese');L.push('patty')}L.push('bot');
-  b.innerHTML=L.map((c,i)=>'<i class="l-'+c+'" style="animation-delay:'+(L.length-1-i)*45+'ms"></i>').join('');
-  const P={cheese:1,bacon:1.5,onion:.8,pickles:.5,truffe:1.5,jalap:.5},pr=7.9+(p-1)*2.5+on.reduce((s,k)=>s+(P[k]||0),0);
-  ms.querySelector('[data-tot]').textContent=pr.toFixed(2).replace('.',',')+' €'}
+  const p=+((ms.querySelector('[data-patty].on')||{dataset:{patty:1}}).dataset.patty),f=v=>v.toFixed(2).replace('.',',')+' €';
+  const L=[['Pain brioché + salade',7.9-0]];L[0][1]=5.4;L.push([p+' steak'+(p>1?'s':'')+' smashé'+(p>1?'s':''),2.5*p]);
+  ms.querySelectorAll('[data-ing].on').forEach(x=>L.push([x.dataset.lbl,+x.dataset.p]));
+  b.innerHTML=L.map((l,i)=>'<div class="ln" style="animation-delay:'+i*50+'ms"><span>'+l[0]+'</span><span>'+f(l[1])+'</span></div>').join('');
+  ms.querySelector('[data-tot]').textContent=f(L.reduce((t,l)=>t+l[1],0))}
 /* si une photo ne charge pas, on la retire : l'illustration en dessous prend le relais */
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.ms'))t.remove()},true);
 function fit(vp,n,w){const cw=vp.clientWidth||w;if(!w||cw>=w){n.style.width='100%';n.style.zoom='';n.style.minHeight=vp.clientHeight+'px';return}
@@ -881,7 +990,7 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-confirm]');if(c){const o=ms.querySelector('[data-ok]');if(o)o.textContent=c.dataset.confirm}
   const ig=e.target.closest('[data-ing]:not([disabled]),[data-patty]');if(ig){if(ig.dataset.patty)ms.querySelectorAll('[data-patty]').forEach(x=>x.classList.toggle('on',x===ig));else ig.classList.toggle('on');build(ms)}
   const gt=e.target.closest('[data-goto]');if(gt){const t=ms.querySelector(gt.dataset.goto),v=ms.parentElement;if(t&&v)v.scrollTo({top:t.getBoundingClientRect().top-v.getBoundingClientRect().top+v.scrollTop-20,behavior:RM?'auto':'smooth'})}
-  const tr=e.target.closest('[data-track]');if(tr){const st=ms.querySelectorAll('.trk div'),o=ms.querySelector('[data-ok]');st.forEach(x=>x.classList.remove('on'));o.textContent='';st.forEach((x,i)=>setTimeout(()=>{x.classList.add('on');if(i===2)o.textContent='Commande prête ! (démo)'},400+i*1300))}
+  const tr=e.target.closest('[data-track]');if(tr){const st=ms.querySelectorAll('.sns-trk div'),o=ms.querySelector('[data-ok]');st.forEach(x=>x.classList.remove('on'));o.textContent='';st.forEach((x,i)=>setTimeout(()=>{x.classList.add('on');if(i===2)o.textContent='Commande prête ! (démo)'},400+i*1300))}
   const t=e.target.closest('[data-stamps] button');if(t){t.classList.toggle('on');const on=ms.querySelectorAll('[data-stamps] .on').length,o=ms.querySelector('[data-ok]');if(o)o.textContent=on>=10?'Café offert ! (démo)':(10-on)+' tampon(s) avant le café offert'}
 });
 
@@ -922,9 +1031,9 @@ function thumbs(){grid.querySelectorAll('.dc').forEach(c=>{const n=mount(c.query
 /* fenêtre de démo plein écran */
 const mod=$('#mod'),mf=$('#modFrame'),mvp=$('#modVp');let mk='snack',mlast=null,mdev='pc';
 function openDemo(k){mk=k;mlast=document.activeElement;$('#modT').textContent=D[k].n+' · '+D[k].t;mod.classList.add('on');mod.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
-  setDev(innerWidth<720?'ph':'pc',true);setTimeout(()=>$('#modX').focus(),60)}
+  setDev(innerWidth<720?'ph':'pc');setTimeout(()=>$('#modX').focus(),60)}
 function setDev(d,now){mdev=d;mf.classList.toggle('ph',d==='ph');$$('#modSeg button').forEach(b=>b.classList.toggle('on',b.dataset.d===d));
-  setTimeout(()=>{mount(mvp,mk,d==='ph'?390:1100);mvp.scrollTop=0},now||RM?0:420)}
+  setTimeout(()=>{mount(mvp,mk,d==='ph'?390:1100);mvp.scrollTop=0},now||RM?0:650)}
 function closeDemo(){mod.classList.remove('on');mod.setAttribute('aria-hidden','true');document.body.style.overflow='';try{mlast&&mlast.focus()}catch(_){}}
 $('#modSeg').onclick=e=>{const b=e.target.closest('button');if(b)setDev(b.dataset.d)};
 $('#modX').onclick=closeDemo;
