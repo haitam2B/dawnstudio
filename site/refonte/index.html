@@ -57,13 +57,34 @@ h2{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.04;max-width:17ch;margin-bot
 .gl::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(185,162,255,.75),rgba(125,211,252,.35) 40%,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none;z-index:3}
 .gl:hover::before{opacity:1}
 
-.hero{min-height:100svh;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:2rem;padding:6.5rem 0 4rem}
-.hero h1{font-size:clamp(2.8rem,6.6vw,5.4rem);line-height:.98;margin:1.4rem 0 1.5rem}
-.hero .lead{font-size:clamp(1.08rem,1.5vw,1.25rem);color:var(--dim);max-width:31rem;margin:0 0 2.3rem}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem}
 .trust{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:2.4rem;font-size:.86rem;color:var(--dim)}
 .trust span{display:inline-flex;align-items:center;gap:.45rem}
 .trust svg{color:var(--ice2)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.scene{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity 1.4s var(--ease)}
+.scene.on{opacity:1}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,7,.88) 0%,rgba(5,5,7,.55) 34%,rgba(5,5,7,0) 58%),linear-gradient(180deg,rgba(5,5,7,.5),transparent 22%,transparent 78%,var(--jet))}
+.hero-in{padding:7.5rem 0 6rem}
+.hero-tx{max-width:37rem}
+.hero h1{font-size:clamp(2.8rem,6.6vw,5.4rem);line-height:.98;margin:1.4rem 0 1.5rem}
+.hero .lead{font-size:clamp(1.08rem,1.5vw,1.25rem);color:#c4c4cc;max-width:31rem;margin:0 0 2.3rem}
+.scap{position:absolute;right:clamp(1.25rem,3vw,2.5rem);bottom:1.6rem;margin:0;font:500 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:.55rem}
+.scap::before{content:"";width:18px;height:1px;background:currentColor}
+.scap.rare{color:#e9c46a}
+.scap.rare b{font-weight:600;padding:.25rem .55rem;border-radius:999px;border:1px solid rgba(233,196,106,.45);background:rgba(233,196,106,.08)}
+.scene .dr{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s .25s var(--ease) forwards}
+.scene .rise{animation:rise 3.2s .2s var(--ease) both}@keyframes rise{from{transform:translateY(46px);opacity:0}}
+.scene .fade{animation:fin 2.4s .6s both}@keyframes fin{from{opacity:0}}
+.scene .tw{animation:tw 3.5s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}
+.scene .mist{animation:mist 18s ease-in-out infinite alternate}@keyframes mist{to{transform:translateX(-90px)}}
+.scene .shim{animation:shim 2.8s ease-in-out infinite}@keyframes shim{50%{opacity:.2;transform:scaleX(.7)}}
+.scene .apl{transform-box:fill-box;transform-origin:center;animation:apl 6s 2.4s cubic-bezier(.55,0,.9,.45) infinite}
+@keyframes apl{0%,18%{transform:translate(0,0) rotate(0)}38%{transform:translate(0,138px) rotate(20deg)}46%{transform:translate(-26px,104px) rotate(-30deg)}60%{transform:translate(-70px,232px) rotate(-70deg);opacity:1}72%,100%{transform:translate(-70px,232px) rotate(-70deg);opacity:0}}
+.scene .flow{animation:flow 6s linear infinite}@keyframes flow{to{stroke-dashoffset:-400}}
+.scene .dust{animation:dust 9s linear infinite}@keyframes dust{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-260px);opacity:0}}
+.scene .glowp{animation:glowp 5s ease-in-out infinite}@keyframes glowp{50%{opacity:.55}}
 .stage{position:relative;height:min(78vh,700px);display:grid;place-items:center;perspective:1400px}
 .dawn{position:absolute;left:50%;bottom:4%;width:120%;translate:-50% 0;pointer-events:none}
 .dawn svg{width:100%;height:auto;overflow:visible}
@@ -487,6 +508,10 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
 .ben p{margin:0;color:var(--dim);font-size:.95rem}
 .ben .eg{margin-top:auto;padding-top:1.1rem;font-size:.86rem;color:var(--ice)}
 .ben .eg::before{content:"Concrètement · ";font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--violet3)}
+.ben article>p:not(.eg){margin-bottom:1.3rem}
+.est{margin-top:auto;padding-top:1.15rem;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:.3rem}
+.est b{font-size:2rem;font-weight:700;letter-spacing:-.045em;line-height:1;background:linear-gradient(100deg,#fff,var(--violet3) 55%,var(--ice2));-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
+.est span{font-size:.84rem;color:var(--dim);line-height:1.45}
 .calc{margin-top:1rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;padding:2.3rem}
 .calc h3{font-size:1.6rem;margin:.4rem 0 .4rem}
 .calc .lab{font:500 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ice2)}
@@ -525,27 +550,33 @@ input[type=range]{padding:0;border:0;background:none;box-shadow:none!important;a
 .vs .yes li::before{content:"✓";color:var(--ice2);font-weight:700;flex:none;width:18px}
 .vs .yes li{color:var(--ink)}
 /* ancien site (volontairement daté) */
-.oldw{min-height:100%;background:#7d7d7d}
-.old{width:980px;max-width:100%;margin:0 auto;min-height:100%;background:#fff;font:15px/1.35 "Times New Roman",Times,serif;color:#000;text-align:left}
-.old .o-hd{background:linear-gradient(#3a6fd8,#1c3f8f);padding:16px 20px;font:bold 38px "Comic Sans MS","Comic Sans",cursive;color:#ff0;text-shadow:3px 3px 0 #c00}
-.old .o-hd small{display:block;font:italic 14px Georgia,serif;color:#fff;text-shadow:none}
-.old .o-mq{background:#000;color:#f33;font:bold 14px Arial,sans-serif;padding:5px 0;white-space:nowrap;overflow:hidden}
-.old .o-mq span{display:inline-block;padding-left:100%;animation:mq 14s linear infinite}
-@keyframes mq{to{transform:translateX(-100%)}}
-.old .o-row{display:grid;grid-template-columns:190px 1fr}
-.old .o-nav{background:#d8d8d8;padding:14px 12px;border-right:3px ridge #aaa;font:13px Verdana,sans-serif;min-height:520px}
-.old .o-nav a{display:block;color:#00e;text-decoration:underline;margin-bottom:9px}
-.old .o-nav .vis2{color:#551a8b}
-.old .o-main{padding:18px 24px}
-.old h1{font:bold 28px "Times New Roman",serif;color:#800000;text-align:center;text-decoration:underline;margin:0 0 14px}
-.old .o-img{float:left;width:230px;height:160px;margin:0 16px 10px 0;border:3px outset #ddd;background:#e9e9e9;display:grid;place-items:center;text-align:center;font:12px Arial,sans-serif;color:#777}
-.old p{margin:0 0 12px}
-.old .o-red{color:#f00;font-weight:bold}
-.old table{border-collapse:collapse;margin:8px 0 14px;font-size:14px}
-.old td{border:1px solid #888;padding:5px 10px;background:#ffffe0}
-.old .o-btn{display:inline-block;background:#eee;border:2px outset #ccc;padding:3px 10px;font:13px Arial,sans-serif;color:#000}
-.old .o-ft{clear:both;text-align:center;font:11px Arial,sans-serif;color:#555;padding:16px;border-top:1px solid #999}
-.old .o-cnt{display:inline-block;background:#000;color:#0f0;font:12px monospace;padding:2px 6px;margin:6px 0}
+/* ancien site : correct, mais oubliable */
+.ow{container-type:inline-size;min-height:100%;background:#fff;color:#444;font:15px/1.6 "Open Sans","Segoe UI",Arial,sans-serif;text-align:left}
+.ow h1,.ow h2,.ow h3{margin:0;max-width:none;letter-spacing:0;font-weight:600;color:#333}
+.ow p{margin:0}
+.ow-top{display:flex;gap:18px;padding:7px 20px;background:#2b2b2b;color:#bbb;font-size:12px}.ow-top .r{margin-left:auto}
+.ow-hd{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #eee;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.ow-logo{font:700 24px Georgia,serif;color:#c0392b}
+.ow-nav{display:flex;gap:22px;font-size:14px;text-transform:uppercase;color:#555}.ow-nav b{color:#c0392b;font-weight:600;border-bottom:2px solid #c0392b}
+.ow-ban{position:relative;height:300px;overflow:hidden;background:#333}
+.ow-ban img{width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(.85)}
+.ow-bt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 30px}
+.ow-bt h1{color:#fff;font-size:32px;font-weight:600}.ow-bt p{font-size:16px;margin:6px 0 16px;opacity:.9}
+.ow-b{display:inline-block;background:#c0392b;color:#fff;padding:9px 20px;border-radius:3px;font-size:14px}
+.ow-ar{position:absolute;top:50%;translate:0 -50%;width:34px;height:34px;display:grid;place-items:center;background:rgba(0,0,0,.35);color:#fff;font-size:22px}.ow-ar.l{left:12px}.ow-ar.r{right:12px}
+.ow-dots{position:absolute;bottom:14px;left:50%;translate:-50% 0;display:flex;gap:7px}.ow-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.5)}.ow-dots i.on{background:#fff}
+.ow-3{display:grid;gap:22px;padding:36px 20px;text-align:center}
+.ow-3 h3{font-size:17px;margin:10px 0 6px}.ow-3 p{font-size:14px;color:#777}
+.ow-ic{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#c0392b;color:#fff;font-size:18px}
+.ow-sec{padding:34px 20px;text-align:center;border-top:1px solid #eee}.ow-sec.g{background:#f6f6f6}
+.ow-sec h2{font-size:24px;margin-bottom:6px}.ow-sec h2::after{content:"";display:block;width:40px;height:3px;background:#c0392b;margin:8px auto 12px}
+.ow-sec p{color:#777;margin-bottom:16px;font-size:14px}
+.ow-ct{display:grid;gap:18px;text-align:left;margin-top:8px}
+.ow-form{display:grid;gap:8px}.ow-form span{display:block;border:1px solid #ddd;background:#fff;padding:9px 10px;font-size:13px;color:#aaa;border-radius:2px}.ow-form .t{height:70px}.ow-form .ow-b.s{justify-self:start;color:#fff;background:#c0392b;border:0}
+.ow-map{min-height:150px;background:#e3e3e3 repeating-linear-gradient(45deg,#ddd 0 10px,#e6e6e6 10px 20px);display:grid;place-content:center;text-align:center;color:#888;font-size:14px}
+.ow-ft{background:#2b2b2b;color:#999;font-size:12px;padding:16px 20px;text-align:center}
+@container (min-width:700px){.ow-top,.ow-hd{padding-left:80px;padding-right:80px}.ow-ban{height:420px}.ow-bt h1{font-size:44px}.ow-3{grid-template-columns:repeat(3,1fr);padding:50px 80px}.ow-sec{padding:50px 80px}.ow-ct{grid-template-columns:1fr 1fr;max-width:900px;margin:10px auto 0}}
+@container (max-width:699px){.ow-top .r,.ow-top span:nth-child(2){display:none}.ow-nav{display:none}.ow-hd::after{content:"☰";font-size:22px;color:#555}}
 
 /* ======== une entreprise, trois formules ======== */
 .ptabs button{display:inline-flex;gap:.55rem;align-items:baseline}
@@ -571,7 +602,6 @@ input[type=range]{padding:0;border:0;background:none;box-shadow:none!important;a
 
 
 @media (max-width:1000px){
-  .hero{grid-template-columns:1fr;padding-top:7rem}
   .stage{height:620px}
   .cfg{grid-template-columns:1fr}
   .demos{grid-template-columns:1fr 1fr}
@@ -588,7 +618,10 @@ input[type=range]{padding:0;border:0;background:none;box-shadow:none!important;a
   header.open{background:rgba(5,5,7,.96)}
   header.open .nav ul{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:rgba(5,5,7,.97);border-bottom:1px solid var(--line);padding:.4rem 1.25rem 1.2rem;font-size:1.15rem}
   header.open .nav ul a{display:block;padding:.85rem 0;color:var(--ink)}
-  .stage{height:560px}
+  .hero{align-items:flex-start}
+  .hero-in{padding:6.4rem 0 52vh}
+  .hero::before{background:linear-gradient(180deg,rgba(5,5,7,.92) 0%,rgba(5,5,7,.75) 38%,rgba(5,5,7,0) 62%),linear-gradient(0deg,var(--jet),transparent 14%)}
+  .scap{left:1.25rem;right:auto;bottom:1.3rem}
   .demos{grid-template-columns:1fr}
   .ben,.vs{grid-template-columns:1fr}
   .ptabs button{padding:.55rem .85rem;font-size:.86rem}
@@ -604,7 +637,7 @@ input[type=range]{padding:0;border:0;background:none;box-shadow:none!important;a
   form{padding:1.4rem}
   .mbar{flex-wrap:wrap}.mbar .t small{display:none}#modWant{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.dawn .a{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.dawn .a,.scene .dr{stroke-dashoffset:0}.scene{opacity:1}}
 </style>
 </head>
 <body>
@@ -628,8 +661,10 @@ input[type=range]{padding:0;border:0;background:none;box-shadow:none!important;a
 </header>
 
 <main id="top">
-  <section class="wrap hero">
-    <div>
+  <section class="hero" id="hero">
+    <div class="scene" id="scene" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="hero-tx">
       <span class="eye">Agence web nouvelle génération</span>
       <h1>Votre site internet,<br><span class="grad">version futur.</span></h1>
       <p class="lead">On crée des sites modernes, rapides et simples, qui transforment vos visiteurs en clients. Vous nous parlez de votre activité, on s'occupe de tout le reste.</p>
@@ -643,44 +678,17 @@ input[type=range]{padding:0;border:0;background:none;box-shadow:none!important;a
         <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 8.3l2.8 2.7L12.5 5"/></svg>Vous validez avant la mise en ligne</span>
       </div>
     </div>
-    <div class="stage" id="stage">
-      <div class="floor" aria-hidden="true"></div>
-      <div class="dawn" aria-hidden="true">
-        <svg viewBox="0 0 800 420"><defs><radialGradient id="dg" cx="50%" cy="100%" r="55%"><stop offset="0" stop-color="#6d28d9" stop-opacity=".6"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/></radialGradient><linearGradient id="hz" x1="0" x2="1"><stop offset="0" stop-color="#cff4ff" stop-opacity="0"/><stop offset=".5" stop-color="#e9fbff"/><stop offset="1" stop-color="#cff4ff" stop-opacity="0"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="7"/></filter></defs>
-          <ellipse cx="400" cy="400" rx="380" ry="260" fill="url(#dg)"/>
-          <path class="a" d="M150 396a250 250 0 0 1 500 0" fill="none" stroke="#8b5cf6" stroke-width="16" filter="url(#bl)" opacity=".9"/>
-          <path class="a" d="M150 396a250 250 0 0 1 500 0" fill="none" stroke="#c4b1ff" stroke-width="3.5"/>
-          <rect x="0" y="394" width="800" height="5" fill="url(#hz)" filter="url(#bl)"/><rect x="0" y="395.5" width="800" height="1.8" fill="url(#hz)"/></svg>
-      </div>
-      <div class="phone" id="ph"><div class="scr"><div class="vp" id="heroVp"></div></div></div>
-      <div class="pill" role="tablist" aria-label="Démo affichée dans le téléphone" id="heroPill"></div>
     </div>
+    <p class="scap" id="scap"></p>
   </section>
 
   <section class="blk" id="pourquoi">
     <div class="wrap">
       <p class="kick rv"><b>01</b>Pourquoi un site</p>
       <h2 class="rv">Un site, c'est un employé qui ne dort jamais.</h2>
-      <p class="sub rv">Il accueille, renseigne et vend pendant que vous faites votre métier. Voici ce qu'il change, concrètement, pour un commerce.</p>
-      <div class="ben"><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></div><h3>On vous trouve quand on vous cherche</h3><p>Avant de se déplacer, vos clients cherchent sur leur téléphone. Un site bien construit vous place sur Google, avec votre adresse, vos horaires et vos avis.</p><p class="eg">« burger La Ciotat », « barber près de moi » : c'est là que tout se joue.</p></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><h3>Ouvert 24 h/24, même quand vous êtes fermé</h3><p>Votre site prend les commandes, les rendez-vous et les demandes de devis pendant que vous dormez, que vous coupez ou que vous êtes sous une voiture.</p><p class="eg">Un client réserve sa coupe à 23 h. Vous le découvrez le matin.</p></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/><path d="M16 3l5 5M21 3l-5 5"/></svg></div><h3>Moins d'appels, plus de temps</h3><p>Horaires, prix, menu, adresse : le site répond aux questions que l'on vous pose cent fois par semaine. Vous gardez votre temps pour votre métier.</p><p class="eg">Fini le téléphone qui sonne en plein rush pour demander l'heure de fermeture.</p></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.1 4.2-4.3"/></svg></div><h3>La confiance avant la première visite</h3><p>Un client ne vous connaît pas encore. Un site moderne et soigné lui montre que vous êtes sérieux. Un site daté, ou pas de site du tout, l'envoie chez le voisin.</p><p class="eg">Votre site, c'est votre vitrine sur le téléphone de vos clients.</p></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><h3>Chez vous, pas chez une plateforme</h3><p>Sur les plateformes, vos clients voient d'abord vos concurrents. Sur votre site, ils ne voient que vous, sans algorithme ni commission reversée à un intermédiaire.</p><p class="eg">Vos clients, vos règles, votre image.</p></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 4 4 7-8"/><path d="M15 9h5v5"/></svg></div><h3>Un investissement qui travaille tous les jours</h3><p>Le site est payé une fois. Ensuite, il présente votre commerce chaque jour à de nouveaux clients, sans salaire ni congés.</p><p class="eg">Faites le calcul ci-dessous avec vos propres chiffres.</p></article></div>
-      <div class="gl calc rv" id="calc">
-        <div>
-          <span class="lab">Simulateur</span>
-          <h3>Combien peut vous rapporter votre site ?</h3>
-          <p class="intro">Entrez vos propres chiffres. Le calcul se fait sous vos yeux.</p>
-          <label class="fld"><span class="row">Panier moyen d'un client<output id="oB"></output></span><input type="range" id="cB" min="5" max="150" step="1" value="15"></label>
-          <label class="fld"><span class="row">Nouveaux clients par mois grâce au site<output id="oN"></output></span><input type="range" id="cN" min="1" max="60" step="1" value="8"></label>
-          <label class="fld"><span class="row">Passages par client et par mois<output id="oV"></output></span><input type="range" id="cV" min="1" max="8" step="1" value="2"></label>
-          <label class="fld"><span class="row">Votre marge<output id="oM"></output></span><input type="range" id="cM" min="10" max="80" step="5" value="30"></label>
-          <div class="fld" style="margin:0">Formule choisie<div class="seg" id="cP" role="group" aria-label="Formule"><button data-v="500">Essential</button><button data-v="990" class="on">Business</button><button data-v="1990">Signature</button></div></div>
-        </div>
-        <div class="res" aria-live="polite">
-          <div><small>Chiffre d'affaires en plus, par mois</small><div class="big" id="rCA">…</div></div>
-          <div><small>Soit, sur une année</small><div class="md" id="rY">…</div></div>
-          <div class="pay"><small>Votre site est rentabilisé en</small><div class="big" id="rP">…</div><small id="rPx" style="margin-top:.4rem"></small></div>
-        </div>
-      </div>
-      <p class="fine rv">Simulation indicative, calculée uniquement à partir des chiffres que vous entrez. Ce n'est pas une promesse de résultat : tout dépend de votre activité, de votre emplacement et de la façon dont vous faites connaître votre site.</p>
+      <p class="sub rv">Il accueille, renseigne et vend pendant que vous faites votre métier. Voici ce qu'il change pour un commerce, chiffres à l'appui.</p>
+      <div class="ben"><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></div><h3>On vous trouve quand on vous cherche</h3><p>Avant de se déplacer, vos clients cherchent sur leur téléphone. Un site bien construit vous place sur Google, avec votre adresse, vos horaires et vos avis.</p><div class="est"><b>76 %</b><span>des personnes qui cherchent un commerce proche sur leur téléphone s'y rendent dans la journée.¹</span></div></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><h3>Ouvert 24 h/24, même quand vous êtes fermé</h3><p>Votre site prend les commandes, les rendez-vous et les demandes de devis pendant que vous dormez, que vous coupez ou que vous êtes sous une voiture.</p><div class="est"><b>1 sur 3</b><span>des rendez-vous en ligne d'un salon de coiffure sont pris en dehors des heures d'ouverture.²</span></div></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/><path d="M16 3l5 5M21 3l-5 5"/></svg></div><h3>Moins d'appels, plus de temps</h3><p>Horaires, prix, menu, adresse : le site répond aux questions que l'on vous pose cent fois par semaine. Vous gardez votre temps pour votre métier.</p><div class="est"><b>22 h</b><span>de téléphone économisées par an et par salon grâce à la réservation en ligne.²</span></div></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.1 4.2-4.3"/></svg></div><h3>La confiance avant la première visite</h3><p>Un client ne vous connaît pas encore. Un site moderne et soigné lui montre que vous êtes sérieux. Un site daté, ou pas de site du tout, l'envoie chez le voisin.</p><div class="est"><b>0,05 s</b><span>suffisent à un visiteur pour se faire une première impression d'un site.⁵</span></div></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><h3>Chez vous, pas chez une plateforme</h3><p>Sur les plateformes, vos clients voient d'abord vos concurrents. Sur votre site, ils ne voient que vous, sans algorithme ni commission reversée à un intermédiaire.</p><div class="est"><b>25 à 30 %</b><span>de commission prélevée par les plateformes de livraison sur chaque commande. Sur votre site : 0 %.³</span></div></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 4 4 7-8"/><path d="M15 9h5v5"/></svg></div><h3>Un investissement qui travaille tous les jours</h3><p>Le site est payé une fois. Ensuite, il présente votre commerce chaque jour à de nouveaux clients, sans salaire ni congés.</p><div class="est"><b>≈ 3 mois</b><span>pour rentabiliser un site Essential (500 €) : un barber qui gagne 10 nouveaux clients par mois à 25 €, avec 60 % de marge.⁴</span></div></article></div>
+      <p class="fine rv">Sources : ¹ Google / Think with Google, étude sur les recherches locales sur mobile (2016). ² Wavy, Observatoire du digital dans la coiffure (France, 2018). ³ Keobiz, taux de commission standards d'Uber Eats et Deliveroo. ⁵ Lindgaard et al., Behaviour &amp; Information Technology (2006). ⁴ Exemple chiffré indicatif : ce n'est pas une promesse de résultat, tout dépend de votre activité.</p>
     </div>
   </section>
 
@@ -688,7 +696,7 @@ input[type=range]{padding:0;border:0;background:none;box-shadow:none!important;a
     <div class="wrap">
       <p class="kick rv"><b>02</b>Avant / après</p>
       <h2 class="rv">Faites glisser. Voyez la différence.</h2>
-      <p class="sub rv">À gauche, le site que beaucoup de commerces ont encore. À droite, ce qu'on en fait. Même nom, même menu, une tout autre impression.</p>
+      <p class="sub rv">À gauche, un site comme beaucoup de commerces en ont : propre, fonctionnel, mais vite oublié. À droite, ce qu'on en fait. Même nom, même menu, une tout autre impression.</p>
       <div class="ba rv" id="ba">
         <div class="vp aft" id="baA"></div>
         <div class="vp bef" id="baB"></div>
@@ -697,10 +705,10 @@ input[type=range]{padding:0;border:0;background:none;box-shadow:none!important;a
         <input type="range" id="baR" min="0" max="100" value="50" aria-label="Comparer l'ancien site et le nouveau">
       </div>
       <div class="vs">
-        <article class="gl no rv"><h3><span>Avant</span>Ce que voit le client</h3><ul><li>Illisible sur téléphone, il faut zoomer</li><li>Menu en PDF à télécharger</li><li>Commande uniquement par téléphone</li><li>Horaires introuvables (« voir Facebook »)</li><li>Daté, lent, peu rassurant</li></ul></article>
+        <article class="gl no rv"><h3><span>Avant</span>Ce que voit le client</h3><ul><li>Correct, mais ressemble à des milliers d'autres</li><li>Menu en PDF à télécharger</li><li>Commande uniquement par téléphone</li><li>Bannière générique, rien qui donne faim</li><li>Rien qui donne envie de revenir</li></ul></article>
         <article class="gl yes rv"><h3><span>Après</span>Ce que voit le client</h3><ul><li>Parfait sur téléphone, sans zoomer</li><li>Menu clair, avec les prix</li><li>Commande en ligne, à toute heure</li><li>Horaires, adresse et itinéraire en un geste</li><li>Moderne, rapide, digne de confiance</li></ul></article>
       </div>
-      <p class="fine rv">Pas de site du tout ? Vos clients tombent directement sur ceux de vos concurrents.</p>
+      <p class="fine rv">Vous avez déjà un site qui ressemble à celui de gauche ? On peut le transformer. Pas de site du tout ? Vos clients tombent directement sur ceux de vos concurrents.</p>
     </div>
   </section>
 
@@ -935,23 +943,15 @@ input[type=range]{padding:0;border:0;background:none;box-shadow:none!important;a
   <div class="sn-ft pad">© Smash Club · Démo DAWN Studio</div>
 </div></template>
 
-<template id="t-old"><div class="oldw"><div class="old">
-  <div class="o-hd">Smash Club<small>Bienvenue sur le site officiel de notre restaurant !!!</small></div>
-  <div class="o-mq"><span>*** NOUVEAU : MENU ÉTUDIANT LE MERCREDI *** APPELEZ POUR COMMANDER *** SITE EN CONSTRUCTION ***</span></div>
-  <div class="o-row">
-    <div class="o-nav"><a>Accueil</a><a class="vis2">Notre histoire</a><a>Menu (PDF)</a><a>Photos</a><a>Livre d'or</a><a>Contact</a><br><span class="o-cnt">Visiteurs : 004217</span></div>
-    <div class="o-main">
-      <h1>Bienvenue chez Smash Club</h1>
-      <div class="o-img">photo_burger_final2.jpg<br>(image introuvable)</div>
-      <p>Bienvenue sur notre site internet ! Smash Club est un restaurant de burgers situé à La Ciotat. Nous vous accueillons dans une ambiance conviviale.</p>
-      <p>Pour <span class="o-red">COMMANDER</span>, merci de nous appeler au 04 42 00 00 00 aux heures d'ouverture.</p>
-      <p>Notre menu est disponible en téléchargement : <span class="o-btn">Télécharger le menu (PDF, 6 Mo)</span></p>
-      <table><tr><td>Horaires</td><td>Voir notre page Facebook</td></tr><tr><td>Adresse</td><td>12 rue du Port</td></tr></table>
-      <p><i>Paiement par chèque accepté à partir de 15 €.</i></p>
-    </div>
-  </div>
-  <div class="o-ft">Site optimisé pour Internet Explorer · résolution 1024 × 768<br>Dernière mise à jour : mars 2014</div>
-</div></div></template>
+<template id="t-old"><div class="ow">
+  <div class="ow-top"><span>Tél. 04 42 00 00 00</span><span>contact@smashclub.fr</span><span class="r">Suivez-nous sur Facebook</span></div>
+  <div class="ow-hd"><span class="ow-logo">Smash Club</span><span class="ow-nav"><b>Accueil</b><span>Notre carte</span><span>Galerie</span><span>Contact</span></span></div>
+  <div class="ow-ban"><img src="img/snack-burger.jpg" alt=""><div class="ow-bt"><h1>Bienvenue chez Smash Club</h1><p>Burgers faits maison à La Ciotat</p><span class="ow-b">Découvrir la carte</span></div><span class="ow-ar l">‹</span><span class="ow-ar r">›</span><span class="ow-dots"><i class="on"></i><i></i><i></i></span></div>
+  <div class="ow-3"><div><span class="ow-ic">✓</span><h3>Fait maison</h3><p>Tous nos burgers sont préparés sur place avec des produits frais.</p></div><div><span class="ow-ic">✓</span><h3>Sur place ou à emporter</h3><p>Venez déguster nos burgers dans notre restaurant ou à emporter.</p></div><div><span class="ow-ic">✓</span><h3>Ouvert 7j/7</h3><p>Nous vous accueillons tous les jours de 11h30 à 23h.</p></div></div>
+  <div class="ow-sec"><h2>Notre carte</h2><p>Retrouvez l'ensemble de nos burgers, menus et desserts dans notre carte.</p><span class="ow-b">Télécharger la carte (PDF)</span></div>
+  <div class="ow-sec g"><h2>Nous contacter</h2><div class="ow-ct"><div class="ow-form"><span>Nom</span><span>E-mail</span><span class="t">Message</span><span class="ow-b s">Envoyer</span></div><div class="ow-map">Plan d'accès<br><small>12 rue du Port, 13600 La Ciotat</small></div></div></div>
+  <div class="ow-ft">© 2019 Smash Club – Tous droits réservés · Mentions légales</div>
+</div></template>
 
 <script>
 (()=>{
@@ -994,20 +994,119 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-stamps] button');if(t){t.classList.toggle('on');const on=ms.querySelectorAll('[data-stamps] .on').length,o=ms.querySelector('[data-ok]');if(o)o.textContent=on>=10?'Café offert ! (démo)':(10-on)+' tampon(s) avant le café offert'}
 });
 
-/* hero : le téléphone présente les démos tour à tour */
-const heroVp=$('#heroVp'),pill=$('#heroPill');let hi=0,ht=0;
-K.forEach((k,i)=>{const b=document.createElement('button');b.textContent=D[k].n;b.setAttribute('role','tab');b.onclick=()=>{hi=i;showHero(true)};pill.appendChild(b)});
-function showHero(user){
-  const n=mount(heroVp,K[hi],390);
-  pill.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===hi);b.setAttribute('aria-selected',i===hi)});
-  if(!RM)n.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'});
-  clearTimeout(ht);if(!RM)ht=setTimeout(()=>{hi=(hi+1)%K.length;showHero()},user?9000:5200);
-}
-const ph=$('#ph'),stage=$('#stage'),glow=$('.glow');
+
+/* ===== fond du hero : un paysage tiré au sort à chaque visite, le logo DAWN en fait partie ===== */
+const SC=[
+ {k:'vallee',n:'Vallée à l\'aube',w:22},
+ {k:'ocean',n:'Océan nocturne',w:22},
+ {k:'newton',n:'Le verger de Newton',w:22},
+ {k:'trounoir',n:'Horizon des événements',w:22},
+ {k:'napoleon',n:'La couronne de l\'Empereur',w:12,rare:1}
+];
+let SCK=null,FX=1100,HY=600;
+function rnd(a){let x=a||7;return()=>(x=(x*16807)%2147483647)/2147483647}
+function stars(n,y1,seed,o){const r=rnd(seed);let h='';for(let i=0;i<n;i++){const x=r()*1600,y=r()*y1,rr=.4+r()*1.3,op=(.25+r()*.75)*(o||1);h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rr.toFixed(2)+'" fill="#fff" opacity="'+op.toFixed(2)+'"'+(r()<.22?' class="tw" style="animation-delay:'+(r()*4).toFixed(1)+'s"':'')+'/>'}return h}
+const arc=(cx,y,R)=>'M'+(cx-R)+' '+y+'a'+R+' '+R+' 0 0 1 '+(2*R)+' 0';
+const DEFS='<filter id="b6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter><filter id="b18" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter><filter id="b50" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="50"/></filter>';
+const hz=(id,c)=>'<linearGradient id="'+id+'" x1="0" x2="1"><stop offset="0" stop-color="'+c+'" stop-opacity="0"/><stop offset=".72" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity=".1"/></linearGradient>';
+const SVG={
+vallee(){const cx=1120,y=600,R=150;FX=cx;HY=y;return `<defs>${DEFS}
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050507"/><stop offset=".42" stop-color="#0c0820"/><stop offset=".62" stop-color="#22104f"/><stop offset=".67" stop-color="#4c1fa3"/></linearGradient>
+<radialGradient id="sn" cx="50%" cy="100%" r="100%"><stop offset="0" stop-color="#e9e2ff" stop-opacity=".9"/><stop offset=".55" stop-color="#a78bfa" stop-opacity=".45"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/></radialGradient>
+<linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cff4ff" stop-opacity=".85"/><stop offset="1" stop-color="#7c5cff" stop-opacity=".15"/></linearGradient>${hz('hl','#cff4ff')}</defs>
+<rect width="1600" height="900" fill="url(#sk)"/>${stars(110,420,11,.7)}
+<ellipse cx="${cx}" cy="${y}" rx="620" ry="260" fill="#7c3aed" opacity=".38" filter="url(#b50)"/>
+<g class="rise"><path d="${arc(cx,y,R)}Z" fill="url(#sn)"/><path class="dr" d="${arc(cx,y,R)}" fill="none" stroke="#8b5cf6" stroke-width="16" filter="url(#b6)"/><path class="dr" d="${arc(cx,y,R)}" fill="none" stroke="#e4dcff" stroke-width="4"/></g>
+<path d="M0 520 L140 470 L260 505 L420 430 L560 500 L700 470 L820 540 L880 600 L0 600Z" fill="#160c33" opacity=".9"/>
+<path d="M1380 600 L1450 520 L1530 470 L1600 500 L1600 600Z" fill="#160c33" opacity=".9"/>
+<rect x="0" y="${y-2}" width="1600" height="5" fill="url(#hl)" filter="url(#b6)"/><rect x="0" y="${y-.5}" width="1600" height="2" fill="url(#hl)" class="fade"/>
+<rect x="0" y="${y}" width="1600" height="${900-y}" fill="#0a0714"/><ellipse cx="${cx}" cy="${y+8}" rx="360" ry="40" fill="#6d28d9" opacity=".35" filter="url(#b18)"/>
+<path d="M${cx-30} ${y} C${cx-40} 650 ${cx-180} 680 ${cx-200} 740 S ${cx-420} 840 ${cx-470} 900 L${cx-250} 900 C${cx-200} 830 ${cx-60} 760 ${cx-40} 700 S ${cx+20} 640 ${cx+30} ${y}Z" fill="url(#rv)" opacity=".55"/>
+<path d="M0 420 L120 400 L260 450 L380 430 L520 500 L640 520 L760 560 L${cx-330} ${y} L${cx-210} 690 L${cx-330} 900 L0 900Z" fill="#08060f"/>
+<path d="M0 420 L120 400 L260 450 L380 430 L520 500 L640 520 L760 560 L${cx-330} ${y}" fill="none" stroke="#8b5cf6" stroke-opacity=".45" stroke-width="1.5"/>
+<path d="M1600 360 L1500 390 L1420 370 L1330 430 L${cx+330} ${y} L${cx+170} 700 L${cx+300} 900 L1600 900Z" fill="#08060f"/>
+<path d="M1600 360 L1500 390 L1420 370 L1330 430 L${cx+330} ${y}" fill="none" stroke="#8b5cf6" stroke-opacity=".45" stroke-width="1.5"/>
+<g class="mist" opacity=".5"><ellipse cx="${cx-120}" cy="${y+40}" rx="420" ry="26" fill="#b9a2ff" filter="url(#b18)" opacity=".35"/><ellipse cx="${cx+260}" cy="${y+70}" rx="300" ry="18" fill="#cff4ff" filter="url(#b18)" opacity=".25"/></g>`},
+ocean(){const cx=1120,y=560,R=128;FX=cx;HY=y;const r=rnd(5);let rf='';for(let i=0;i<34;i++){const yy=y+10+i*i*.3+i*6,w=(R*1.6)*(1-i/40)*(.5+r()*.6),x=cx-w/2+(r()-.5)*30*(i/10);rf+='<rect class="shim" style="animation-delay:'+(r()*2.5).toFixed(2)+'s;transform-origin:'+cx+'px '+yy+'px" x="'+x.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(1.2+i*.08).toFixed(2)+'" rx="1" fill="#cff4ff" opacity="'+(.75-i*.018).toFixed(2)+'"/>'}
+let wv='';for(let i=0;i<16;i++){const yy=y+22+i*i*1.25+i*4;wv+='<path d="M0 '+yy+' Q 400 '+(yy-3)+' 800 '+yy+' T 1600 '+yy+'" stroke="#7dd3fc" stroke-opacity="'+(.07+i*.004).toFixed(3)+'" fill="none"/>'}
+return `<defs>${DEFS}<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020205"/><stop offset=".45" stop-color="#090a1c"/><stop offset=".62" stop-color="#16163a"/></linearGradient>
+<linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0f26"/><stop offset="1" stop-color="#020205"/></linearGradient>
+<radialGradient id="mn" cx="50%" cy="100%" r="100%"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".6" stop-color="#cff4ff" stop-opacity=".55"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".15"/></radialGradient>${hz('hl','#cff4ff')}</defs>
+<rect width="1600" height="900" fill="url(#sk)"/>
+<ellipse cx="500" cy="200" rx="760" ry="70" transform="rotate(-14 500 200)" fill="#8b5cf6" opacity=".12" filter="url(#b50)"/>${stars(260,y,3)}
+<circle cx="${cx}" cy="${y}" r="${R*2.2}" fill="#cff4ff" opacity=".1" filter="url(#b50)"/>
+<g class="rise"><path d="${arc(cx,y,R)}Z" fill="url(#mn)"/><path class="dr" d="${arc(cx,y,R)}" fill="none" stroke="#cff4ff" stroke-width="12" filter="url(#b6)" opacity=".8"/><path class="dr" d="${arc(cx,y,R)}" fill="none" stroke="#fff" stroke-width="3"/></g>
+<rect x="0" y="${y}" width="1600" height="${900-y}" fill="url(#se)"/>${wv}
+<rect x="0" y="${y-2}" width="1600" height="5" fill="url(#hl)" filter="url(#b6)"/><rect x="0" y="${y-.6}" width="1600" height="1.6" fill="url(#hl)"/>
+<ellipse cx="${cx}" cy="${y+2}" rx="420" ry="10" fill="#8b5cf6" opacity=".45" filter="url(#b18)"/>${rf}`},
+newton(){const cx=1060,y=650;FX=1040;const C='#07060c';HY=y;const r=rnd(9);let lv='';for(let i=0;i<46;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*215,x=1150+Math.cos(a)*d*1.15,yy=300+Math.sin(a)*d*.8;lv+='<circle cx="'+x.toFixed(0)+'" cy="'+yy.toFixed(0)+'" r="'+(38+r()*44).toFixed(0)+'"/>'}
+let gr='';for(let i=0;i<180;i++){const x=r()*1600,h=6+r()*16;gr+='<path d="M'+x.toFixed(0)+' '+(y+4)+' l'+((r()-.5)*6).toFixed(1)+' -'+h.toFixed(0)+'" />'}
+return `<defs>${DEFS}<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050507"/><stop offset=".45" stop-color="#110a26"/><stop offset=".72" stop-color="#3a1a7a"/></linearGradient>${hz('hl','#cff4ff')}
+<radialGradient id="ap" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e4dcff"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></radialGradient></defs>
+<rect width="1600" height="900" fill="url(#sk)"/>${stars(90,380,21,.6)}
+<ellipse cx="900" cy="${y}" rx="760" ry="150" fill="#7c3aed" opacity=".35" filter="url(#b50)"/>
+<path d="M0 ${y} C200 610 380 630 560 615 S 820 600 980 ${y}Z" fill="#150c30"/><path d="M1300 ${y} C1400 615 1500 610 1600 620 L1600 ${y}Z" fill="#150c30"/>
+<rect x="0" y="${y}" width="1600" height="${900-y}" fill="${C}"/>
+<rect x="0" y="${y-2}" width="1600" height="5" fill="url(#hl)" filter="url(#b6)"/><rect x="0" y="${y-.6}" width="1600" height="1.6" fill="url(#hl)" class="fade"/>
+<g stroke="${C}" stroke-width="2">${gr}</g>
+<g fill="${C}"><path d="M1118 ${y+6} C1126 560 1112 470 1135 400 L1160 400 C1150 470 1168 560 1176 ${y+6}Z"/><path d="M1138 430 C1100 400 1060 390 1030 370 L1036 362 C1070 378 1110 392 1146 412Z"/><path d="M1150 420 C1190 390 1230 380 1270 350 L1276 358 C1240 386 1200 402 1160 432Z"/>${lv}</g>
+
+<g fill="${C}">
+ <circle cx="1068" cy="548" r="21"/><circle cx="1047" cy="551" r="6"/><circle cx="1083" cy="542" r="19"/><circle cx="1089" cy="561" r="16"/><circle cx="1086" cy="580" r="14"/><circle cx="1076" cy="590" r="12"/>
+ <path d="M1050 575 L1094 572 L1112 650 L1046 652Z"/>
+ <path d="M1058 628 L1000 590 L988 606 L1046 652Z"/><path d="M1000 590 L1012 600 L994 652 L978 650Z"/><path d="M970 646 L1000 646 L1002 656 L966 656Z"/>
+ <path d="M1062 588 L1030 610 L1018 598 L1052 578Z"/><path d="M1012 586 L1034 606 L1022 618 L1000 598Z"/>
+</g>
+<g class="apl"><g transform="translate(1062 366)"><path d="M-16 14 a16 16 0 0 1 32 0Z" fill="url(#ap)"/><path d="M-16 14 a16 16 0 0 1 32 0" fill="none" stroke="#c4b1ff" stroke-width="2"/><rect x="-22" y="15.5" width="44" height="2.4" rx="1.2" fill="#cff4ff"/><path d="M0 -2 c1 -5 4 -8 7 -9" stroke="#2a1a4a" stroke-width="2" fill="none"/></g></g>`},
+trounoir(){const cx=1100,y=500,R=190;FX=cx;HY=y;return `<defs>${DEFS}
+<radialGradient id="bg" cx="70%" cy="55%" r="70%"><stop offset="0" stop-color="#140a2c"/><stop offset=".6" stop-color="#05040b"/><stop offset="1" stop-color="#020205"/></radialGradient>
+<linearGradient id="dk" x1="0" x2="1"><stop offset="0" stop-color="#cff4ff" stop-opacity="0"/><stop offset=".25" stop-color="#8b5cf6" stop-opacity=".6"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".62" stop-color="#e4dcff"/><stop offset=".8" stop-color="#7c3aed" stop-opacity=".5"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></linearGradient>
+<linearGradient id="lr" x1="0" x2="1"><stop offset="0" stop-color="#cff4ff"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#b9a2ff"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#bg)"/>${stars(320,900,41)}
+<ellipse cx="${cx}" cy="${y}" rx="${R*3}" ry="${R*1.6}" fill="#6d28d9" opacity=".22" filter="url(#b50)"/>
+<path d="M${cx-R*1.02} ${y}a${R*1.02} ${R*.95} 0 0 0 ${R*2.04} 0" fill="none" stroke="#b9a2ff" stroke-width="7" opacity=".35" filter="url(#b6)"/>
+<circle cx="${cx}" cy="${y}" r="${R*.86}" fill="#000"/>
+<circle cx="${cx}" cy="${y}" r="${R*.9}" fill="none" stroke="#e4dcff" stroke-width="1.4" opacity=".55" class="glowp"/>
+<g class="fade"><path d="${arc(cx,y,R)}" fill="none" stroke="#8b5cf6" stroke-width="34" opacity=".55" filter="url(#b18)"/></g>
+<path class="dr" d="${arc(cx,y,R)}" fill="none" stroke="url(#lr)" stroke-width="12" filter="url(#b6)"/>
+<path class="dr" d="${arc(cx,y,R)}" fill="none" stroke="#fff" stroke-width="3.5"/>
+<ellipse cx="${cx}" cy="${y}" rx="${R*2.7}" ry="12" fill="url(#dk)" opacity=".7" filter="url(#b18)"/>
+<rect x="${cx-R*2.9}" y="${y-3}" width="${R*5.8}" height="6" rx="3" fill="url(#dk)" filter="url(#b6)" class="fade"/>
+<rect x="${cx-R*2.9}" y="${y-1}" width="${R*5.8}" height="2" fill="url(#dk)"/>
+<path class="flow" d="M${cx-R*2.4} ${y} H${cx+R*2.4}" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 38" opacity=".7"/>
+<path class="flow" style="animation-duration:9s" d="M${cx-R*2} ${y+5} H${cx+R*2}" stroke="#cff4ff" stroke-width="1" stroke-dasharray="1 23" opacity=".5"/>`},
+napoleon(){const cx=1110,y=600,R=170;FX=cx;HY=y;let lf='';const N=13;
+for(const sd of [-1,1])for(let i=0;i<N;i++){const t=Math.PI-(i/(N-1))*Math.PI*.46,a=sd<0?t:Math.PI-t,x=cx+Math.cos(a)*R,yy=y-Math.sin(a)*R,deg=(sd<0?-(a*180/Math.PI)+90:-(a*180/Math.PI)-90);
+ for(const o of [-1,1]){lf+='<ellipse cx="0" cy="-15" rx="7.5" ry="17" transform="translate('+x.toFixed(1)+' '+yy.toFixed(1)+') rotate('+(deg+o*38).toFixed(1)+')" fill="url(#gd)" stroke="#7a5512" stroke-width=".8"/>'}}
+const r=rnd(13);let ds='';for(let i=0;i<40;i++){ds+='<circle class="dust" style="animation-delay:'+(r()*9).toFixed(1)+'s;animation-duration:'+(7+r()*6).toFixed(1)+'s" cx="'+(cx-500+r()*1000).toFixed(0)+'" cy="'+(y+40+r()*200).toFixed(0)+'" r="'+(.8+r()*1.8).toFixed(1)+'" fill="#f3d27a"/>'}
+return `<defs>${DEFS}
+<radialGradient id="vl" cx="70%" cy="60%" r="75%"><stop offset="0" stop-color="#3b1585"/><stop offset=".45" stop-color="#1c0a45"/><stop offset="1" stop-color="#06040e"/></radialGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#e9c46a"/><stop offset="1" stop-color="#9a6b18"/></linearGradient>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#e9c46a" stop-opacity="0"/><stop offset=".72" stop-color="#fff1b8"/><stop offset="1" stop-color="#e9c46a" stop-opacity=".1"/></linearGradient>
+<linearGradient id="cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c1d95"/><stop offset="1" stop-color="#1a0b3d"/></linearGradient>
+<pattern id="be" width="130" height="130" patternUnits="userSpaceOnUse"><g fill="#e9c46a" opacity=".11" transform="translate(65 65)"><ellipse cx="-7" cy="-3" rx="7" ry="4" transform="rotate(-35 -7 -3)"/><ellipse cx="7" cy="-3" rx="7" ry="4" transform="rotate(35 7 -3)"/><ellipse cy="4" rx="3.6" ry="7.5"/><circle cy="-5" r="3"/><path d="M-3.4 2h6.8M-3.2 6h6.4" stroke="#1c0a45" stroke-width="1"/></g><g fill="#e9c46a" opacity=".07" transform="translate(0 0)"><ellipse cx="-7" cy="-3" rx="7" ry="4" transform="rotate(-35 -7 -3)"/><ellipse cx="7" cy="-3" rx="7" ry="4" transform="rotate(35 7 -3)"/><ellipse cy="4" rx="3.6" ry="7.5"/><circle cy="-5" r="3"/><path d="M-3.4 2h6.8M-3.2 6h6.4" stroke="#1c0a45" stroke-width="1"/></g></pattern></defs>
+<rect y="-1200" width="1600" height="2100" fill="#06040e"/><rect width="1600" height="900" fill="url(#vl)"/><rect y="-1200" width="1600" height="2100" fill="url(#be)" style="-webkit-mask:linear-gradient(transparent 40%,#000 60%);mask:linear-gradient(transparent 40%,#000 60%)"/>
+<g opacity=".35">${[0,1,2,3,4,5,6,7].map(i=>'<rect x="'+(i*210-40)+'" y="0" width="90" height="900" fill="#000" filter="url(#b50)" opacity=".5"/>').join('')}</g>
+<ellipse cx="${cx}" cy="${y-60}" rx="460" ry="260" fill="#e9c46a" opacity=".16" filter="url(#b50)"/>
+<path d="M${cx-470} ${y+4} Q ${cx} ${y-14} ${cx+470} ${y+4} L ${cx+500} ${y+150} Q ${cx} ${y+200} ${cx-500} ${y+150}Z" fill="url(#cs)"/>
+<path d="M${cx-470} ${y+4} Q ${cx} ${y-14} ${cx+470} ${y+4}" fill="none" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.5"/>
+<g fill="#e9c46a"><path d="M${cx-492} ${y+150} l-14 50 h28z"/><path d="M${cx+492} ${y+150} l-14 50 h28z"/></g>
+<rect x="0" y="${y-2}" width="1600" height="5" fill="url(#gl)" filter="url(#b6)"/><rect x="0" y="${y-.6}" width="1600" height="1.8" fill="url(#gl)" class="fade"/>
+<g class="rise"><path d="${arc(cx,y,R)}" fill="none" stroke="#e9c46a" stroke-width="22" opacity=".45" filter="url(#b18)"/>
+<path class="dr" d="${arc(cx,y,R)}" fill="none" stroke="url(#gd)" stroke-width="4"/>${lf}
+<circle cx="${cx-R}" cy="${y-4}" r="6" fill="url(#gd)"/><circle cx="${cx+R}" cy="${y-4}" r="6" fill="url(#gd)"/></g>${ds}`}
+};
+function frameScene(){const sv=$('#scene svg');if(!sv)return;const b=$('#hero').getBoundingClientRect(),ar=b.width/b.height,W=1600,H=900;let vw,vh,vx,vy;
+  if(ar>=W/H){vw=W;vh=W/ar;vx=0;vy=Math.max(0,Math.min(H-vh,H*.62-vh*.6))}else if(ar<1){vw=Math.min(W,980);vh=vw/ar;vx=Math.max(0,Math.min(W-vw,FX-vw*.5));vy=HY-vh*.8}else{vh=H;vw=H*ar;vy=0;vx=Math.max(0,Math.min(W-vw,FX-vw*.62))}
+  sv.setAttribute('viewBox',vx.toFixed(0)+' '+vy.toFixed(0)+' '+vw.toFixed(0)+' '+vh.toFixed(0))}
+function scene(){const q=new URLSearchParams(location.search).get('fond');let c=SC.find(x=>x.k===q);
+  if(!c){let r=Math.random()*100;for(const x of SC){if((r-=x.w)<0){c=x;break}}c=c||SC[0]}
+  SCK=c.k;const el=$('#scene');el.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="background:#050507">'+SVG[c.k]()+'</svg>';frameScene();
+  requestAnimationFrame(()=>el.classList.add('on'));
+  const cap=$('#scap');cap.classList.toggle('rare',!!c.rare);cap.innerHTML=c.rare?'<b>Fond rare · '+c.w+' % de chances</b>'+c.n:c.n;cap.title='Un paysage différent à chaque visite';}
+const glow=$('.glow');
 addEventListener('pointermove',e=>{
   glow.style.setProperty('--gx',e.clientX+'px');glow.style.setProperty('--gy',e.clientY+'px');
-  if(RM||e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  ph.style.setProperty('--ry',(-14+x*22).toFixed(1)+'deg');ph.style.setProperty('--rx',(6-y*14).toFixed(1)+'deg');
 },{passive:true});
 document.addEventListener('pointermove',e=>{const g=e.target.closest('.gl');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 
@@ -1043,21 +1142,9 @@ document.addEventListener('click',e=>{if(e.target.closest('.ms'))return;const o=
   const w=e.target.closest('[data-want]');if(w)want(w.dataset.want)});
 function want(k){$('#fa').value=D[k].k;$('#fp').value=D[k].plan;const t=$('#f textarea');if(!t.value)t.value='J\'aimerais un site comme la démo '+D[k].n+' pour mon entreprise.'}
 
-/* simulateur de rentabilité */
-const eur=v=>Math.round(v).toLocaleString('fr-FR')+' €';
-let cPrice=990;
-function calc(){const B=+$('#cB').value,N=+$('#cN').value,V=+$('#cV').value,M=+$('#cM').value;
-  $('#oB').textContent=eur(B);$('#oN').textContent=N;$('#oV').textContent=V+' fois';$('#oM').textContent=M+' %';
-  const ca=B*N*V,mg=ca*M/100;$('#rCA').textContent='+'+eur(ca);$('#rY').textContent='+'+eur(ca*12)+' par an';
-  const mo=cPrice/mg;$('#rP').textContent=mo<1?'moins d\'1 mois':mo>36?'plus de 3 ans':(mo<10?mo.toFixed(1).replace('.0','').replace('.',','):Math.round(mo))+' mois';
-  $('#rPx').textContent='Formule à '+eur(cPrice)+', remboursée par votre marge ('+eur(mg)+' par mois).'}
-['#cB','#cN','#cV','#cM'].forEach(id=>$(id).addEventListener('input',calc));
-$('#cP').onclick=e=>{const b=e.target.closest('button');if(!b)return;cPrice=+b.dataset.v;$$('#cP button').forEach(x=>x.classList.toggle('on',x===b));calc()};
-calc();
-
 /* avant / après */
 const ba=$('#ba'),baR=$('#baR');
-function baMount(){const w=ba.clientWidth<600?390:1280;mount($('#baA'),'snack',w).inert=true;mount($('#baB'),'old',980).inert=true}
+function baMount(){const w=ba.clientWidth<600?390:1280;mount($('#baA'),'snack',w).inert=true;mount($('#baB'),'old',w).inert=true}
 function baSet(v){v=Math.max(0,Math.min(100,v));ba.style.setProperty('--p',v+'%');baR.value=v}
 let baDrag=false;
 ba.addEventListener('pointerdown',e=>{baDrag=true;ba.setPointerCapture(e.pointerId);baMove(e)});
@@ -1117,8 +1204,8 @@ f.addEventListener('submit',async e=>{e.preventDefault();m.className='msg';
   btn.disabled=false});
 
 if(innerWidth<720){pdev='ph';brw.classList.add('ph');$$('#pSeg button').forEach(x=>x.classList.toggle('on',x.dataset.d==='ph'))}
-showHero();cfg('snack',true);thumbs();baMount();pShow('b',true);
-let rt=0,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{mount(heroVp,K[hi],390);cfg(cur,true);thumbs();if(mod.classList.contains('on'))mount(mvp,mk,mdev==='ph'?390:1100);baMount();pShow(pk,true)},200)});
+scene();cfg('snack',true);thumbs();baMount();pShow('b',true);
+let rt=0,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{frameScene();cfg(cur,true);thumbs();if(mod.classList.contains('on'))mount(mvp,mk,mdev==='ph'?390:1100);baMount();pShow(pk,true)},200)});
 })();
 </script>
 </body>
