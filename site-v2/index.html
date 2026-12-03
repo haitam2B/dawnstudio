@@ -291,6 +291,164 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
 .stamps button.on{border-style:solid;border-color:#2b1d14;background:#2b1d14;color:#f4ece1}
 .coffee .ok{color:#6f8560}
 
+
+/* photos réelles dans les démos (si une photo ne charge pas, l'illustration dessous reste visible) */
+.ms .vis img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.ms .vis:has(img.ph)::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.3))}
+.ms .gal{display:grid;grid-template-columns:1.3fr 1fr;grid-auto-rows:118px;gap:10px}
+.ms .gal figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:var(--gb,#222)}
+.ms .gal figure:first-child{grid-row:span 2}
+.ms .gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ms .gal figcaption{position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ms .gal figcaption:empty{display:none}
+.ms .gal .tile{border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;line-height:1.3;background:var(--gt,#222)}
+.ms .gal .tile b{display:block;font-size:22px;line-height:1;margin-bottom:4px;letter-spacing:-.02em}
+@container (min-width:700px){.ms .gal{grid-auto-rows:190px;gap:14px}.ms .gal .tile b{font-size:34px}.ms .gal .tile{font-size:14px;padding:22px}}
+.snack{--gb:radial-gradient(circle,#ff4d1f66,#1f0e08);--gt:#ff4d1f}.snack .tile{color:#140906}
+.barber{--gb:radial-gradient(circle,#2a2216,#141414);--gt:#c9a35b}.barber .tile{color:#0c0c0c}
+.garage{--gb:radial-gradient(circle,#13304d,#0b1622);--gt:#ffcc00}.garage .tile{color:#0b1622}
+.coffee{--gb:radial-gradient(circle,#e2d2bb,#efe5d6);--gt:#6f8560}.coffee .tile{color:#fbf6ef}
+
+/* ======== pourquoi un site ======== */
+.ben{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.ben article{padding:1.8rem 1.6rem 1.7rem;display:flex;flex-direction:column}
+.ben .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(109,40,217,.35),rgba(125,211,252,.12));border:1px solid rgba(185,162,255,.3);color:var(--ice)}
+.ben h3{font-size:1.28rem;margin:1.2rem 0 .5rem;letter-spacing:-.025em}
+.ben p{margin:0;color:var(--dim);font-size:.95rem}
+.ben .eg{margin-top:auto;padding-top:1.1rem;font-size:.86rem;color:var(--ice)}
+.ben .eg::before{content:"Concrètement · ";font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--violet3)}
+.calc{margin-top:1rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;padding:2.3rem}
+.calc h3{font-size:1.6rem;margin:.4rem 0 .4rem}
+.calc .lab{font:500 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ice2)}
+.calc .intro{color:var(--dim);margin:0 0 1.6rem;font-size:.96rem}
+.fld{display:grid;gap:.35rem;margin-bottom:1.15rem;font-size:.9rem;color:var(--dim)}
+.fld .row{display:flex;justify-content:space-between;gap:1rem}
+.fld output{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{padding:0;border:0;background:none;box-shadow:none!important;accent-color:var(--violet2);height:26px;cursor:pointer}
+.calc .seg{display:inline-flex;margin-top:.3rem}
+.res{display:flex;flex-direction:column;justify-content:center;gap:1.2rem;padding:1.8rem;border-radius:20px;background:linear-gradient(160deg,rgba(109,40,217,.22),rgba(125,211,252,.06));border:1px solid rgba(185,162,255,.3)}
+.res small{display:block;color:var(--dim);font-size:.84rem}
+.res .big{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums}
+.res .md{font-size:1.4rem;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res .pay{padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.1)}
+.res .pay .big{background:linear-gradient(100deg,#fff,var(--ice2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ======== avant / après ======== */
+.ba{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;--p:50%;background:#111;-webkit-user-select:none;user-select:none;touch-action:pan-y;cursor:ew-resize;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 100px rgba(0,0,0,.6)}
+.ba .vp{pointer-events:none}
+.ba .bef{z-index:2;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;translate:-1px 0;background:#fff;z-index:4;box-shadow:0 0 24px rgba(139,92,246,.9);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:50%;translate:-50% -50%;width:52px;height:52px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.5)}
+.ba .lbl{position:absolute;top:1rem;z-index:5;font:600 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:.45rem .8rem;border-radius:999px;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ba .lbl.a{left:1rem;background:rgba(0,0,0,.65);color:#fff}
+.ba .lbl.b{right:1rem;background:rgba(109,40,217,.8);color:#fff}
+.ba input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.ba:has(input:focus-visible){outline:2px solid var(--ice2);outline-offset:4px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.vs article{padding:1.6rem 1.6rem 1.4rem}
+.vs h3{font-size:1.1rem;margin:0 0 1rem;display:flex;align-items:center;gap:.6rem}
+.vs h3 span{font:500 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:.3rem .6rem;border-radius:999px}
+.vs .no h3 span{background:rgba(255,120,120,.12);color:#ff9a9a}.vs .yes h3 span{background:rgba(125,211,252,.14);color:var(--ice)}
+.vs ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;font-size:.95rem;color:var(--dim)}
+.vs li{display:flex;gap:.6rem}
+.vs .no li::before{content:"✕";color:#ff8a8a;font-weight:700;flex:none;width:18px}
+.vs .yes li::before{content:"✓";color:var(--ice2);font-weight:700;flex:none;width:18px}
+.vs .yes li{color:var(--ink)}
+/* ancien site (volontairement daté) */
+.oldw{min-height:100%;background:#7d7d7d}
+.old{width:980px;max-width:100%;margin:0 auto;min-height:100%;background:#fff;font:15px/1.35 "Times New Roman",Times,serif;color:#000;text-align:left}
+.old .o-hd{background:linear-gradient(#3a6fd8,#1c3f8f);padding:16px 20px;font:bold 38px "Comic Sans MS","Comic Sans",cursive;color:#ff0;text-shadow:3px 3px 0 #c00}
+.old .o-hd small{display:block;font:italic 14px Georgia,serif;color:#fff;text-shadow:none}
+.old .o-mq{background:#000;color:#f33;font:bold 14px Arial,sans-serif;padding:5px 0;white-space:nowrap;overflow:hidden}
+.old .o-mq span{display:inline-block;padding-left:100%;animation:mq 14s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.old .o-row{display:grid;grid-template-columns:190px 1fr}
+.old .o-nav{background:#d8d8d8;padding:14px 12px;border-right:3px ridge #aaa;font:13px Verdana,sans-serif;min-height:520px}
+.old .o-nav a{display:block;color:#00e;text-decoration:underline;margin-bottom:9px}
+.old .o-nav .vis2{color:#551a8b}
+.old .o-main{padding:18px 24px}
+.old h1{font:bold 28px "Times New Roman",serif;color:#800000;text-align:center;text-decoration:underline;margin:0 0 14px}
+.old .o-img{float:left;width:230px;height:160px;margin:0 16px 10px 0;border:3px outset #ddd;background:#e9e9e9;display:grid;place-items:center;text-align:center;font:12px Arial,sans-serif;color:#777}
+.old p{margin:0 0 12px}
+.old .o-red{color:#f00;font-weight:bold}
+.old table{border-collapse:collapse;margin:8px 0 14px;font-size:14px}
+.old td{border:1px solid #888;padding:5px 10px;background:#ffffe0}
+.old .o-btn{display:inline-block;background:#eee;border:2px outset #ccc;padding:3px 10px;font:13px Arial,sans-serif;color:#000}
+.old .o-ft{clear:both;text-align:center;font:11px Arial,sans-serif;color:#555;padding:16px;border-top:1px solid #999}
+.old .o-cnt{display:inline-block;background:#000;color:#0f0;font:12px monospace;padding:2px 6px;margin:6px 0}
+
+/* ======== une entreprise, trois formules ======== */
+.ptabs button{display:inline-flex;gap:.55rem;align-items:baseline}
+.ptabs button small{font-size:.8rem;opacity:.75}
+.cmp{display:grid;grid-template-columns:1.5fr .8fr;gap:1.2rem;align-items:stretch}
+.brw{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.brw .bb{display:flex;align-items:center;gap:.9rem;padding:.7rem 1rem;border-bottom:1px solid var(--line)}
+.brw .dots{display:flex;gap:6px}.brw .dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.16)}
+.brw .url{flex:1;text-align:center;font:500 .8rem var(--mono);color:var(--dim);background:rgba(255,255,255,.05);border-radius:8px;padding:.38rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.brw .seg button{padding:.35rem .75rem;font-size:.78rem}
+.brw .scrn{position:relative;flex:1;min-height:0;aspect-ratio:16/10.4;background:#000;transition:all .5s var(--ease)}
+.brw.ph{align-items:stretch}
+.brw.ph .scrn{aspect-ratio:auto;flex:none;height:640px;width:min(360px,calc(100% - 2rem));margin:1.2rem auto;border-radius:34px;overflow:hidden;box-shadow:0 0 0 8px #1a1a1f,0 30px 60px rgba(0,0,0,.6)}
+.brw .hint{padding:.7rem 1rem;font-size:.8rem;color:var(--mute);border-top:1px solid var(--line)}
+.pside{padding:2rem 1.8rem;display:flex;flex-direction:column}
+.pside .lab{font:500 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ice2)}
+.pside h3{font-size:1.5rem;margin:.4rem 0 .5rem}
+.pside .dsc{color:var(--dim);margin:0 0 1.2rem;font-size:.96rem}
+.pside .ck li.new{color:var(--ink)}
+.pside .ck li.new::after{content:"nouveau";margin-left:auto;font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--violet3);padding-top:.25rem}
+.pside .ideal{font-size:.9rem;color:var(--dim);padding:1rem 1.1rem;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin:0 0 1rem}
+.pside .ideal b{color:var(--ink)}
+
+/* Smash Club · Essential (plus sobre) et Signature (immersif) */
+.ess .vis{height:200px}
+.ms.sig{background:#0d0604}
+.sig .sg-h{position:relative;height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 34px;background:radial-gradient(circle at 70% 30%,#ff4d1f88,transparent 60%),#1a0a05}
+.sig .sg-h img.ph{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;z-index:0;transform:translateY(calc(var(--sy,0) * .35px)) scale(1.04)}
+.sig .sg-h::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,6,4,.7),rgba(13,6,4,.05) 30%,rgba(13,6,4,.35) 55%,#0d0604)}
+.sig .sg-h>:not(.ph){position:relative;z-index:2}
+.sig .nv{position:absolute!important;top:0;left:0;right:0;z-index:3!important}
+.sig .tg{color:#ffd23f;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.sig .big{font-size:72px;line-height:.84;font-weight:900;letter-spacing:-.055em;margin:10px 0 16px;text-transform:uppercase;max-width:none}
+.sig .big span{display:block;color:transparent;-webkit-text-stroke:2px #ffd23f}
+.sig .sg-h p{margin:0 0 18px;font-size:14px;opacity:.85;max-width:420px}
+.sig .tk{overflow:hidden;white-space:nowrap;background:#ff4d1f;color:#140906;font-weight:900;font-size:13px;letter-spacing:.1em;padding:12px 0;text-transform:uppercase}
+.sig .tk div{display:inline-block;animation:tk 20s linear infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+.sig .bld{display:grid;gap:22px}
+.sig .stack{height:300px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:30px;border-radius:24px;background:radial-gradient(circle at 50% 75%,#ff4d1f40,transparent 60%),#1a0b06}
+.stack i{display:block;width:176px;margin-top:-3px;animation:drop .5s cubic-bezier(.2,.9,.25,1.25) both}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}}
+.stack .l-top{width:184px;height:62px;border-radius:92px 92px 16px 16px;background:radial-gradient(ellipse 3px 2px at 50% 50%,#fbe3b0 98%,transparent) 0 0/23px 15px,linear-gradient(#ffb347,#e08417)}
+.stack .l-salad{width:190px;height:13px;background:#5ac85a;clip-path:polygon(0 0,100% 0,96% 100%,86% 40%,76% 100%,64% 40%,52% 100%,40% 40%,28% 100%,16% 40%,4% 100%)}
+.stack .l-truffe{width:172px;height:8px;border-radius:8px;background:#3b2a1a}
+.stack .l-onion{width:174px;height:10px;border-radius:6px;background:repeating-linear-gradient(90deg,#c27a2c 0 12px,#8a4a12 12px 20px)}
+.stack .l-pickles{width:160px;height:9px;background:radial-gradient(circle,#7aa63a 0 5px,transparent 6px) 0 0/24px 9px}
+.stack .l-jalap{width:166px;height:9px;background:radial-gradient(circle,transparent 0 2px,#3f9a2e 3px 5px,transparent 6px) 0 0/22px 9px}
+.stack .l-bacon{width:186px;height:11px;border-radius:4px;background:repeating-linear-gradient(90deg,#b83224 0 14px,#f2b2a2 14px 20px);transform:skewX(-10deg)}
+.stack .l-cheese{width:186px;height:13px;background:#ffd23f;clip-path:polygon(0 0,100% 0,100% 40%,80% 100%,64% 45%,40% 100%,20% 45%,0 60%)}
+.stack .l-patty{width:178px;height:26px;border-radius:13px;background:linear-gradient(#6a3216,#3a1808)}
+.stack .l-bot{width:178px;height:28px;border-radius:6px 6px 24px 24px;background:linear-gradient(#e58a1f,#c26c10)}
+.sig .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sig .opt{display:flex;justify-content:space-between;gap:8px;padding:12px 13px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);cursor:pointer;color:inherit;font:inherit;font-size:13px;font-weight:700;text-align:left;transition:all .2s}
+.sig .opt small{opacity:.6;font-weight:600}
+.sig .opt.on{border-color:#ff4d1f;background:#ff4d1f22}
+.sig .pat{display:flex;gap:8px;margin-bottom:10px}
+.sig .pat .opt{flex:1;justify-content:center}
+.sig .tot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.sig .tot b{font-size:26px;font-weight:900;color:#ffd23f;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sig .trk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
+.sig .trk div{padding:14px 12px;border-radius:14px;background:rgba(255,255,255,.05);font-size:12px;font-weight:800;transition:all .4s}
+.sig .trk div small{display:block;font-weight:600;opacity:.6;margin-top:2px}
+.sig .trk div.on{background:#ff4d1f;color:#140906}
+.sig .lead2{font-size:13px;opacity:.7;margin:-6px 0 14px}
+@container (min-width:700px){
+  .sig .sg-h{height:700px;padding:0 64px 60px}
+  .sig .big{font-size:150px}.sig .sg-h p{font-size:18px}
+  .sig .bld{grid-template-columns:1fr 1fr;align-items:center;gap:48px}
+  .sig .stack{height:380px}
+  .sig .tk{font-size:16px;padding:16px 0}
+}
+
 @media (max-width:1000px){
   .hero{grid-template-columns:1fr;padding-top:7rem}
   .stage{height:620px}
@@ -300,6 +458,8 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
   .plan.hot{order:-1;margin-top:.6rem}
   .proof{grid-template-columns:1fr 1fr}
   .contact{grid-template-columns:1fr}
+  .ben{grid-template-columns:1fr 1fr}
+  .calc,.cmp{grid-template-columns:1fr}
 }
 @media (max-width:720px){
   .nav ul,.nav .btn{display:none}
@@ -309,6 +469,12 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
   header.open .nav ul a{display:block;padding:.85rem 0;color:var(--ink)}
   .stage{height:560px}
   .demos{grid-template-columns:1fr}
+  .ben,.vs{grid-template-columns:1fr}
+  .ptabs button{padding:.55rem .85rem;font-size:.86rem}
+  .calc{padding:1.5rem;gap:1.6rem}
+  .ba{aspect-ratio:3/4}
+  .brw .bb{flex-wrap:wrap}.brw .url{order:3;flex-basis:100%}
+  .brw.ph .scrn{height:560px}
   .row2{grid-template-columns:1fr}
   .devs{padding:1.2rem 1rem 1.4rem;min-height:0}
   .laptop{width:100%}
@@ -329,8 +495,9 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
       <span>DAWN</span><i>.</i>
     </a>
     <ul id="menu">
-      <li><a href="#comment">Comment ça marche</a></li>
+      <li><a href="#pourquoi">Pourquoi un site</a></li>
       <li><a href="#demos">Démos</a></li>
+      <li><a href="#formules">Formules</a></li>
       <li><a href="#tarifs">Tarifs</a></li>
       <li><a href="#faq">Questions</a></li>
     </ul>
@@ -369,9 +536,56 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
     </div>
   </section>
 
+  <section class="blk" id="pourquoi">
+    <div class="wrap">
+      <p class="kick rv"><b>01</b>Pourquoi un site</p>
+      <h2 class="rv">Un site, c'est un employé qui ne dort jamais.</h2>
+      <p class="sub rv">Il accueille, renseigne et vend pendant que vous faites votre métier. Voici ce qu'il change, concrètement, pour un commerce.</p>
+      <div class="ben"><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></div><h3>On vous trouve quand on vous cherche</h3><p>Avant de se déplacer, vos clients cherchent sur leur téléphone. Un site bien construit vous place sur Google, avec votre adresse, vos horaires et vos avis.</p><p class="eg">« burger La Ciotat », « barber près de moi » : c'est là que tout se joue.</p></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><h3>Ouvert 24 h/24, même quand vous êtes fermé</h3><p>Votre site prend les commandes, les rendez-vous et les demandes de devis pendant que vous dormez, que vous coupez ou que vous êtes sous une voiture.</p><p class="eg">Un client réserve sa coupe à 23 h. Vous le découvrez le matin.</p></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/><path d="M16 3l5 5M21 3l-5 5"/></svg></div><h3>Moins d'appels, plus de temps</h3><p>Horaires, prix, menu, adresse : le site répond aux questions que l'on vous pose cent fois par semaine. Vous gardez votre temps pour votre métier.</p><p class="eg">Fini le téléphone qui sonne en plein rush pour demander l'heure de fermeture.</p></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.1 4.2-4.3"/></svg></div><h3>La confiance avant la première visite</h3><p>Un client ne vous connaît pas encore. Un site moderne et soigné lui montre que vous êtes sérieux. Un site daté, ou pas de site du tout, l'envoie chez le voisin.</p><p class="eg">Votre site, c'est votre vitrine sur le téléphone de vos clients.</p></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><h3>Chez vous, pas chez une plateforme</h3><p>Sur les plateformes, vos clients voient d'abord vos concurrents. Sur votre site, ils ne voient que vous, sans algorithme ni commission reversée à un intermédiaire.</p><p class="eg">Vos clients, vos règles, votre image.</p></article><article class="gl rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 4 4 7-8"/><path d="M15 9h5v5"/></svg></div><h3>Un investissement qui travaille tous les jours</h3><p>Le site est payé une fois. Ensuite, il présente votre commerce chaque jour à de nouveaux clients, sans salaire ni congés.</p><p class="eg">Faites le calcul ci-dessous avec vos propres chiffres.</p></article></div>
+      <div class="gl calc rv" id="calc">
+        <div>
+          <span class="lab">Simulateur</span>
+          <h3>Combien peut vous rapporter votre site ?</h3>
+          <p class="intro">Entrez vos propres chiffres. Le calcul se fait sous vos yeux.</p>
+          <label class="fld"><span class="row">Panier moyen d'un client<output id="oB"></output></span><input type="range" id="cB" min="5" max="150" step="1" value="15"></label>
+          <label class="fld"><span class="row">Nouveaux clients par mois grâce au site<output id="oN"></output></span><input type="range" id="cN" min="1" max="60" step="1" value="8"></label>
+          <label class="fld"><span class="row">Passages par client et par mois<output id="oV"></output></span><input type="range" id="cV" min="1" max="8" step="1" value="2"></label>
+          <label class="fld"><span class="row">Votre marge<output id="oM"></output></span><input type="range" id="cM" min="10" max="80" step="5" value="30"></label>
+          <div class="fld" style="margin:0">Formule choisie<div class="seg" id="cP" role="group" aria-label="Formule"><button data-v="500">Essential</button><button data-v="990" class="on">Business</button><button data-v="1990">Signature</button></div></div>
+        </div>
+        <div class="res" aria-live="polite">
+          <div><small>Chiffre d'affaires en plus, par mois</small><div class="big" id="rCA">…</div></div>
+          <div><small>Soit, sur une année</small><div class="md" id="rY">…</div></div>
+          <div class="pay"><small>Votre site est rentabilisé en</small><div class="big" id="rP">…</div><small id="rPx" style="margin-top:.4rem"></small></div>
+        </div>
+      </div>
+      <p class="fine rv">Simulation indicative, calculée uniquement à partir des chiffres que vous entrez. Ce n'est pas une promesse de résultat : tout dépend de votre activité, de votre emplacement et de la façon dont vous faites connaître votre site.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="avant-apres">
+    <div class="wrap">
+      <p class="kick rv"><b>02</b>Avant / après</p>
+      <h2 class="rv">Faites glisser. Voyez la différence.</h2>
+      <p class="sub rv">À gauche, le site que beaucoup de commerces ont encore. À droite, ce qu'on en fait. Même nom, même menu, une tout autre impression.</p>
+      <div class="ba rv" id="ba">
+        <div class="vp aft" id="baA"></div>
+        <div class="vp bef" id="baB"></div>
+        <span class="lbl a">Avant</span><span class="lbl b">Après · DAWN</span>
+        <div class="line"><div class="knob"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L1 7l5 5M16 2l5 5-5 5"/></svg></div></div>
+        <input type="range" id="baR" min="0" max="100" value="50" aria-label="Comparer l'ancien site et le nouveau">
+      </div>
+      <div class="vs">
+        <article class="gl no rv"><h3><span>Avant</span>Ce que voit le client</h3><ul><li>Illisible sur téléphone, il faut zoomer</li><li>Menu en PDF à télécharger</li><li>Commande uniquement par téléphone</li><li>Horaires introuvables (« voir Facebook »)</li><li>Daté, lent, peu rassurant</li></ul></article>
+        <article class="gl yes rv"><h3><span>Après</span>Ce que voit le client</h3><ul><li>Parfait sur téléphone, sans zoomer</li><li>Menu clair, avec les prix</li><li>Commande en ligne, à toute heure</li><li>Horaires, adresse et itinéraire en un geste</li><li>Moderne, rapide, digne de confiance</li></ul></article>
+      </div>
+      <p class="fine rv">Pas de site du tout ? Vos clients tombent directement sur ceux de vos concurrents.</p>
+    </div>
+  </section>
+
   <section class="blk" id="comment">
     <div class="wrap">
-      <p class="kick rv"><b>01</b>Comment ça marche</p>
+      <p class="kick rv"><b>03</b>Comment ça marche</p>
       <h2 class="rv">Simple comme un, deux, trois.</h2>
       <p class="sub rv">Pas besoin de connaître quoi que ce soit à l'informatique. Vous gérez votre entreprise, on gère votre site.</p>
       <div class="steps">
@@ -384,7 +598,7 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
 
   <section class="blk" id="imaginer">
     <div class="wrap">
-      <p class="kick rv"><b>02</b>Imaginez votre site</p>
+      <p class="kick rv"><b>04</b>Imaginez votre site</p>
       <h2 class="rv">Choisissez votre activité. Voyez le résultat.</h2>
       <p class="sub rv">Chaque site est pensé pour ce que vos clients viennent chercher. Touchez, faites défiler, essayez : tout fonctionne.</p>
       <div class="tabs rv" id="cfgTabs" role="tablist" aria-label="Activité"></div>
@@ -400,7 +614,7 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
 
   <section class="blk" id="demos">
     <div class="wrap">
-      <p class="kick rv"><b>03</b>Nos démos</p>
+      <p class="kick rv"><b>05</b>Nos démos</p>
       <h2 class="rv">Des sites complets, à tester tout de suite.</h2>
       <p class="sub rv">Ouvrez une démo, passez de l'ordinateur au téléphone, réservez un créneau, remplissez un panier. Imaginez la même chose avec votre nom dessus.</p>
       <div class="demos" id="demoGrid"></div>
@@ -408,9 +622,31 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
     </div>
   </section>
 
+  <section class="blk" id="formules">
+    <div class="wrap">
+      <p class="kick rv"><b>06</b>Les formules en vrai</p>
+      <h2 class="rv">Le même snack. Trois formules.</h2>
+      <p class="sub rv">Pour comprendre ce que vous payez, voici Smash Club en Essential, en Business et en Signature. Changez de formule et testez chaque version.</p>
+      <div class="tabs ptabs rv" id="pTabs" role="tablist" aria-label="Formule">
+        <button data-p="e" role="tab">Essential <small>500 €</small></button>
+        <button data-p="b" role="tab" class="on">Business <small>990 €</small></button>
+        <button data-p="s" role="tab">Signature <small>1 990 €</small></button>
+      </div>
+      <div class="cmp">
+        <div class="gl brw rv" id="brw">
+          <div class="bb"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="pUrl">smashclub.fr</span><div class="seg" id="pSeg"><button class="on" data-d="pc">Ordinateur</button><button data-d="ph">Téléphone</button></div></div>
+          <div class="scrn"><div class="vp scroll" id="pVp"></div></div>
+          <p class="hint" id="pHint">Faites défiler et cliquez : le site fonctionne.</p>
+        </div>
+        <aside class="gl pside rv" id="pSide" aria-live="polite"></aside>
+      </div>
+      <p class="fine rv">Démo conceptuelle, entreprise fictive. La commande et le paiement en ligne s'appuient sur un outil spécialisé (caisse, plateforme de paiement) : son coût éventuel est indiqué clairement dans le devis.</p>
+    </div>
+  </section>
+
   <section class="blk" id="tarifs">
     <div class="wrap">
-      <p class="kick rv"><b>04</b>Tarifs</p>
+      <p class="kick rv"><b>07</b>Tarifs</p>
       <h2 class="rv">Trois formules. Zéro surprise.</h2>
       <p class="sub rv">Le prix est affiché avant de commencer. Le devis le confirme selon votre projet, et rien ne s'ajoute sans votre accord.</p>
       <div class="plans">
@@ -425,7 +661,7 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
 
   <section class="blk" id="preuve">
     <div class="wrap">
-      <p class="kick rv"><b>05</b>La preuve</p>
+      <p class="kick rv"><b>08</b>La preuve</p>
       <h2 class="rv">Ce site est notre meilleure démo.</h2>
       <p class="sub rv">Ces deux premiers chiffres sont mesurés en direct, sur votre appareil, pendant que vous lisez cette page.</p>
       <div class="proof">
@@ -439,7 +675,7 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
 
   <section class="blk" id="faq">
     <div class="wrap">
-      <p class="kick rv" style="text-align:center"><b>06</b>Questions</p>
+      <p class="kick rv" style="text-align:center"><b>09</b>Questions</p>
       <h2 class="rv" style="margin:0 auto 3rem;text-align:center">Vous vous demandez sûrement…</h2>
       <div class="faq">
         <details class="gl rv"><summary>Je n'y connais rien en informatique. C'est un problème ?</summary><p>Pas du tout, c'est justement notre travail. Vous nous parlez de votre activité avec vos mots, on s'occupe de toute la technique.</p></details>
@@ -454,7 +690,7 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
   <section class="blk" id="contact">
     <div class="wrap contact">
       <div>
-        <p class="kick rv"><b>07</b>Contact</p>
+        <p class="kick rv"><b>10</b>Contact</p>
         <h2 class="rv">Construisons votre prochain site.</h2>
         <p class="sub rv" style="margin-bottom:0">Dites-nous en quelques mots ce que vous faites. Vous recevez une réponse et un devis sous 24 h ouvrées.</p>
         <div class="direct rv"><span>E-mail : <a href="mailto:studiodawn.design@proton.me">studiodawn.design@proton.me</a></span><span>Basés à La Ciotat, nous travaillons partout en France.</span></div>
@@ -495,13 +731,14 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
 <template id="t-snack"><div class="ms snack">
   <div class="nv"><span class="lg">SMASH&nbsp;CLUB</span><span class="lk"><span>Menu</span><span>Infos</span><span>Contact</span></span><button class="chip">Panier · <span data-n>0</span></button></div>
   <div class="hr"><div><span class="tg">Ouvert · jusqu'à 23 h</span><h1>Le smash burger qui fait <em>parler la ville.</em></h1><p>Commandez en ligne, récupérez en 15 minutes. Viande fraîche, pain brioché, frites maison.</p><button class="bt b1" data-add>Commander en click &amp; collect</button><button class="bt b2">Voir le menu</button></div>
-    <div class="vis"><div class="bgr"><i class="t"></i><i class="s"></i><i class="c"></i><i class="p"></i><i class="b"></i></div></div></div>
+    <div class="vis"><div class="bgr"><i class="t"></i><i class="s"></i><i class="c"></i><i class="p"></i><i class="b"></i></div><img class="ph" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=900&q=70" alt="Smash burger au cheddar" loading="lazy" decoding="async"></div></div>
   <div class="sc"><h2>Le menu</h2><div class="grid">
     <div class="it"><div><b>Classic Smash</b><small>Double steak, cheddar, oignons</small></div><span class="pr">9,90 €</span><button class="add" data-add aria-label="Ajouter au panier">+</button></div>
     <div class="it"><div><b>Truffle Smash</b><small>Crème de truffe, emmental</small></div><span class="pr">12,50 €</span><button class="add" data-add aria-label="Ajouter au panier">+</button></div>
     <div class="it"><div><b>Chicken Crispy</b><small>Poulet pané, sauce maison</small></div><span class="pr">10,90 €</span><button class="add" data-add aria-label="Ajouter au panier">+</button></div>
     <div class="it"><div><b>Frites maison</b><small>Sel de Guérande</small></div><span class="pr">3,90 €</span><button class="add" data-add aria-label="Ajouter au panier">+</button></div>
   </div></div>
+  <div class="sc"><h2>En images</h2><div class="gal"><figure><img class="" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1000&q=70" alt="Burger et frites maison" loading="lazy" decoding="async"><figcaption>Frites maison</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1766589221384-020850a0a772?auto=format&fit=crop&w=700&q=70" alt="Burgers servis sur table en bois" loading="lazy" decoding="async"><figcaption>Sur place</figcaption></figure><div class="tile"><b>15 min</b>Commandé en ligne, prêt au comptoir</div></div></div>
   <div class="sc"><div class="info"><div><b>Horaires</b>Tous les jours, 11 h 30 – 23 h</div><div><b>Adresse</b>12 rue du Port, 13600</div><div><b>Retrait</b>Prêt en 15 minutes</div></div></div>
   <div class="ftr">© Smash Club · Démo DAWN Studio</div>
 </div></template>
@@ -509,7 +746,7 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
 <template id="t-barber"><div class="ms barber">
   <div class="nv"><span class="lg">Maison Fade</span><span class="lk"><span>Prestations</span><span>Réserver</span><span>Le salon</span></span><button class="chip">Réserver</button></div>
   <div class="hr"><div><span class="tg">Barbier · coupes &amp; barbes</span><h1>La coupe parfaite, <em>réservée en 30 secondes.</em></h1><p>Dégradés, tailles de barbe, soins. Choisissez votre créneau, on s'occupe du reste.</p><button class="bt b1">Prendre rendez-vous</button><button class="bt b2">Nos prestations</button></div>
-    <div class="vis"><div class="pole"></div></div></div>
+    <div class="vis"><div class="pole"></div><img class="ph" src="https://images.unsplash.com/photo-1634480257305-7f4ca3582e6a?auto=format&fit=crop&w=900&q=70" alt="Barbier en train de couper les cheveux d'un client" loading="lazy" decoding="async"></div></div>
   <div class="sc two"><div><h2>Prestations</h2><div class="grid" style="grid-template-columns:1fr">
     <div class="it"><div><b>Coupe homme</b><small>30 min</small></div><span class="pr">20 €</span></div>
     <div class="it"><div><b>Dégradé américain</b><small>40 min</small></div><span class="pr">25 €</span></div>
@@ -518,6 +755,7 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
   <div><h2>Votre créneau</h2><div class="slots" data-group style="margin-bottom:12px"><button class="slot on" data-slot>Aujourd'hui</button><button class="slot" data-slot>Demain</button><button class="slot" data-slot>Samedi</button></div>
     <div class="slots" data-group><button class="slot" data-slot>10:00</button><button class="slot" data-slot>11:30</button><button class="slot on" data-slot>14:00</button><button class="slot" data-slot>15:30</button><button class="slot" data-slot>17:00</button><button class="slot" data-slot>18:30</button></div>
     <button class="bt b1" style="margin-top:16px" data-confirm="Rendez-vous réservé ✓ (démo)">Confirmer le rendez-vous</button><div class="ok" data-ok></div></div></div>
+  <div class="sc"><h2>En images</h2><div class="gal"><figure><img class="" src="https://images.unsplash.com/photo-1702865272115-5afdbae975af?auto=format&fit=crop&w=1000&q=70" alt="Fauteuil de barbier face au miroir" loading="lazy" decoding="async"><figcaption>Le fauteuil</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1675599193990-33d71150902b?auto=format&fit=crop&w=700&q=70" alt="Salon de barbier, mur de briques" loading="lazy" decoding="async"><figcaption>Le salon</figcaption></figure><div class="tile"><b>30 s</b>pour réserver, sans appeler</div></div></div>
   <div class="sc"><div class="info"><div><b>Horaires</b>Mar – Sam, 9 h – 19 h</div><div><b>Adresse</b>4 avenue des Pins, 13600</div><div><b>Paiement</b>Carte, espèces</div></div></div>
   <div class="ftr">© Maison Fade · Démo DAWN Studio</div>
 </div></template>
@@ -525,7 +763,7 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
 <template id="t-garage"><div class="ms garage">
   <div class="nv"><span class="lg">DELTA&nbsp;AUTO</span><span class="lk"><span>Services</span><span>Devis</span><span>Contact</span></span><button class="chip">Appeler</button></div>
   <div class="hr"><div><span class="tg">Garage toutes marques</span><h1>Votre voiture entre de <em>bonnes mains.</em></h1><p>Entretien, réparation, diagnostic. Demandez votre devis en ligne, réponse le jour même.</p><button class="bt b1">Demander un devis</button><button class="bt b2">Nos services</button></div>
-    <div class="vis"><div class="gauge"></div><div class="gtx">24 h<small>RÉPONSE DEVIS</small></div></div></div>
+    <div class="vis"><div class="gauge"></div><div class="gtx">24 h<small>RÉPONSE DEVIS</small></div><img class="ph" src="https://images.unsplash.com/photo-1771340012319-0b4fca008b54?auto=format&fit=crop&w=900&q=70" alt="Mécanicien au travail sur un moteur" loading="lazy" decoding="async"></div></div>
   <div class="sc two"><div><h2>Quel service ?</h2><div class="grid" data-group style="grid-template-columns:1fr 1fr">
     <div class="it on" data-slot><div><b>Révision</b><small>dès 129 €</small></div></div>
     <div class="it" data-slot><div><b>Freins</b><small>dès 89 €</small></div></div>
@@ -535,6 +773,7 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
     <div class="it" data-slot><div><b>Distribution</b><small>sur devis</small></div></div></div></div>
   <div><h2>Votre véhicule</h2><input class="pl" placeholder="AB-123-CD" aria-label="Plaque d'immatriculation" maxlength="9"><input placeholder="Votre téléphone" aria-label="Téléphone">
     <button class="bt b1" data-confirm="Demande envoyée ✓ (démo)">Recevoir mon devis</button><div class="ok" data-ok></div></div></div>
+  <div class="sc"><h2>En images</h2><div class="gal"><figure><img class="" src="https://images.unsplash.com/photo-1727893119356-1702fe921cf9?auto=format&fit=crop&w=1000&q=70" alt="Mécaniciens dans l'atelier" loading="lazy" decoding="async"><figcaption>L'atelier</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1771340012319-0b4fca008b54?auto=format&fit=crop&w=700&q=70" alt="Moteur en cours de réparation" loading="lazy" decoding="async"><figcaption>Diagnostic</figcaption></figure><div class="tile"><b>24 h</b>pour recevoir votre devis</div></div></div>
   <div class="sc"><div class="info"><div><b>Horaires</b>Lun – Ven, 8 h – 18 h</div><div><b>Adresse</b>ZA des Écluses, 13600</div><div><b>Véhicule de prêt</b>Sur réservation</div></div></div>
   <div class="ftr">© Delta Auto · Démo DAWN Studio</div>
 </div></template>
@@ -542,15 +781,67 @@ footer nav{display:flex;gap:1.4rem}footer a:hover{color:var(--ink)}
 <template id="t-coffee"><div class="ms coffee">
   <div class="nv"><span class="lg">Grain de Ciel</span><span class="lk"><span>Carte</span><span>Fidélité</span><span>Nous trouver</span></span><button class="chip">Commande · <span data-n>0</span></button></div>
   <div class="hr"><div><span class="tg">Café de spécialité</span><h1>Torréfié lentement, <em>servi avec le sourire.</em></h1><p>Espresso, filtre, pâtisseries maison. À emporter ou en terrasse face à la mer.</p><button class="bt b1" data-add>Commander à emporter</button><button class="bt b2">Voir la carte</button></div>
-    <div class="vis"><div class="cup"><div class="steam"><i></i><i></i><i></i></div></div></div></div>
+    <div class="vis"><div class="cup"><div class="steam"><i></i><i></i><i></i></div></div><img class="ph" src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=900&q=70" alt="Latte avec dessin dans la mousse" loading="lazy" decoding="async"></div></div>
   <div class="sc two"><div><h2>La carte</h2><div class="grid" style="grid-template-columns:1fr">
     <div class="it"><div><b>Flat white</b><small>Lait entier ou avoine</small></div><span class="pr">4,20 €</span><button class="add" data-add aria-label="Ajouter à la commande">+</button></div>
     <div class="it"><div><b>Espresso tonic</b><small>Agrumes, glace</small></div><span class="pr">4,80 €</span><button class="add" data-add aria-label="Ajouter à la commande">+</button></div>
     <div class="it"><div><b>Cookie noisette</b><small>Fait maison chaque matin</small></div><span class="pr">3,00 €</span><button class="add" data-add aria-label="Ajouter à la commande">+</button></div></div></div>
   <div><h2>Carte fidélité</h2><p style="font-size:13px;opacity:.75;margin:0">Touchez pour tamponner. Le 10e café est offert.</p><div class="stamps" data-stamps></div><div class="ok" data-ok></div></div></div>
+  <div class="sc"><h2>En images</h2><div class="gal"><figure><img class="" src="https://images.unsplash.com/photo-1710880694325-eb78a76ca2c7?auto=format&fit=crop&w=1000&q=70" alt="Tasse de café tenue à la main" loading="lazy" decoding="async"><figcaption>À emporter</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=700&q=70" alt="Latte art" loading="lazy" decoding="async"><figcaption>Latte art</figcaption></figure><div class="tile"><b>10e</b>café offert avec la carte fidélité</div></div></div>
   <div class="sc"><div class="info"><div><b>Horaires</b>Tous les jours, 7 h 30 – 18 h</div><div><b>Adresse</b>2 quai du Port, 13600</div><div><b>Wi-Fi</b>Gratuit, prises partout</div></div></div>
   <div class="ftr">© Grain de Ciel · Démo DAWN Studio</div>
 </div></template>
+
+<template id="t-snack-e"><div class="ms snack ess">
+  <div class="nv"><span class="lg">SMASH&nbsp;CLUB</span><button class="chip">Appeler</button></div>
+  <div class="hr"><div><span class="tg">Smash burgers · La Ciotat</span><h1>Le smash burger qui fait <em>parler la ville.</em></h1><p>Viande fraîche, pain brioché, frites maison. Sur place ou à emporter.</p><button class="bt b1">Appeler pour commander</button><button class="bt b2">Itinéraire</button></div>
+    <div class="vis"><div class="bgr"><i class="t"></i><i class="s"></i><i class="c"></i><i class="p"></i><i class="b"></i></div><img class="ph" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=900&q=70" alt="Smash burger au cheddar" loading="lazy" decoding="async"></div></div>
+  <div class="sc"><h2>Le menu</h2><div class="grid"><div class="it"><div><b>Classic Smash</b><small>Double steak, cheddar, oignons</small></div><span class="pr">9,90 €</span></div><div class="it"><div><b>Truffle Smash</b><small>Crème de truffe, emmental</small></div><span class="pr">12,50 €</span></div><div class="it"><div><b>Chicken Crispy</b><small>Poulet pané, sauce maison</small></div><span class="pr">10,90 €</span></div><div class="it"><div><b>Frites maison</b><small>Sel de Guérande</small></div><span class="pr">3,90 €</span></div></div></div>
+  <div class="sc"><div class="info"><div><b>Horaires</b>Tous les jours, 11 h 30 – 23 h</div><div><b>Adresse</b>12 rue du Port, 13600</div><div><b>Téléphone</b>04 42 00 00 00</div></div></div>
+  <div class="ftr">© Smash Club · Démo DAWN Studio</div>
+</div></template>
+
+<template id="t-snack-s"><div class="ms snack sig">
+  <div class="sg-h"><img class="ph" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=1600&q=70" alt="Smash burger au cheddar en gros plan" loading="lazy" decoding="async">
+    <div class="nv"><span class="lg">SMASH&nbsp;CLUB</span><span class="lk"><span>Compose</span><span>Suivi</span><span>Fidélité</span></span><button class="chip">Panier · <span data-n>0</span></button></div>
+    <span class="tg">La Ciotat · depuis 2021</span>
+    <h1 class="big">Smash.<span>Club.</span></h1>
+    <p>Écrasé à la plancha, servi en 15 minutes. Compose ton burger, suis ta commande en direct.</p>
+    <div><button class="bt b1" data-add>Commander maintenant</button><button class="bt b2" data-goto=".bld">Compose ton burger ↓</button></div>
+  </div>
+  <div class="tk"><div>Viande fraîche · Pain brioché · Frites maison · Prêt en 15 min · Viande fraîche · Pain brioché · Frites maison · Prêt en 15 min · Viande fraîche · Pain brioché · Frites maison · Prêt en 15 min · Viande fraîche · Pain brioché · Frites maison · Prêt en 15 min · </div></div>
+  <div class="sc"><div class="bld">
+    <div class="stack" data-build aria-hidden="true"></div>
+    <div><h2>Compose ton burger</h2><p class="lead2">Touche les ingrédients, le burger se construit sous tes yeux.</p>
+      <div class="pat"><button class="opt on" data-patty="1">1 steak</button><button class="opt" data-patty="2">2 steaks</button><button class="opt" data-patty="3">3 steaks</button></div>
+      <div class="opts"><button class="opt on" data-ing="cheese">Cheddar<small>+1 €</small></button><button class="opt" data-ing="bacon">Bacon<small>+1,50 €</small></button><button class="opt on" data-ing="onion">Oignons confits<small>+0,80 €</small></button><button class="opt" data-ing="pickles">Pickles<small>+0,50 €</small></button><button class="opt" data-ing="truffe">Sauce truffe<small>+1,50 €</small></button><button class="opt" data-ing="jalap">Jalapeños<small>+0,50 €</small></button></div>
+      <div class="tot"><b data-tot>9,70 €</b><button class="bt b1" data-add style="margin:0">Ajouter au panier</button></div>
+    </div></div></div>
+  <div class="sc"><h2>Ta commande, en direct</h2><p class="lead2">Fini de demander au comptoir si c'est prêt.</p>
+    <div class="trk"><div>Reçue<small>On s'y met</small></div><div>En cuisson<small>À la plancha</small></div><div>Prête<small>Viens la chercher</small></div></div>
+    <button class="bt b1" data-track>Simuler une commande</button><div class="ok" data-ok style="color:#ffd23f"></div></div>
+  <div class="sc"><h2>En images</h2><div class="gal"><figure><img class="" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1000&q=70" alt="Burger et frites maison" loading="lazy" decoding="async"><figcaption>Frites maison</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1766589221384-020850a0a772?auto=format&fit=crop&w=700&q=70" alt="Burgers servis sur table en bois" loading="lazy" decoding="async"><figcaption>Sur place</figcaption></figure><div class="tile"><b>10e</b>burger offert, fidélité intégrée</div></div></div>
+  <div class="sc"><div class="info"><div><b>Horaires</b>Tous les jours, 11 h 30 – 23 h</div><div><b>Adresse</b>12 rue du Port, 13600</div><div><b>Retrait</b>Prêt en 15 minutes</div></div></div>
+  <div class="ftr">© Smash Club · Démo DAWN Studio</div>
+</div></template>
+
+<template id="t-old"><div class="oldw"><div class="old">
+  <div class="o-hd">Smash Club<small>Bienvenue sur le site officiel de notre restaurant !!!</small></div>
+  <div class="o-mq"><span>*** NOUVEAU : MENU ÉTUDIANT LE MERCREDI *** APPELEZ POUR COMMANDER *** SITE EN CONSTRUCTION ***</span></div>
+  <div class="o-row">
+    <div class="o-nav"><a>Accueil</a><a class="vis2">Notre histoire</a><a>Menu (PDF)</a><a>Photos</a><a>Livre d'or</a><a>Contact</a><br><span class="o-cnt">Visiteurs : 004217</span></div>
+    <div class="o-main">
+      <h1>Bienvenue chez Smash Club</h1>
+      <div class="o-img">photo_burger_final2.jpg<br>(image introuvable)</div>
+      <p>Bienvenue sur notre site internet ! Smash Club est un restaurant de burgers situé à La Ciotat. Nous vous accueillons dans une ambiance conviviale.</p>
+      <p>Pour <span class="o-red">COMMANDER</span>, merci de nous appeler au 04 42 00 00 00 aux heures d'ouverture.</p>
+      <p>Notre menu est disponible en téléchargement : <span class="o-btn">Télécharger le menu (PDF, 6 Mo)</span></p>
+      <table><tr><td>Horaires</td><td>Voir notre page Facebook</td></tr><tr><td>Adresse</td><td>12 rue du Port</td></tr></table>
+      <p><i>Paiement par chèque accepté à partir de 15 €.</i></p>
+    </div>
+  </div>
+  <div class="o-ft">Site optimisé pour Internet Explorer · résolution 1024 × 768<br>Dernière mise à jour : mars 2014</div>
+</div></div></template>
 
 <script>
 (()=>{
@@ -569,8 +860,16 @@ function mount(vp,key,w){
   const n=$('#t-'+key).content.firstElementChild.cloneNode(true);
   vp.replaceChildren(n);
   const st=n.querySelector('[data-stamps]');if(st){for(let i=0;i<10;i++){const b=document.createElement('button');b.textContent=i===9?'★':'';b.setAttribute('aria-label','Tampon '+(i+1));if(i<3)b.className='on';st.appendChild(b)}}
-  fit(vp,n,w);return n;
+  build(n);fit(vp,n,w);return n;
 }
+function build(ms){const b=ms.querySelector('[data-build]');if(!b)return;
+  const p=+((ms.querySelector('[data-patty].on')||{dataset:{patty:1}}).dataset.patty),on=[...ms.querySelectorAll('[data-ing].on')].map(x=>x.dataset.ing),h=k=>on.includes(k);
+  const L=['top'];if(h('truffe'))L.push('truffe');L.push('salad');if(h('onion'))L.push('onion');if(h('pickles'))L.push('pickles');if(h('jalap'))L.push('jalap');if(h('bacon'))L.push('bacon');for(let i=0;i<p;i++){if(h('cheese'))L.push('cheese');L.push('patty')}L.push('bot');
+  b.innerHTML=L.map((c,i)=>'<i class="l-'+c+'" style="animation-delay:'+(L.length-1-i)*45+'ms"></i>').join('');
+  const P={cheese:1,bacon:1.5,onion:.8,pickles:.5,truffe:1.5,jalap:.5},pr=7.9+(p-1)*2.5+on.reduce((s,k)=>s+(P[k]||0),0);
+  ms.querySelector('[data-tot]').textContent=pr.toFixed(2).replace('.',',')+' €'}
+/* si une photo ne charge pas, on la retire : l'illustration en dessous prend le relais */
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.ms'))t.remove()},true);
 function fit(vp,n,w){const cw=vp.clientWidth||w;if(!w||cw>=w){n.style.width='100%';n.style.zoom='';n.style.minHeight=vp.clientHeight+'px';return}
   const z=cw/w;n.style.width=w+'px';n.style.zoom=z;n.style.minHeight=(vp.clientHeight/z)+'px'}
 
@@ -579,6 +878,9 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-add]')){const c=ms.querySelector('[data-n]');if(c){c.textContent=+c.textContent+1;c.closest('.chip').animate([{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:300})}}
   const s=e.target.closest('[data-slot]');if(s){const g=s.closest('[data-group]');g&&g.querySelectorAll('[data-slot]').forEach(x=>x.classList.toggle('on',x===s))}
   const c=e.target.closest('[data-confirm]');if(c){const o=ms.querySelector('[data-ok]');if(o)o.textContent=c.dataset.confirm}
+  const ig=e.target.closest('[data-ing]:not([disabled]),[data-patty]');if(ig){if(ig.dataset.patty)ms.querySelectorAll('[data-patty]').forEach(x=>x.classList.toggle('on',x===ig));else ig.classList.toggle('on');build(ms)}
+  const gt=e.target.closest('[data-goto]');if(gt){const t=ms.querySelector(gt.dataset.goto),v=ms.parentElement;if(t&&v)v.scrollTo({top:t.getBoundingClientRect().top-v.getBoundingClientRect().top+v.scrollTop-20,behavior:RM?'auto':'smooth'})}
+  const tr=e.target.closest('[data-track]');if(tr){const st=ms.querySelectorAll('.trk div'),o=ms.querySelector('[data-ok]');st.forEach(x=>x.classList.remove('on'));o.textContent='';st.forEach((x,i)=>setTimeout(()=>{x.classList.add('on');if(i===2)o.textContent='Commande prête ! (démo)'},400+i*1300))}
   const t=e.target.closest('[data-stamps] button');if(t){t.classList.toggle('on');const on=ms.querySelectorAll('[data-stamps] .on').length,o=ms.querySelector('[data-ok]');if(o)o.textContent=on>=10?'Café offert ! (démo)':(10-on)+' tampon(s) avant le café offert'}
 });
 
@@ -631,6 +933,52 @@ document.addEventListener('click',e=>{if(e.target.closest('.ms'))return;const o=
   const w=e.target.closest('[data-want]');if(w)want(w.dataset.want)});
 function want(k){$('#fa').value=D[k].k;$('#fp').value=D[k].plan;const t=$('#f textarea');if(!t.value)t.value='J\'aimerais un site comme la démo '+D[k].n+' pour mon entreprise.'}
 
+/* simulateur de rentabilité */
+const eur=v=>Math.round(v).toLocaleString('fr-FR')+' €';
+let cPrice=990;
+function calc(){const B=+$('#cB').value,N=+$('#cN').value,V=+$('#cV').value,M=+$('#cM').value;
+  $('#oB').textContent=eur(B);$('#oN').textContent=N;$('#oV').textContent=V+' fois';$('#oM').textContent=M+' %';
+  const ca=B*N*V,mg=ca*M/100;$('#rCA').textContent='+'+eur(ca);$('#rY').textContent='+'+eur(ca*12)+' par an';
+  const mo=cPrice/mg;$('#rP').textContent=mo<1?'moins d\'1 mois':mo>36?'plus de 3 ans':(mo<10?mo.toFixed(1).replace('.0','').replace('.',','):Math.round(mo))+' mois';
+  $('#rPx').textContent='Formule à '+eur(cPrice)+', remboursée par votre marge ('+eur(mg)+' par mois).'}
+['#cB','#cN','#cV','#cM'].forEach(id=>$(id).addEventListener('input',calc));
+$('#cP').onclick=e=>{const b=e.target.closest('button');if(!b)return;cPrice=+b.dataset.v;$$('#cP button').forEach(x=>x.classList.toggle('on',x===b));calc()};
+calc();
+
+/* avant / après */
+const ba=$('#ba'),baR=$('#baR');
+function baMount(){const w=ba.clientWidth<600?390:1280;mount($('#baA'),'snack',w).inert=true;mount($('#baB'),'old',980).inert=true}
+function baSet(v){v=Math.max(0,Math.min(100,v));ba.style.setProperty('--p',v+'%');baR.value=v}
+let baDrag=false;
+ba.addEventListener('pointerdown',e=>{baDrag=true;ba.setPointerCapture(e.pointerId);baMove(e)});
+ba.addEventListener('pointermove',e=>{if(baDrag)baMove(e)});
+['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>baDrag=false));
+function baMove(e){const r=ba.getBoundingClientRect();baSet((e.clientX-r.left)/r.width*100)}
+baR.addEventListener('input',()=>baSet(+baR.value));
+if(!RM){let done=false;new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting&&!done){done=true;o.disconnect();
+  [[50,0],[78,500],[22,1300],[50,2100]].forEach(([v,t])=>setTimeout(()=>{if(!baDrag){ba.style.transition='none';baAnim(v)}},t))}}),{threshold:.5}).observe(ba)}
+function baAnim(to){const from=parseFloat(getComputedStyle(ba).getPropertyValue('--p'))||50,t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/700),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;baSet(from+(to-from)*e);if(k<1&&!baDrag)requestAnimationFrame(f)})(t0)}
+
+/* une entreprise, trois formules */
+const PF={
+  e:{t:'snack-e',nm:'Essential',pr:'500 €',h:'Être trouvé et appelé.',d:'Une page claire qui donne envie et répond à l\'essentiel. Vos clients vous trouvent, voient le menu et vous appellent.',f:['Une page, claire et rapide','Menu et prix','Horaires, adresse, itinéraire','Bouton « Appeler » en un geste','Parfait sur téléphone'],nw:0,i:'vous voulez exister en ligne proprement, et vos clients commandent surtout par téléphone ou sur place.'},
+  b:{t:'snack',nm:'Business',pr:'990 €',h:'Vos clients commandent sans vous appeler.',d:'Tout l\'Essential, plus de quoi faire travailler le site à votre place pendant le rush.',f:['Tout ce qu\'il y a dans Essential','Commande en click & collect, avec panier','Galerie photos','Plusieurs pages et animations','Référencement optimisé'],nw:1,i:'le téléphone sonne trop pendant le service et vous voulez faciliter la commande.'},
+  s:{t:'snack-s',nm:'Signature',pr:'1 990 €',h:'Une expérience dont on parle.',d:'Une vraie identité de marque et des interactions qu\'on a envie de montrer à ses amis.',f:['Tout ce qu\'il y a dans Business','Direction artistique sur mesure','« Compose ton burger » interactif','Suivi de commande en direct','Fidélité intégrée, effets immersifs'],nw:1,i:'vous voulez une marque forte, reconnaissable, qu\'on partage sur les réseaux.'}
+};
+const pVp=$('#pVp'),brw=$('#brw');let pk='b',pdev='pc';
+function pShow(k,quiet){pk=k;const d=PF[k];
+  $$('#pTabs button').forEach(b=>{const on=b.dataset.p===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  const n=mount(pVp,d.t,pdev==='ph'?390:1280);pVp.scrollTop=0;
+  $('#pUrl').textContent='smashclub.fr'+(k==='e'?'':k==='b'?'/commander':'');
+  $('#pSide').innerHTML='<span class="lab">Formule '+d.nm+'</span><h3>'+d.h+'</h3><p class="dsc">'+d.d+'</p><ul class="ck">'+d.f.map((x,i)=>'<li'+(d.nw&&i>0?' class="new"':'')+'>'+x+'</li>').join('')+'</ul><p class="ideal"><b>Idéal si</b> '+d.i+'</p><div class="rec"><div><small>Prix de la formule</small><b>'+d.nm+'</b></div><div class="p">'+d.pr+'</div></div><a href="#contact" class="btn btn-v" data-pf="'+d.nm+'">Je veux ce niveau</a>';
+  if(!RM&&!quiet)[pVp,$('#pSide')].forEach(el=>el.animate([{opacity:.1},{opacity:1}],{duration:450}));
+}
+pVp.addEventListener('scroll',()=>{const m=pVp.firstElementChild;if(m)m.style.setProperty('--sy',pVp.scrollTop/(parseFloat(m.style.zoom)||1))},{passive:true});
+$('#pTabs').onclick=e=>{const b=e.target.closest('button');if(b)pShow(b.dataset.p)};
+$('#pSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;pdev=b.dataset.d;brw.classList.toggle('ph',pdev==='ph');$$('#pSeg button').forEach(x=>x.classList.toggle('on',x===b));setTimeout(()=>pShow(pk,true),RM?0:350)};
+document.addEventListener('click',e=>{const w=e.target.closest('[data-pf]');if(!w)return;$('#fa').value='Snack / fast-food';$('#fp').value=w.dataset.pf;const t=$('#f textarea');if(!t.value)t.value='J\'aimerais un site de niveau '+w.dataset.pf+' pour mon entreprise.'});
+
 const hd=$('#hd'),bg=$('#bg');const onS=()=>hd.classList.toggle('s',scrollY>20);addEventListener('scroll',onS,{passive:true});onS();
 bg.onclick=()=>{const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
 $$('#menu a').forEach(a=>a.onclick=()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded',false)});
@@ -658,8 +1006,9 @@ f.addEventListener('submit',async e=>{e.preventDefault();m.className='msg';
   catch(_){m.innerHTML='L\'envoi n\'a pas fonctionné. Écrivez-nous à <a href="mailto:studiodawn.design@proton.me">studiodawn.design@proton.me</a>.';m.classList.add('ko')}
   btn.disabled=false});
 
-showHero();cfg('snack',true);thumbs();
-let rt=0,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{mount(heroVp,K[hi],390);cfg(cur,true);thumbs();if(mod.classList.contains('on'))mount(mvp,mk,mdev==='ph'?390:1100)},200)});
+if(innerWidth<720){pdev='ph';brw.classList.add('ph');$$('#pSeg button').forEach(x=>x.classList.toggle('on',x.dataset.d==='ph'))}
+showHero();cfg('snack',true);thumbs();baMount();pShow('b',true);
+let rt=0,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{mount(heroVp,K[hi],390);cfg(cur,true);thumbs();if(mod.classList.contains('on'))mount(mvp,mk,mdev==='ph'?390:1100);baMount();pShow(pk,true)},200)});
 })();
 </script>
 </body>
