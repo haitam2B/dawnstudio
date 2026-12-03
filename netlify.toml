@@ -10,3 +10,8 @@
   for = "/asptt/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/refonte/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
