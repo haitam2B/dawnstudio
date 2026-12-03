@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DAWN Studio · Création de sites internet pour les entreprises</title>
+<meta name="description" content="DAWN Studio, agence digitale indépendante à La Ciotat : sites internet modernes, rapides et pensés pour attirer des clients. Site monopage dès 500 €.">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#000;--ink:#f5f5f7;--dim:#a1a1aa;--mute:#6e6e76;--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.035);--violet:#8b5cf6;--violet2:#a98bff;--ice:#c9f4f8;--cyan:#7fe9f2;--r:22px;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{width:min(1120px,100% - 2.5rem);margin:0 auto}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:6px}
+
+/* navigation */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.s{background:rgba(0,0,0,.72);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.14em;font-size:1.05rem}
+.logo i{font-style:normal;color:var(--violet2);margin-left:-.32em}
+.nav ul{display:flex;gap:2rem;list-style:none;margin:0;padding:0;font-size:.92rem;color:var(--dim)}
+.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.35rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s;cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--ink);color:#000}
+.btn-p:hover{background:#fff}
+.btn-g{border-color:rgba(255,255,255,.22);color:var(--ink)}
+.btn-g:hover{border-color:rgba(255,255,255,.5)}
+.nav .btn{padding:.55rem 1.05rem;font-size:.88rem}
+.burger{display:none;background:none;border:0;color:var(--ink);padding:.5rem;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:7rem 0 5rem;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.eye{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ice);margin-bottom:1.4rem}
+h1{margin:0;font-size:clamp(2.6rem,7.4vw,5.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:700;max-width:13ch}
+h1 span{background:linear-gradient(100deg,#fff 20%,var(--violet2) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:1.6rem 0 2.3rem;max-width:34rem;font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--dim)}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.horizon{position:absolute;left:72%;bottom:-2vh;width:max(1000px,95vw);translate:-50% 0;pointer-events:none;z-index:1}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.85) 0,rgba(0,0,0,.55) 38%,transparent 62%)}
+.horizon svg{width:100%;height:auto;overflow:visible}
+.arch{animation:rise 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.hl{animation:glow 6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.7}}
+.hero-note{margin-top:2.4rem;display:flex;gap:1.6rem;flex-wrap:wrap;font-size:.88rem;color:var(--mute)}
+.hero-note b{color:var(--ink);font-weight:600}
+
+/* sections */
+section.blk{padding:clamp(5rem,11vw,8.5rem) 0;border-top:1px solid var(--line)}
+.kick{font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:1rem}
+.kick b{color:var(--violet2);font-weight:600;margin-right:.6rem}
+h2{margin:0 0 1rem;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.06;letter-spacing:-.03em;font-weight:700;max-width:18ch}
+.sub{color:var(--dim);max-width:38rem;margin:0 0 3rem;font-size:1.08rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem 1.6rem}
+.card h3{margin:1.2rem 0 .5rem;font-size:1.25rem;letter-spacing:-.01em}
+.card p{margin:0;color:var(--dim);font-size:.98rem}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(139,92,246,.14);border:1px solid rgba(169,139,255,.25);color:var(--violet2)}
+
+/* concepts */
+.cc{position:relative;overflow:hidden;padding:0}
+.cc .shot{aspect-ratio:16/10;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.cc .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
+.cc .txt{padding:1.3rem 1.5rem 1.5rem}
+.cc h3{margin:.2rem 0 .4rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);opacity:.8}
+.soon{position:absolute;top:.9rem;right:.9rem;z-index:2;font-size:.72rem;font-weight:600;padding:.3rem .65rem;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mock{position:absolute;inset:12% 10% 0;border-radius:12px 12px 0 0;border:1px solid rgba(255,255,255,.14);border-bottom:0;padding:9% 8%;display:flex;flex-direction:column;gap:7%}
+.mock i{display:block;border-radius:4px;background:rgba(255,255,255,.18)}
+.fine{margin-top:1.6rem;font-size:.88rem;color:var(--mute)}
+
+/* offres */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:stretch}
+.plan{display:flex;flex-direction:column;padding:2rem 1.7rem}
+.plan .nm{font-size:.82rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.plan .for{color:var(--dim);font-size:.95rem;margin:.3rem 0 1.4rem}
+.price{font-size:2.9rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.price small{font-size:.95rem;font-weight:500;color:var(--dim);letter-spacing:0}
+.plan ul{list-style:none;margin:1.6rem 0 2rem;padding:1.4rem 0 0;border-top:1px solid var(--line);display:grid;gap:.7rem;font-size:.97rem}
+.plan li{display:flex;gap:.7rem;align-items:flex-start}
+.plan li::before{content:"";flex:0 0 auto;width:18px;height:18px;margin-top:.18rem;border-radius:50%;background:rgba(127,233,242,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.5L13 6.4' fill='none' stroke='%23c9f4f8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.hot{background:linear-gradient(180deg,rgba(139,92,246,.16),rgba(139,92,246,.03));border-color:rgba(169,139,255,.45);position:relative}
+.plan.hot .badge{position:absolute;top:-.75rem;left:1.7rem;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--violet);color:#fff;padding:.3rem .7rem;border-radius:999px}
+.care{margin-top:1rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;padding:1.5rem 1.7rem}
+.care b{font-size:1.1rem}
+.care p{margin:.2rem 0 0;color:var(--dim);font-size:.95rem}
+.care .p{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.care .p small{font-size:.9rem;color:var(--dim);font-weight:500}
+
+/* méthode */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:1.6rem 1.4rem;border-top:2px solid var(--line);position:relative}
+.steps li::before{content:"0" counter(s);display:block;font-size:.82rem;font-weight:700;color:var(--violet2);letter-spacing:.1em;margin-bottom:.9rem}
+.steps li::after{content:"";position:absolute;top:-2px;left:0;width:36%;height:2px;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+.steps h3{margin:0 0 .4rem;font-size:1.15rem}
+.steps p{margin:0;color:var(--dim);font-size:.95rem}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:start}
+form{display:grid;gap:.9rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+label{display:grid;gap:.4rem;font-size:.85rem;color:var(--dim)}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:.85rem 1rem;transition:border-color .2s,background .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--violet2);background:rgba(255,255,255,.07)}
+textarea{min-height:130px;resize:vertical}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a1a1aa' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:12px}
+option{background:#111;color:#fff}
+.hp{position:absolute;left:-9999px}
+.consent{font-size:.8rem;color:var(--mute);margin:0}
+.msg{font-size:.95rem;min-height:1.4em;margin:0}
+.msg.ok{color:var(--cyan)}.msg.ko{color:#ff8a8a}
+.direct{margin-top:2rem;display:grid;gap:.6rem;color:var(--dim);font-size:.95rem}
+.direct a{color:var(--ink);border-bottom:1px solid rgba(255,255,255,.25)}
+
+footer{border-top:1px solid var(--line);padding:2.2rem 0 2.8rem;color:var(--mute);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+footer nav{display:flex;gap:1.4rem}
+
+/* apparition */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .grid3,.plans{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .contact{grid-template-columns:1fr}
+  .plan.hot{order:-1}
+}
+@media (max-width:720px){
+  .nav ul,.nav .btn{display:none}
+  .burger{display:block}
+  header.open{background:rgba(0,0,0,.94)}
+  header.open .nav ul{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:rgba(0,0,0,.96);border-bottom:1px solid var(--line);padding:.5rem 1.25rem 1.2rem;font-size:1.15rem}
+  header.open .nav ul a{display:block;padding:.8rem 0;color:var(--ink)}
+  .steps{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .hero{padding-top:6rem;align-items:flex-start}
+  .horizon{left:50%;width:760px;bottom:-1vh}
+  .hero::after{background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.35) 70%)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="DAWN Studio, accueil">
+      <svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><path d="M5 17a10 10 0 0 1 20 0" fill="none" stroke="#8b5cf6" stroke-width="2.6" stroke-linecap="round"/><path d="M1 18.5h28" stroke="#c9f4f8" stroke-width="1.6" stroke-linecap="round"/></svg>
+      DAWN<i>.</i>
+    </a>
+    <ul id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-p">Discuter de votre projet</a>
+    <button class="burger" id="bg" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eye">Agence digitale indépendante</span>
+      <h1>Donnons forme à votre <span>avenir digital.</span></h1>
+      <p class="lead">Des sites internet modernes, rapides et pensés pour une chose : faire venir des clients dans votre entreprise.</p>
+      <div class="cta">
+        <a href="#tarifs" class="btn btn-p">Voir les offres</a>
+        <a href="#projets" class="btn btn-g">Découvrir nos réalisations</a>
+      </div>
+      <div class="hero-note">
+        <span><b>Dès 500 €</b> le site monopage</span>
+        <span><b>Mobile d'abord</b>, sur tous les écrans</span>
+        <span><b>Devis</b> sous 24 h ouvrées</span>
+      </div>
+    </div>
+    <div class="horizon" aria-hidden="true">
+      <svg viewBox="0 0 1200 420">
+        <defs>
+          <radialGradient id="g1" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".55"/><stop offset=".55" stop-color="#8b5cf6" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#c9f4f8" stop-opacity="0"/><stop offset=".5" stop-color="#e8fdff"/><stop offset="1" stop-color="#c9f4f8" stop-opacity="0"/></linearGradient>
+          <filter id="bl"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <ellipse cx="600" cy="400" rx="560" ry="300" fill="url(#g1)"/>
+        <g class="arch">
+          <path d="M330 392a270 270 0 0 1 540 0" fill="none" stroke="#8b5cf6" stroke-width="14" filter="url(#bl)" opacity=".8"/>
+          <path d="M330 392a270 270 0 0 1 540 0" fill="none" stroke="#b79dff" stroke-width="3.5"/>
+        </g>
+        <rect class="hl" x="0" y="390" width="1200" height="5" fill="url(#g2)" filter="url(#bl)"/>
+        <rect x="0" y="391.5" width="1200" height="1.6" fill="url(#g2)"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="blk" id="services">
+    <div class="wrap">
+      <p class="kick rv"><b>01</b>Nos expertises</p>
+      <h2 class="rv">Tout ce qu'il faut pour être trouvé, et choisi.</h2>
+      <p class="sub rv">Un site n'est pas une carte de visite. C'est votre meilleur vendeur, ouvert jour et nuit.</p>
+      <div class="grid3">
+        <article class="card rv">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+          <h3>Création web</h3>
+          <p>Un site sur mesure, à votre image, qui explique clairement ce que vous faites et pousse le visiteur à vous contacter.</p>
+        </article>
+        <article class="card rv">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></div>
+          <h3>Design mobile</h3>
+          <p>La majorité de vos clients vous découvrent sur leur téléphone. Votre site y est pensé en premier, rapide et facile à utiliser.</p>
+        </article>
+        <article class="card rv">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6.5"/><path d="M20.5 20.5 16 16"/></svg></div>
+          <h3>Visibilité</h3>
+          <p>Référencement de base, fiche Google, partage sur les réseaux : on fait en sorte que les bonnes personnes vous trouvent.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="projets">
+    <div class="wrap">
+      <p class="kick rv"><b>02</b>Nos concepts</p>
+      <h2 class="rv">Des sites de démonstration, secteur par secteur.</h2>
+      <p class="sub rv">Pour vous montrer concrètement ce que votre site pourrait faire, nous construisons des démonstrations complètes, utilisables sur ordinateur et sur téléphone.</p>
+      <div class="grid3">
+        <article class="card cc rv">
+          <span class="soon">Bientôt en ligne</span>
+          <div class="shot" style="background:radial-gradient(120% 90% at 20% 0,#3b2417,#120b08)"><div class="mock"><i style="height:16%;width:55%;background:rgba(255,196,140,.5)"></i><i style="height:8%;width:80%"></i><i style="height:8%;width:65%"></i><i style="height:22%;width:40%;background:rgba(255,196,140,.3)"></i></div></div>
+          <div class="txt"><span class="tag">Restauration</span><h3>Menu interactif et réservation</h3><p>Présentation du lieu, carte consultable, réservation d'une table en quelques secondes.</p></div>
+        </article>
+        <article class="card cc rv">
+          <span class="soon">Bientôt en ligne</span>
+          <div class="shot" style="background:radial-gradient(120% 90% at 20% 0,#1d2a33,#080c10)"><div class="mock"><i style="height:16%;width:60%;background:rgba(150,210,255,.45)"></i><i style="height:8%;width:75%"></i><div style="display:flex;gap:6%;height:30%"><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i></div></div></div>
+          <div class="txt"><span class="tag">Artisans et rénovation</span><h3>Réalisations et demande de devis</h3><p>Galerie des chantiers, liste des services et formulaire de devis guidé.</p></div>
+        </article>
+        <article class="card cc rv">
+          <span class="soon">Bientôt en ligne</span>
+          <div class="shot" style="background:radial-gradient(120% 90% at 20% 0,#33192c,#0e070c)"><div class="mock"><i style="height:16%;width:50%;background:rgba(255,170,220,.45)"></i><i style="height:8%;width:70%"></i><i style="height:10%;width:85%"></i><i style="height:10%;width:85%"></i><i style="height:10%;width:85%"></i></div></div>
+          <div class="txt"><span class="tag">Beauté et services</span><h3>Prestations et rendez-vous</h3><p>Prestations, tarifs clairs et prise de rendez-vous en ligne.</p></div>
+        </article>
+      </div>
+      <p class="fine rv">Projets conceptuels réalisés par DAWN Studio pour illustrer son savoir-faire. Ils ne correspondent à aucun client réel.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="tarifs">
+    <div class="wrap">
+      <p class="kick rv"><b>03</b>Nos offres</p>
+      <h2 class="rv">Trois formules. Des prix affichés.</h2>
+      <p class="sub rv">Vous savez ce que vous payez avant de commencer. Le devis confirme le prix exact selon votre projet.</p>
+      <div class="plans">
+        <article class="card plan rv">
+          <span class="nm">Essential</span>
+          <span class="for">Pour les indépendants</span>
+          <div class="price">500&nbsp;€</div>
+          <ul><li>Site monopage</li><li>Design moderne</li><li>Version mobile</li><li>Formulaire de contact</li><li>Référencement de base</li></ul>
+          <a href="#contact" class="btn btn-g" data-plan="Essential">Choisir Essential</a>
+        </article>
+        <article class="card plan hot rv">
+          <span class="badge">Le plus demandé</span>
+          <span class="nm">Business</span>
+          <span class="for">Pour les entreprises</span>
+          <div class="price">990&nbsp;€</div>
+          <ul><li>Jusqu'à 5 pages</li><li>Design personnalisé</li><li>Animations</li><li>Réservation ou demande de devis</li><li>Référencement optimisé</li></ul>
+          <a href="#contact" class="btn btn-p" data-plan="Business">Choisir Business</a>
+        </article>
+        <article class="card plan rv">
+          <span class="nm">Signature</span>
+          <span class="for">Pour les marques</span>
+          <div class="price">1&nbsp;990&nbsp;€</div>
+          <ul><li>Site sur mesure</li><li>Direction artistique</li><li>Interactions avancées</li><li>Intégrations métier</li><li>Accompagnement</li></ul>
+          <a href="#contact" class="btn btn-g" data-plan="Signature">Choisir Signature</a>
+        </article>
+      </div>
+      <div class="card care rv">
+        <div><b>DAWN Care</b><p>Maintenance, assistance et petites modifications, pour que votre site reste à jour.</p></div>
+        <div class="p"><small>à partir de</small> 49&nbsp;€<small>/mois</small></div>
+      </div>
+      <p class="fine rv">Acompte de 50 % à la commande, solde à la livraison. Paiement par virement ou carte bancaire.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="methode">
+    <div class="wrap">
+      <p class="kick rv"><b>04</b>Notre méthode</p>
+      <h2 class="rv">Quatre étapes, aucune surprise.</h2>
+      <ol class="steps">
+        <li class="rv"><h3>Découverte</h3><p>Un appel pour comprendre votre activité, vos clients et vos objectifs.</p></li>
+        <li class="rv"><h3>Conception</h3><p>Nous dessinons la structure et le design de votre site.</p></li>
+        <li class="rv"><h3>Validation</h3><p>Vous testez, vous commentez, nous ajustons jusqu'à votre accord.</p></li>
+        <li class="rv"><h3>Livraison</h3><p>Le site est mis en ligne, et nous vous montrons comment l'utiliser.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="blk" id="contact">
+    <div class="wrap contact">
+      <div>
+        <p class="kick rv"><b>05</b>Contact</p>
+        <h2 class="rv">Construisons votre prochain site.</h2>
+        <p class="sub rv" style="margin-bottom:0">Parlez-nous de votre entreprise. Nous vous répondons sous 24 h ouvrées avec une première proposition.</p>
+        <div class="direct rv">
+          <span>E-mail : <a href="mailto:studiodawn.design@proton.me">studiodawn.design@proton.me</a></span>
+          <span>Basé à La Ciotat, nous travaillons partout en France.</span>
+        </div>
+      </div>
+      <form id="f" class="rv" novalidate>
+        <div class="row2">
+          <label>Votre nom<input name="nom" autocomplete="name" required></label>
+          <label>Votre entreprise<input name="entreprise" autocomplete="organization"></label>
+        </div>
+        <div class="row2">
+          <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+          <label>Téléphone (facultatif)<input name="telephone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label>Formule envisagée
+          <select name="formule" id="fp"><option>Je ne sais pas encore</option><option>Essential</option><option>Business</option><option>Signature</option><option>DAWN Care</option></select>
+        </label>
+        <label>Votre projet<textarea name="message" required placeholder="Votre activité, ce que vous attendez de votre site, vos délais…"></textarea></label>
+        <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="consent">Vos informations servent uniquement à répondre à votre demande.</p>
+        <button class="btn btn-p" type="submit" style="justify-self:start">Envoyer ma demande</button>
+        <p class="msg" id="fm" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 DAWN Studio · Design · Web · Technology</span>
+    <nav><a href="#contact">Contact</a><a href="#" aria-disabled="true" title="Page en préparation">Mentions légales</a><a href="#" aria-disabled="true" title="Page en préparation">Confidentialité</a></nav>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const hd=document.getElementById('hd'),bg=document.getElementById('bg');
+const onS=()=>hd.classList.toggle('s',scrollY>20);addEventListener('scroll',onS,{passive:true});onS();
+bg.onclick=()=>{const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded',false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('fp').value=b.dataset.plan}));
+const f=document.getElementById('f'),m=document.getElementById('fm');
+f.addEventListener('submit',async e=>{e.preventDefault();m.className='msg';
+  if(!f.checkValidity()){m.textContent='Merci de remplir votre nom, votre e-mail et votre projet.';m.classList.add('ko');f.reportValidity();return}
+  const btn=f.querySelector('button');btn.disabled=true;m.textContent='Envoi en cours…';
+  const d=Object.fromEntries(new FormData(f));d._subject='Nouveau projet · '+(d.entreprise||d.nom)+' · '+d.formule;d._template='table';
+  try{const r=await fetch('https://formsubmit.co/ajax/studiodawn.design@proton.me',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+    if(!r.ok)throw 0;f.reset();m.textContent='Merci ! Votre demande est bien envoyée. Réponse sous 24 h ouvrées.';m.classList.add('ok')}
+  catch(_){m.innerHTML='L\'envoi n\'a pas fonctionné. Écrivez-nous directement à <a href="mailto:studiodawn.design@proton.me">studiodawn.design@proton.me</a>.';m.classList.add('ko')}
+  btn.disabled=false});
+})();
+</script>
+</body>
+</html>
