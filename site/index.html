@@ -144,6 +144,7 @@ header{position:fixed;inset:0 0 auto;z-index:40;height:48px;background:rgba(22,2
 /* avant / après */
 .ba{position:relative;aspect-ratio:16/10;border-radius:30px;overflow:hidden;--p:50%;background:#ddd;-webkit-user-select:none;user-select:none;touch-action:pan-y;cursor:ew-resize;box-shadow:0 30px 80px rgba(0,0,0,.14)}
 .ba .vp{pointer-events:none}
+.ba .grab{position:absolute;top:0;bottom:0;left:var(--p);width:88px;translate:-50% 0;z-index:6;touch-action:none;cursor:ew-resize}
 .ba .bef{z-index:2;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .ba .line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;translate:-1.5px 0;background:#fff;z-index:4;box-shadow:0 0 20px rgba(0,0,0,.3);pointer-events:none}
 .ba .knob{position:absolute;top:50%;left:50%;translate:-50% -50%;width:52px;height:52px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.3)}
@@ -1074,7 +1075,7 @@ body:has(.mod.on) .sdock,header.open~main~.sdock{display:none!important}
       <div class="ba rv" id="ba">
         <div class="vp aft" id="baA"></div><div class="vp bef" id="baB"></div>
         <span class="lbl a">Avant</span><span class="lbl b">Après · DAWN</span>
-        <div class="line"><div class="knob"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L1 7l5 5M16 2l5 5-5 5"/></svg></div></div>
+        <div class="grab" aria-hidden="true"></div><div class="line"><div class="knob"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L1 7l5 5M16 2l5 5-5 5"/></svg></div></div>
         <input type="range" id="baR" min="0" max="100" value="50" aria-label="Comparer l'ancien site et le nouveau">
       </div>
       <div class="seg3 mob" id="vsTabs"><button data-i="0">Avant</button><button data-i="1" class="on">Après</button></div>
@@ -1439,7 +1440,7 @@ function shellMs(n,vp){const kids=[...n.children].filter(c=>!c.classList.contain
 const EXT={snack:'demos/star-burger.html',garage:'demos/atelier-apex.html'};
 function mountExt(vp,key,w){const m=key.match(/^(snack|garage)(-e|-s)?$/);if(!m)return null;const tier={'':'business','-e':'essentials','-s':'signature'}[m[2]||''];
   const f=document.createElement('iframe');f.src=EXT[m[1]]+(m[1]==='garage'&&tier==='signature'?'':'#edition-'+tier);f.title='Démo '+D[m[1]].n+' · '+{essentials:'Essentiel',business:'Vitrine',signature:'Premium'}[tier];f.loading='lazy';
-  const cw=vp.clientWidth||w,z=Math.min(1,cw/w);f.style.cssText='display:block;border:0;width:'+w+'px;height:'+(vp.clientHeight/z)+'px;zoom:'+z+';background:#fff';
+  const cw=vp.clientWidth||w,z=Math.min(1,cw/w);f.style.cssText='display:block;border:0;width:'+w+'px;height:'+(vp.clientHeight/z)+'px;transform:scale('+z+');transform-origin:0 0;background:#fff';
   vp.replaceChildren(f);vp.style.overflow='hidden';return f}
 const K=Object.keys(D);
 
@@ -1573,7 +1574,10 @@ const ba=$('#ba'),baR=$('#baR');
 function baMount(){const w=ba.clientWidth<600?390:1280;mount($('#baA'),'snack',w).inert=true;mount($('#baB'),'old',w).inert=true}
 function baSet(v){v=Math.max(0,Math.min(100,v));ba.style.setProperty('--p',v+'%');baR.value=v}
 let baDrag=false;
-ba.addEventListener('pointerdown',e=>{baDrag=true;ba.setPointerCapture(e.pointerId);baMove(e)});
+let baTap=null;
+ba.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!e.target.closest('.grab')){baTap=[e.clientX,e.clientY];return}baDrag=true;try{ba.setPointerCapture(e.pointerId)}catch(_){}baMove(e)});
+/* au doigt, ailleurs que sur la poignée : la page défile normalement, un simple appui déplace la poignée */
+ba.addEventListener('pointerup',e=>{if(baTap&&Math.hypot(e.clientX-baTap[0],e.clientY-baTap[1])<10){const r=ba.getBoundingClientRect();ba.style.transition='none';baAnim((e.clientX-r.left)/r.width*100)}baTap=null});
 ba.addEventListener('pointermove',e=>{if(baDrag)baMove(e)});
 ['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>baDrag=false));
 function baMove(e){const r=ba.getBoundingClientRect();baSet((e.clientX-r.left)/r.width*100)}
