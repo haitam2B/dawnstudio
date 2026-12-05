@@ -282,6 +282,11 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
 .tile{box-shadow:0 30px 60px rgba(0,0,0,.08)}
 .step,.vs article,form{box-shadow:0 20px 50px rgba(0,0,0,.05)}
 
+/* formulaire de contact des démos Vitrine */
+.ms .vf{display:grid;gap:10px;max-width:520px}
+.ms .vf input,.ms .vf textarea{font:inherit;font-size:14px;padding:12px 14px;border-radius:10px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;width:100%}
+.ms .vf textarea{min-height:90px;resize:vertical}.ms .vf button{justify-self:start;margin:0}
+
 /* ===== ergonomie : on respire, on ouvre petit à petit ===== */
 .mob{display:none}
 .inc summary{list-style:none;cursor:pointer;font-size:.9rem;font-weight:500;color:var(--goldd);margin-top:1.2rem;display:none}
@@ -352,6 +357,18 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
 .dock button{flex:none;border:0;background:none;color:rgba(255,255,255,.72);padding:10px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .3s,color .3s;font:inherit}
 .dock button.on{background:var(--dock,#fff);color:var(--dockt,#111)}
 [data-shell] .shell-pad{padding-bottom:96px}
+
+/* ===== site sur téléphone : une section à la fois + dock « liquid glass » en bas ===== */
+html[data-sshell] .s-off{display:none!important}
+html[data-sshell] .s-on{animation:shIn .5s cubic-bezier(.16,1,.3,1)}
+html[data-sshell] .s-pad{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+.sdock{display:none}
+html[data-sshell] .sdock{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;gap:2px;padding:5px;overflow-x:auto;scrollbar-width:none;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(242,242,246,.55));-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);border:1px solid rgba(255,255,255,.75);box-shadow:0 12px 32px rgba(0,0,0,.2),0 2px 6px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.05);animation:sdIn .6s 1.1s cubic-bezier(.16,1,.3,1) both}
+@keyframes sdIn{from{opacity:0;transform:translateY(28px)}}
+.sdock::-webkit-scrollbar{display:none}
+.sdock button{flex:1 0 auto;border:0;background:none;color:#1d1d1f;padding:11px 12px;border-radius:999px;font:600 .8rem/1 var(--sans);letter-spacing:-.01em;white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s}
+.sdock button.on{background:var(--gold2);color:#000;box-shadow:0 2px 10px rgba(240,168,60,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+body:has(.mod.on) .sdock,header.open~main~.sdock{display:none!important}
 
 .ms{--dock:#fff;--dockt:#111}.bj{--dock:#0f1a2c;--dockt:#f7f4ee}.cf{--dock:#3b2a20;--dockt:#f3ebe0}.bb{--dock:#b8975a;--dockt:#0b0a09}
 .ms[data-shell]{display:flex;flex-direction:column}.ms[data-shell]>.dock{order:99}
@@ -1143,16 +1160,14 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
 </div></template>
 
 <template id="t-barber"><div class="ms bb">
-  <nav class="bb-nv pad top"><span class="bb-logo dd">Maison <i>Fade</i></span><span class="bb-lk"><span>La carte</span><span>Le salon</span><span>Réserver</span></span><button class="bb-cta">Réserver</button></nav>
+  <nav class="bb-nv pad top"><span class="bb-logo dd">Maison <i>Fade</i></span><span class="bb-lk"><span>La carte</span><span>Le salon</span><span>Contact</span></span><button class="bb-cta">Appeler</button></nav>
   <div class="bb-hero"><div class="bb-ph"><img src="img/barber-coupe.jpg" alt="Barbier et son client après un dégradé" decoding="async"></div>
-    <div class="bb-txt pad"><span class="bb-k">Barbier · La Ciotat · depuis 2019</span><h1 class="dd">L'art de la<br><em>coupe</em> parfaite.</h1><p>Dégradés, tailles de barbe, rasage à l'ancienne. Sur rendez-vous, sans attente.</p><button class="bb-btn">Prendre rendez-vous</button></div></div>
+    <div class="bb-txt pad"><span class="bb-k">Barbier · La Ciotat · depuis 2019</span><h1 class="dd">L'art de la<br><em>coupe</em> parfaite.</h1><p>Dégradés, tailles de barbe, rasage à l'ancienne. Sur rendez-vous, sans attente.</p><button class="bb-btn">Appeler le salon</button></div></div>
   <section class="bb-sec pad"><div class="bb-h"><span>01</span><h2 class="dd">La carte</h2></div><ol class="bb-list"><li><span class="no">N° 01</span><div><b class="dd">Coupe homme</b><small>Shampoing, coupe, coiffage · 30 min</small></div><span class="pr dd">20 €</span></li><li><span class="no">N° 02</span><div><b class="dd">Dégradé américain</b><small>Fondu à la tondeuse, finitions · 40 min</small></div><span class="pr dd">25 €</span></li><li><span class="no">N° 03</span><div><b class="dd">Taille de barbe</b><small>Contours au rasoir, serviette chaude · 20 min</small></div><span class="pr dd">15 €</span></li><li><span class="no">N° 04</span><div><b class="dd">Coupe & barbe</b><small>Le rituel complet · 50 min</small></div><span class="pr dd">35 €</span></li></ol></section>
   <section class="bb-gal"><figure><img src="img/barber-salon.jpg" alt="Le salon, fauteuils en cuir et murs de briques" decoding="async"><figcaption>Le salon</figcaption></figure><figure><img src="img/barber-brosse.jpg" alt="Blaireau et ciseaux sur le comptoir" decoding="async"><figcaption>Les outils</figcaption></figure><figure><img src="img/barber-poteau2.jpg" alt="Enseigne de barbier à l'entrée" decoding="async"><figcaption>L'entrée</figcaption></figure></section>
   <section class="bb-mid"><img src="img/barber-poteau.jpg" alt="Enseigne de barbier lumineuse" decoding="async"><blockquote class="pad dd">« Prenez le temps. On s'occupe du reste. »<cite>Karim · maître barbier</cite></blockquote></section>
-  <section class="bb-sec pad"><div class="bb-cols"><div><div class="bb-h"><span>02</span><h2 class="dd">Réserver</h2></div><p style="opacity:.6;font-size:14px;max-width:340px;line-height:1.6">Choisissez votre jour et votre heure. Confirmation immédiate, rappel la veille.</p></div>
-    <div><div class="bb-days" data-group><button class="slot on" data-slot>Aujourd'hui</button><button class="slot" data-slot>Demain</button><button class="slot" data-slot>Samedi</button></div>
-    <div class="bb-hrs" data-group><button class="slot" data-slot>10:00</button><button class="slot" data-slot>11:30</button><button class="slot on" data-slot>14:00</button><button class="slot" data-slot>15:30</button><button class="slot" data-slot>17:00</button><button class="slot" data-slot>18:30</button></div>
-    <button class="bb-btn" style="margin-top:10px" data-confirm="Rendez-vous confirmé. À bientôt. (démo)">Confirmer</button><div class="ok" data-ok></div></div></div></section>
+  <section class="bb-sec pad"><div class="bb-cols"><div><div class="bb-h"><span>02</span><h2 class="dd">Contact</h2></div><p style="opacity:.6;font-size:14px;max-width:340px;line-height:1.6">Une question, une demande particulière ? Écrivez-nous, on vous répond dans la journée.</p></div>
+    <div class="vf"><input placeholder="Votre nom" aria-label="Nom" autocomplete="name"><input placeholder="Votre téléphone" aria-label="Téléphone" type="tel"><textarea placeholder="Votre message" aria-label="Message"></textarea><button class="bb-btn" data-confirm="Message envoyé. Le salon vous répond vite. (démo)">Envoyer</button><div class="ok" data-ok></div></div></div></section>
   <section class="bb-sec pad"><div class="bb-info"><div><b>Horaires</b>Mardi – samedi, 9 h – 19 h</div><div><b>Adresse</b>4 avenue des Pins, La Ciotat</div><div><b>Paiement</b>Carte, espèces</div></div></section>
   <div class="bb-ft pad">© Maison Fade · Démo DAWN Studio</div>
 </div></template>
@@ -1176,16 +1191,15 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
 </div></template>
 
 <template id="t-coffee"><div class="ms cf">
-  <nav class="cf-nv pad top"><span class="cf-logo">grain de ciel</span><span class="cf-lk"><span>la carte</span><span>fidélité</span><span>nous trouver</span></span><button class="cf-bag">commande · <span data-n>0</span></button></nav>
-  <div class="cf-hero pad"><div><span class="cf-k">café de spécialité · torréfié sur place</span><h1>Un café qui<br>prend <em>son temps.</em></h1><p>Espresso, filtre, pâtisseries maison. À emporter ou en terrasse, face à la mer.</p><button class="cf-btn" data-add>commander à emporter</button><button class="cf-btn alt">voir la carte</button></div>
+  <nav class="cf-nv pad top"><span class="cf-logo">grain de ciel</span><span class="cf-lk"><span>la carte</span><span>le lieu</span><span>contact</span></span><button class="cf-bag">itinéraire</button></nav>
+  <div class="cf-hero pad"><div><span class="cf-k">café de spécialité · torréfié sur place</span><h1>Un café qui<br>prend <em>son temps.</em></h1><p>Espresso, filtre, pâtisseries maison. À emporter ou en terrasse, face à la mer.</p><button class="cf-btn">voir la carte</button><button class="cf-btn alt">nous écrire</button></div>
     <div class="cf-vis"><div class="cf-arch"><img src="img/cafe-cappuccino.jpg" alt="Cappuccino à la cannelle, grains de café" decoding="async"></div><div class="cf-round"><img src="img/cafe-latte.jpg" alt="Deux lattes avec dessin dans la mousse" decoding="async"></div>
       <svg class="cf-badge" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="cfc" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><circle cx="50" cy="50" r="48" fill="#f3ebe0"/><text><textPath href="#cfc">fait maison · chaque matin · </textPath></text><circle cx="50" cy="50" r="6" fill="#c98b5b"/></svg></div></div>
   <section class="cf-sec cf-menu pad"><h2>la carte</h2><p class="cf-sub">Lait entier ou avoine, sans supplément.</p>
-    <div class="cf-cols"><div class="cf-col"><h3>à boire</h3><div class="cf-it"><div><b>Flat white</b><small>double ristretto, lait soyeux</small></div><span class="dots"></span><span class="pr">4,20 €</span><button class="add" data-add aria-label="Ajouter">+</button></div><div class="cf-it"><div><b>Cappuccino cannelle</b><small>mousse épaisse, cannelle</small></div><span class="dots"></span><span class="pr">4,50 €</span><button class="add" data-add aria-label="Ajouter">+</button></div><div class="cf-it"><div><b>Espresso tonic</b><small>agrumes, glace</small></div><span class="dots"></span><span class="pr">4,80 €</span><button class="add" data-add aria-label="Ajouter">+</button></div></div>
-    <div class="cf-col"><h3>à grignoter</h3><div class="cf-it"><div><b>Cookie noisette</b><small>fait maison chaque matin</small></div><span class="dots"></span><span class="pr">3,00 €</span><button class="add" data-add aria-label="Ajouter">+</button></div><div class="cf-it"><div><b>Banana bread</b><small>beurre salé</small></div><span class="dots"></span><span class="pr">3,50 €</span><button class="add" data-add aria-label="Ajouter">+</button></div><div class="cf-it"><div><b>Cinnamon roll</b><small>glaçage vanille</small></div><span class="dots"></span><span class="pr">3,80 €</span><button class="add" data-add aria-label="Ajouter">+</button></div></div></div></section>
+    <div class="cf-cols"><div class="cf-col"><h3>à boire</h3><div class="cf-it"><div><b>Flat white</b><small>double ristretto, lait soyeux</small></div><span class="dots"></span><span class="pr">4,20 €</span></div><div class="cf-it"><div><b>Cappuccino cannelle</b><small>mousse épaisse, cannelle</small></div><span class="dots"></span><span class="pr">4,50 €</span></div><div class="cf-it"><div><b>Espresso tonic</b><small>agrumes, glace</small></div><span class="dots"></span><span class="pr">4,80 €</span></div></div>
+    <div class="cf-col"><h3>à grignoter</h3><div class="cf-it"><div><b>Cookie noisette</b><small>fait maison chaque matin</small></div><span class="dots"></span><span class="pr">3,00 €</span></div><div class="cf-it"><div><b>Banana bread</b><small>beurre salé</small></div><span class="dots"></span><span class="pr">3,50 €</span></div><div class="cf-it"><div><b>Cinnamon roll</b><small>glaçage vanille</small></div><span class="dots"></span><span class="pr">3,80 €</span></div></div></div></section>
   <section class="cf-lieu pad"><h2>le lieu</h2><div class="cf-mos"><figure class="big"><img src="img/cafe-salle.jpg" alt="La salle du café" decoding="async"></figure><figure><img src="img/cafe-grains.jpg" alt="Café et grains torréfiés" decoding="async"></figure><figure><img src="img/cafe-vapeur.jpg" alt="Tasse fumante" decoding="async"></figure><figure><img src="img/cafe-duo.jpg" alt="Deux cafés partagés" decoding="async"></figure><figure><img src="img/cafe-tasse.jpg" alt="Tasse de café et grains" decoding="async"></figure></div></section>
-  <section class="cf-sec pad"><div class="cf-fid"><div><h2>la carte fidélité</h2><p class="cf-sub" style="margin:0!important">Touchez pour tamponner. Le dixième café est offert.</p></div>
-    <div class="cf-card"><div class="hd">grain de ciel<small>carte n° 0427</small></div><div class="stamps" data-stamps></div><div class="ok" data-ok style="color:#e9c9a8"></div></div></div></section>
+  <section class="cf-sec pad"><div class="cf-fid"><div><h2>nous écrire</h2><p class="cf-sub" style="margin:0!important">Une privatisation, un groupe, une question ? On vous répond vite.</p></div><div class="vf"><input placeholder="votre nom" aria-label="Nom" autocomplete="name"><input placeholder="votre e-mail" aria-label="E-mail" type="email"><textarea placeholder="votre message" aria-label="Message"></textarea><button class="cf-btn" data-confirm="Message envoyé. À très vite. (démo)">envoyer</button><div class="ok" data-ok></div></div></div></section>
   <section class="cf-info pad"><div><b>horaires</b><span>tous les jours, 7 h 30 – 18 h</span></div><div><b>adresse</b><span>2 quai du Port, La Ciotat</span></div><div><b>sur place</b><span>wi-fi et prises partout</span></div></section>
   <div class="cf-ft pad">© Grain de Ciel · Démo DAWN Studio</div>
 </div></template>
@@ -1345,11 +1359,11 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{text-decoration:underline}
 </div></template>
 
 <template id="t-bijou"><div class="ms bj">
-  <nav class="bj-nv pad top"><span class="bj-lk"><span>Collections</span><span>Création</span><span>Maison</span></span><span class="bj-logo">OPHÉLIE<small>JOAILLERIE · LA CIOTAT</small></span><button class="bj-cta">Rendez-vous</button></nav>
+  <nav class="bj-nv pad top"><span class="bj-lk"><span>Collections</span><span>Création</span><span>Maison</span></span><span class="bj-logo">OPHÉLIE<small>JOAILLERIE · LA CIOTAT</small></span><button class="bj-cta">Contact</button></nav>
   <div class="bj-hero"><div class="bj-ph"><img src="img/bijou-boucles.jpg" alt="Boucles d'oreilles saphir et diamants sur satin bleu nuit" decoding="async"></div><div class="bj-tx pad"><span class="bj-k">Collection Nuit bleue</span><h1>L'éclat,<br><em>façonné à la main.</em></h1><p>Bijoux d'exception et créations sur mesure, dessinés et sertis dans notre atelier.</p><button class="bj-btn">Découvrir la collection</button></div></div>
   <section class="bj-sec pad"><p class="bj-k c">Les collections</p><h2>Pensés pour durer.</h2><div class="bj-grid"><figure><img src="img/bijou-vitrine.jpg" alt="Colliers" decoding="async"><figcaption><b>Colliers</b><small>à partir de 390 €</small></figcaption></figure><figure><img src="img/bijou-boucles.jpg" alt="Boucles d'oreilles" decoding="async"><figcaption><b>Boucles d'oreilles</b><small>à partir de 290 €</small></figcaption></figure><figure><img src="img/bijou-atelier.jpg" alt="Création sur mesure" decoding="async"><figcaption><b>Création sur mesure</b><small>sur rendez-vous</small></figcaption></figure></div></section>
   <section class="bj-at"><div class="bj-atimg"><img src="img/bijou-atelier.jpg" alt="Une artisane sertit une pierre à la pince" decoding="async"></div><div class="pad bj-attx"><p class="bj-k">L'atelier</p><h2>Chaque pièce passe par nos mains.</h2><ul><li>Or 18 carats recyclé</li><li>Pierres certifiées</li><li>Gravure offerte</li><li>Entretien à vie</li></ul></div></section>
-  <section class="bj-sec pad"><p class="bj-k c">Rendez-vous privé</p><h2>Essayez en boutique, sans attendre.</h2><div class="bj-book"><div class="bj-ch" data-group><button class="c2 on" data-slot data-lbl="Jeudi" data-p="0">Jeudi</button><button class="c2" data-slot data-lbl="Vendredi" data-p="0">Vendredi</button><button class="c2" data-slot data-lbl="Samedi" data-p="0">Samedi</button></div><div class="bj-ch" data-group><button class="c2" data-slot data-lbl="11:00" data-p="0">11:00</button><button class="c2 on" data-slot data-lbl="15:00" data-p="0">15:00</button><button class="c2" data-slot data-lbl="17:30" data-p="0">17:30</button></div><button class="bj-btn" data-confirm="Votre rendez-vous privé est réservé. (démo)">Réserver</button><div class="ok" data-ok></div></div></section>
+  <section class="bj-sec pad"><p class="bj-k c">Une question ?</p><h2>Écrivez-nous.</h2><div class="vf bj-book"><input placeholder="Votre nom" aria-label="Nom" autocomplete="name"><input placeholder="Votre e-mail" aria-label="E-mail" type="email"><textarea placeholder="La pièce qui vous intéresse, votre question…" aria-label="Message"></textarea><button class="bj-btn" data-confirm="Merci, votre message est envoyé. La boutique vous répond sous 24 h. (démo)">Envoyer</button><div class="ok" data-ok></div></div></section>
   <section class="bj-sec pad bj-info"><div><b>Boutique</b>8 rue des Orfèvres, La Ciotat</div><div><b>Horaires</b>Mardi – samedi, 10 h – 19 h</div><div><b>Téléphone</b>04 42 00 00 00</div></section>
   <div class="bj-ft pad">© Ophélie Joaillerie · Démo DAWN Studio</div>
 </div></template>
@@ -1412,7 +1426,7 @@ function phoneShell(root,groups,opt){opt=opt||{};groups=groups.filter(g=>g.els.l
     const i=groups.findIndex(g=>g.els.some(el=>el===t||el.contains(t)));if(i>=0&&i!==cur){e.preventDefault();e.stopPropagation();show(i,true)}},true);
   return show}
 /* démos sur téléphone : une section à la fois, dock flottant */
-const TAB={'la carte':'Carte','réserver':'Réserver','votre rendez-vous, sur mesure':'Rendez-vous','compose ta boisson':'Composer','la carte fidélité':'Fidélité','le lieu':'Le lieu','pensés pour durer.':'Collections','chaque pièce passe par nos mains.':'Atelier','essayez en boutique, sans attendre.':'Rendez-vous','approchez-vous.':'La loupe','dessinez votre bague.':'Sur mesure','colliers, bagues, boucles d\'oreilles et créations sur mesure.':'La maison'};
+const TAB={'la carte':'Carte','réserver':'Réserver','votre rendez-vous, sur mesure':'Rendez-vous','compose ta boisson':'Composer','la carte fidélité':'Fidélité','nous écrire':'Contact','écrivez-nous.':'Contact','le lieu':'Le lieu','pensés pour durer.':'Collections','chaque pièce passe par nos mains.':'Atelier','essayez en boutique, sans attendre.':'Rendez-vous','approchez-vous.':'La loupe','dessinez votre bague.':'Sur mesure','colliers, bagues, boucles d\'oreilles et créations sur mesure.':'La maison'};
 function shellMs(n,vp){const kids=[...n.children].filter(c=>!c.classList.contains('dock'));if(kids.length<3)return;
   const G=[{label:'Accueil',els:[]}];let i=0;if(kids[0].tagName==='NAV'){i=1}
   for(;i<kids.length;i++){const c=kids[i],h=c.querySelector('h2');
@@ -1549,7 +1563,7 @@ $('#modSeg').onclick=e=>{const b=e.target.closest('button');if(b)setDev(b.datase
 $('#modX').onclick=closeDemo;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mod.classList.contains('on'))closeDemo()});
 $('#modWant').onclick=()=>{want(mk);closeDemo()};
-document.addEventListener('click',e=>{const c=e.target.closest('[data-cmp]');if(!c)return;psec=c.dataset.cmp;pShow('s');$('#formules').scrollIntoView({behavior:RM?'auto':'smooth'})});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cmp]');if(!c)return;psec=c.dataset.cmp;pShow('s');if(smq.matches){sShow(1);$('#formules').scrollIntoView({behavior:'instant'})}else $('#formules').scrollIntoView({behavior:RM?'auto':'smooth'})});
 document.addEventListener('click',e=>{if(e.target.closest('.ms'))return;const o=e.target.closest('[data-open]');if(o)openDemo(o.dataset.open);
   const w=e.target.closest('[data-want]');if(w)want(w.dataset.want)});
 function want(k){$('#fa').value=D[k].k;$('#fp').value=D[k].plan;const t=$('#f textarea');if(!t.value)t.value='J\'aimerais un site comme la démo '+D[k].n+' pour mon entreprise.'}
@@ -1574,20 +1588,24 @@ const PL={e:['Essentiel','690 €'],b:['Vitrine','1 190 €'],s:['Premium','1 79
 const PF={
  snack:{u:'starburger.fr',
   e:{h:'Être trouvé et donner faim.',d:'Une vitrine soignée : la carte en photos, chaque recette détaillée, les horaires du comptoir.',f:['Carte en photos, avec prix','Recette détaillée de chaque burger','Horaires et adresse du comptoir','Parfait sur téléphone','Référencement de base'],i:'vos clients viennent surtout sur place et vous voulez donner envie avant leur venue.'},
-  b:{h:'Vos clients préparent leur sac.',d:'Tout l\'Essentiel, plus le click & collect : on ajoute au sac, on choisit son créneau, on passe au comptoir.',f:['Tout ce qu\'il y a dans Essentiel','Sac de commande en ligne','Choix du créneau de retrait','Carte filtrée : burgers, sides, boissons','Référencement optimisé'],i:'le téléphone sonne trop pendant le rush et la file d\'attente fait fuir les clients pressés.'},
-  s:{h:'Chaque client compose son smash.',d:'Une expérience de marque : le Smash Lab, la vue éclatée du burger et une recette gardée en mémoire.',f:['Tout ce qu\'il y a dans Vitrine','Smash Lab : base, fromage, sauce, extras','Vue éclatée du burger animée','Recette gardée en mémoire','Direction artistique sur mesure'],i:'vous voulez une marque forte, qu\'on reconnaît et qu\'on partage.'}},
+  b:{h:'Une vitrine complète, un message en un clic.',d:'Tout l\'Essentiel, sur plusieurs pages : la carte filtrée, le comptoir et un formulaire de contact.',f:['Tout ce qu\'il y a dans Essentiel','Jusqu\'à 5 pages sur mesure','Carte filtrée : burgers, sides, boissons','Formulaire de contact','Référencement de base et fiche Google'],i:'vous voulez être bien visible sur Google et recevoir les demandes de groupes ou d\'événements sans décrocher.'},
+  s:{h:'Chaque client compose son smash.',d:'Une expérience de marque : le Smash Lab, la vue éclatée du burger et une recette gardée en mémoire.',f:['Tout ce qu\'il y a dans Vitrine','Commande en ligne, retrait au comptoir','Smash Lab : base, fromage, sauce, extras','Vue éclatée du burger animée','Textes rédigés pour vous'],i:'vous voulez une marque forte, qu\'on reconnaît et qu\'on partage.'}},
  barber:{u:'maisonfade.fr',
   e:{h:'Être trouvé et appelé.',d:'Une page élégante avec vos prestations et vos prix. Vos clients vous trouvent et vous appellent.',f:['Une page, élégante et rapide','Prestations, durées et prix','Horaires, adresse, itinéraire','Bouton « Appeler » en un geste','Parfait sur téléphone'],i:'votre agenda se remplit déjà par le bouche-à-oreille et vous voulez une vitrine soignée.'},
-  b:{h:'Vos clients réservent sans vous déranger.',d:'Tout l\'Essentiel, plus la réservation de créneau pendant que vous coupez.',f:['Tout ce qu\'il y a dans Essentiel','Réservation du créneau en ligne','Mise en avant du salon et de l\'ambiance','Plusieurs pages et animations','Référencement optimisé'],i:'le téléphone sonne pendant les coupes et vous perdez des rendez-vous.'},
-  s:{h:'Un salon qui a sa signature.',d:'Une identité haut de gamme et un rendez-vous composé sur mesure, du barbier jusqu\'aux attentions.',f:['Tout ce qu\'il y a dans Vitrine','Photo qui se révèle sous le doigt','Choix du barbier et des soins','Récapitulatif et prix en direct','Effets immersifs'],i:'vous voulez être la référence haut de gamme de votre ville.'}},
+  b:{h:'Un salon qu\'on a envie de découvrir.',d:'Tout l\'Essentiel, plus la galerie du salon et un formulaire pour vous écrire.',f:['Tout ce qu\'il y a dans Essentiel','Jusqu\'à 5 pages sur mesure','Galerie du salon et de l\'ambiance','Formulaire de contact','Référencement de base et fiche Google'],i:'vous voulez être trouvé sur Google et montrer l\'ambiance de votre salon.'},
+  s:{h:'Un salon qui a sa signature.',d:'Une identité haut de gamme et un rendez-vous composé sur mesure, du barbier jusqu\'aux attentions.',f:['Tout ce qu\'il y a dans Vitrine','Prise de rendez-vous en ligne','Choix du barbier et des soins','Photo qui se révèle sous le doigt','Textes rédigés pour vous'],i:'vous voulez être la référence haut de gamme de votre ville.'}},
  garage:{u:'atelier-apex.fr',
   e:{h:'Être trouvé et rassurer.',d:'Une vitrine nette : vos prestations, vos révisions et votre atelier, avec vos coordonnées.',f:['Prestations et révisions','Présentation de l\'atelier','Horaires, adresse, itinéraire','Parfait sur téléphone','Référencement de base'],i:'vos clients viennent par recommandation et appellent directement.'},
-  b:{h:'Des devis composés en ligne.',d:'Tout l\'Essentiel, plus le devis : le client choisit ses prestations et vous envoie une demande prête à traiter.',f:['Tout ce qu\'il y a dans Essentiel','Devis composé en ligne','Pneumatiques avec tailles et prix','Plusieurs pages et animations','Référencement local optimisé'],i:'vous passez trop de temps au téléphone à expliquer vos tarifs.'},
-  s:{h:'Un atelier haut de gamme, en ligne.',d:'Le client explore un véhicule interactif, touche les repères et compose son entretien comme chez un constructeur.',f:['Tout ce qu\'il y a dans Vitrine','Véhicule interactif avec repères','Entretien composé en quelques gestes','Estimation gardée en mémoire','Direction artistique sur mesure'],i:'vous voulez vous démarquer des centres auto et attirer une clientèle exigeante.'}},
+  b:{h:'Vos prestations, une demande de devis.',d:'Tout l\'Essentiel, plus vos forfaits détaillés et une demande de devis en quelques lignes.',f:['Tout ce qu\'il y a dans Essentiel','Jusqu\'à 5 pages sur mesure','Forfaits révision détaillés','Demande de devis par formulaire','Référencement local et fiche Google'],i:'vous voulez recevoir des demandes de devis claires sans passer vos journées au téléphone.'},
+  s:{h:'Un atelier haut de gamme, en ligne.',d:'Le client explore un véhicule interactif, touche les repères et compose son entretien comme chez un constructeur.',f:['Tout ce qu\'il y a dans Vitrine','Véhicule interactif avec repères','Devis composé en ligne, pneus compris','Rendez-vous à l\'atelier en ligne','Textes rédigés pour vous'],i:'vous voulez vous démarquer des centres auto et attirer une clientèle exigeante.'}},
  coffee:{u:'graindeciel.fr',
   e:{h:'Être trouvé et donner envie.',d:'Une page chaleureuse avec votre carte, vos horaires et votre adresse.',f:['Une page, chaleureuse et rapide','Carte et prix','Horaires, adresse, itinéraire','Lien vers votre Instagram','Parfait sur téléphone'],i:'vos habitués vous connaissent déjà et vous voulez attirer les passants.'},
-  b:{h:'Commande à emporter et fidélité.',d:'Tout l\'Essentiel, plus la commande à emporter et une carte fidélité numérique.',f:['Tout ce qu\'il y a dans Essentiel','Commande à emporter','Carte fidélité numérique','Plusieurs pages et animations','Référencement optimisé'],i:'la file d\'attente du matin vous fait perdre des clients pressés.'},
-  s:{h:'Une expérience à partager.',d:'Une identité unique, une boisson composée sur mesure et prête à l\'heure choisie.',f:['Tout ce qu\'il y a dans Vitrine','Direction artistique sur mesure','La tasse se remplit pendant qu\'on compose','Pré-commande, prête à l\'heure','Effets immersifs'],i:'vous voulez un lieu dont on parle et qu\'on poste sur Instagram.'}}
+  b:{h:'Votre lieu, en plusieurs pages.',d:'Tout l\'Essentiel, plus la galerie du lieu, la carte complète et un formulaire de contact.',f:['Tout ce qu\'il y a dans Essentiel','Jusqu\'à 5 pages sur mesure','Galerie du lieu','Formulaire de contact','Référencement de base et fiche Google'],i:'vous voulez attirer les passants et recevoir les demandes de privatisation ou de groupe.'},
+  s:{h:'Une expérience à partager.',d:'Une identité unique, une boisson composée sur mesure et prête à l\'heure choisie.',f:['Tout ce qu\'il y a dans Vitrine','Pré-commande, prête à l\'heure','La tasse se remplit pendant qu\'on compose','Carte fidélité numérique','Textes rédigés pour vous'],i:'vous voulez un lieu dont on parle et qu\'on poste sur Instagram.'}},
+ bijou:{u:'ophelie-joaillerie.fr',
+  e:{h:'Une vitrine élégante.',d:'Une page soignée : la maison, ses créations et les coordonnées de la boutique.',f:['Une page, élégante et rapide','Présentation de la maison','Horaires, adresse, téléphone','Bouton « Appeler » en un geste','Parfait sur téléphone'],i:'votre clientèle vous connaît déjà et vous voulez une présence soignée en ligne.'},
+  b:{h:'Vos collections, mises en lumière.',d:'Tout l\'Essentiel, plus les collections, l\'atelier et un formulaire pour une question sur une pièce.',f:['Tout ce qu\'il y a dans Essentiel','Jusqu\'à 5 pages sur mesure','Collections avec prix de départ','Formulaire de contact','Référencement de base et fiche Google'],i:'vous voulez montrer vos créations et recevoir les questions de vos clients.'},
+  s:{h:'Une vitrine qui s\'éclaire sous vos doigts.',d:'Les bijoux se révèlent dans la vitrine, la loupe dévoile chaque détail et le client dessine sa bague.',f:['Tout ce qu\'il y a dans Vitrine','Vitrine interactive et loupe','Bague sur mesure avec estimation','Demande de rendez-vous en boutique','Textes rédigés pour vous'],i:'vous voulez une expérience à la hauteur de vos créations.'}}
 };
 let psec='snack';
 const pVp=$('#pVp'),brw=$('#brw');let pk='s',pdev='pc';
@@ -1634,6 +1652,22 @@ f.addEventListener('submit',async e=>{e.preventDefault();m.className='msg';
   btn.disabled=false});
 
 if(innerWidth<720){pdev='ph';brw.classList.add('ph');$$('#pSeg button').forEach(x=>x.classList.toggle('on',x.dataset.d==='ph'))}
+/* ===== téléphone : une section à la fois, dock en bas (comme dans les démos) ===== */
+const SG=[['Accueil',['#hero','#comment']],['Formules',['#tarifs','#formules']],['Démos',['#demos']],['Pourquoi',['#avant-apres','#pourquoi']],['FAQ',['#faq']],['Contact',['#contact','footer']]].map(([l,s])=>({l,els:s.map(x=>$(x)).filter(Boolean)}));
+const smq=matchMedia('(max-width:760px)');let scur=0;
+const sdock=document.createElement('nav');sdock.className='sdock';sdock.setAttribute('aria-label','Sections du site');
+SG.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=g.l;b.onclick=()=>sShow(i);sdock.appendChild(b)});document.body.appendChild(sdock);
+function sShow(i,keep){if(!smq.matches)return;const ch=i!==scur;scur=i;
+  SG.forEach((g,k)=>g.els.forEach(e=>{e.classList.toggle('s-off',k!==i);if(ch||!keep)e.classList.toggle('s-on',k===i)}));
+  $$('.s-pad').forEach(e=>e.classList.remove('s-pad'));const g=SG[i];g.els[g.els.length-1].classList.add('s-pad');
+  [...sdock.children].forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i?'true':'false')});
+  if(!keep)scrollTo({top:0,behavior:'instant'});const b=sdock.children[i];sdock.scrollTo({left:b.offsetLeft-(sdock.clientWidth-b.offsetWidth)/2,behavior:RM?'auto':'smooth'})}
+function sSet(){if(smq.matches){document.documentElement.dataset.sshell='';sShow(scur,true)}else{delete document.documentElement.dataset.sshell;$$('.s-off,.s-on,.s-pad').forEach(e=>e.classList.remove('s-off','s-on','s-pad'))}}
+sSet();smq.addEventListener('change',sSet);
+/* les liens internes (menu, boutons) ouvrent la bonne section au lieu de faire défiler */
+document.addEventListener('click',e=>{if(!smq.matches||e.defaultPrevented)return;const a=e.target.closest('a[href^="#"]');if(!a||a.closest('.ms'))return;const sel=a.getAttribute('href');if(sel.length<2)return;
+  if(sel==='#top'){e.preventDefault();sShow(0);return}let tg;try{tg=$(sel)}catch(_){return}if(!tg)return;
+  const i=SG.findIndex(g=>g.els.some(el=>el===tg||el.contains(tg)));if(i<0)return;e.preventDefault();sShow(i);if(tg!==SG[i].els[0])tg.scrollIntoView({block:'start',behavior:'instant'})});
 stars();
 /* les démos ne sont montées qu'à l'approche de leur section : le chargement reste léger */
 let baOn=false,pOn=false;
