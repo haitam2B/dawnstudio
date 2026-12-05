@@ -54,7 +54,7 @@ h1 em{display:block;font-style:italic;color:var(--acc2)}
 @keyframes fl{50%{transform:translateY(-10px) rotate(-1deg)}}
 .bur img{display:block;width:100%}
 .cap{position:absolute;left:18px;bottom:14px}.cap small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em}.cap b{font-family:var(--cd);font-size:22px;font-weight:800;text-transform:uppercase}
-/* vue éclatée (Signature) */
+/* vue éclatée (Premium) */
 .exp{position:relative;aspect-ratio:782/671}
 .exp img{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(var(--t) 0 var(--b) 0);transform:translateY(var(--y)) rotate(-3deg);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .exp.closed img{transform:translateY(0) rotate(-3deg)}
@@ -147,7 +147,7 @@ body{--dock:var(--btn);--dockt:var(--btnt)}
 <div class="w">
 <nav><a href="#haut" class="logo"><svg><use href="#star"/></svg>STAR BURGER</a>
   <div class="nl"><a href="#carte">La carte</a><a href="#comptoir">Le comptoir</a><a href="#lab" class="sig">Smash Lab</a></div>
-  <div class="nr"><select class="tier" id="tier" aria-label="Formule"><option value="essentials">Essentials</option><option value="business">Business</option><option value="signature">Signature</option></select><button class="sac" id="sacBtn">Sac<b id="sacN">0</b></button></div></nav>
+  <div class="nr"><select class="tier" id="tier" aria-label="Formule"><option value="essentials">Essentiel</option><option value="business">Vitrine</option><option value="signature">Premium</option></select><button class="sac" id="sacBtn">Sac<b id="sacN">0</b></button></div></nav>
 <div class="hero">
   <div><p class="eye mono" id="eye"></p><h1 id="h1"></h1><p class="lead" id="lead"></p><div class="ctas"><button class="btn" id="cta1"></button><a class="ul" id="cta2"></a></div></div>
   <div class="card" id="card">
@@ -162,7 +162,7 @@ body{--dock:var(--btn);--dockt:var(--btnt)}
 </div>
 <div class="tk" aria-hidden="true"><div id="tk"></div></div>
 
-<section class="lab" id="lab"><div class="w"><p class="mono">Smash Lab · Signature</p><h2>Compose<br>ta recette<i>.</i></h2>
+<section class="lab" id="lab"><div class="w"><p class="mono">Smash Lab · Premium</p><h2>Compose<br>ta recette<i>.</i></h2>
   <div class="lb" style="margin-top:30px"><div class="card"><div class="bur exp" id="lexp" style="left:14%;top:10%;width:74%"></div><div class="cap"><small>VUE ÉCLATÉE</small><b>Smash Lab</b></div></div>
   <div class="opt">
     <h4>La base</h4><div class="ch" data-k="base"><button class="on" data-v="Simple" data-p="8.9">Simple · 8,90 €</button><button data-v="Double" data-p="10.9">Double · 10,90 €</button></div>
@@ -201,9 +201,9 @@ function phoneShell(root,groups,opt){opt=opt||{};groups=groups.filter(g=>g.els.l
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const T={essentials:{eye:'Smash burgers • La Ciotat',h1:'Smash<em>cosmique.</em>',lead:'Des steaks saisis à la minute, du cheddar fondant et notre sauce Star. Bienvenue au comptoir.',c1:'Explorer la carte',c2:'Le comptoir',h2:'#comptoir',cap:['AU MENU','Original Smash'],foot:'Essentials · 500 €'},
- business:{eye:'Click & collect • La Ciotat',h1:'Smash<em>à emporter.</em>',lead:'Ton smash préféré, tes sides et un créneau de retrait. Prépare ton sac avant de passer au comptoir.',c1:'Préparer mon sac',c2:'Le comptoir',h2:'#comptoir',cap:['AU MENU','Original Smash'],foot:'Business · 990 €'},
- signature:{eye:'Smash Lab • La Ciotat',h1:'Ton smash.<em>Tes règles.</em>',lead:'Simple ou double, doux ou pimenté. Compose ta recette, garde-la en mémoire et retrouve-la dans ton sac.',c1:'Composer mon burger',c2:'Voir la carte',h2:'#carte',cap:['VUE ÉCLATÉE','Smash Lab'],foot:'Signature · 1 990 €'}};
+const T={essentials:{eye:'Smash burgers • La Ciotat',h1:'Smash<em>cosmique.</em>',lead:'Des steaks saisis à la minute, du cheddar fondant et notre sauce Star. Bienvenue au comptoir.',c1:'Explorer la carte',c2:'Le comptoir',h2:'#comptoir',cap:['AU MENU','Original Smash'],foot:'Essentiel · 690 €'},
+ business:{eye:'Click & collect • La Ciotat',h1:'Smash<em>à emporter.</em>',lead:'Ton smash préféré, tes sides et un créneau de retrait. Prépare ton sac avant de passer au comptoir.',c1:'Préparer mon sac',c2:'Le comptoir',h2:'#comptoir',cap:['AU MENU','Original Smash'],foot:'Vitrine · 1 190 €'},
+ signature:{eye:'Smash Lab • La Ciotat',h1:'Ton smash.<em>Tes règles.</em>',lead:'Simple ou double, doux ou pimenté. Compose ta recette, garde-la en mémoire et retrouve-la dans ton sac.',c1:'Composer mon burger',c2:'Voir la carte',h2:'#carte',cap:['VUE ÉCLATÉE','Smash Lab'],foot:'Premium · 1 790 €'}};
 const M={b:[['Original Smash',9.9,'Double bœuf smashé, cheddar, salade, tomate, oignon et sauce Star.','sb-original',['Pain brioché','2 steaks de bœuf 80 g','Cheddar affiné','Salade, tomate, oignon blanc','Pickles','Sauce Star maison']],
  ['Eclipse Pepper',10.9,'Bœuf grillé, cheddar, oignons rouges, salade et crème au poivre.','sb-eclipse',['Pain brioché au sésame','Steak de bœuf 150 g','Cheddar, bacon croustillant','Oignons rouges, salade','Crème au poivre']],
  ['Comet Chicken',10.5,'Poulet croustillant, coleslaw acidulé et sauce piment doux.','sb-comet',['Pain brioché','Filet de poulet pané','Coleslaw acidulé','Pickles, ciboule','Sauce piment doux']]],
