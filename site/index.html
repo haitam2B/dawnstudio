@@ -141,6 +141,21 @@ header{position:fixed;inset:0 0 auto;z-index:40;height:48px;background:rgba(22,2
 .rec small{display:block;color:var(--dim);font-size:.8rem}.rec b{font-size:1.05rem}
 .rec .p{font-size:2rem;font-weight:600;letter-spacing:-.03em}
 
+
+/* formules en vrai : une image, trois versions */
+.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2.4vw,32px);max-width:980px;margin:0 auto;padding:clamp(16px,3vw,40px);border-radius:30px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.08)}
+.f3c{margin:0;display:flex;flex-direction:column;gap:14px}
+.f3ph{border-radius:clamp(14px,2.6vw,34px);overflow:hidden;border:clamp(3px,.6vw,7px) solid #111;background:#111;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.f3ph img{display:block;width:100%;height:auto;aspect-ratio:390/832}
+.rec3 .f3ph{outline:3px solid var(--gold2);outline-offset:3px}
+.f3c figcaption{display:flex;flex-direction:column;gap:4px;text-align:center;align-items:center}
+.f3n{font-weight:600;font-size:clamp(.82rem,1.6vw,1.05rem)}
+.f3c{position:relative}.f3b{position:absolute;top:0;left:50%;translate:-50% -55%;z-index:2;background:var(--gold2);color:#000;font-size:clamp(.6rem,1.1vw,.75rem);font-weight:600;padding:.3em .8em;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px rgba(240,168,60,.4)}
+.f3c b{font-size:clamp(1.05rem,2.6vw,1.7rem);letter-spacing:-.02em}
+.f3c ul{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:3px;font-size:clamp(.68rem,1.3vw,.86rem);color:var(--dim);line-height:1.3}
+.f3c .lnk{font-size:clamp(.72rem,1.3vw,.9rem)}
+@media (max-width:560px){.f3{border-radius:22px;padding:12px 10px 16px;gap:8px}}
+
 /* avant / après */
 .ba{position:relative;aspect-ratio:16/10;border-radius:30px;overflow:hidden;--p:50%;background:#ddd;-webkit-user-select:none;user-select:none;touch-action:pan-y;cursor:ew-resize;box-shadow:0 30px 80px rgba(0,0,0,.14)}
 .ba .vp{pointer-events:none}
@@ -1048,24 +1063,19 @@ body:has(.mod.on) .sdock,header.open~main~.sdock{display:none!important}
 
   <section class="sec g" id="formules">
     <div class="wrap">
-      <div class="head rv"><p class="eye">Les formules en vrai</p><h2>Un commerce. Trois formules.</h2><p>Choisissez un métier, puis passez d'Essentiel à Premium. Même commerce, trois niveaux d'ambition.</p></div>
-      <div class="seg2 rv" id="pSec" role="tablist" aria-label="Métier"><button data-s="bijou">Bijouterie</button><button data-s="snack" class="on">Snack</button><button data-s="garage">Garage</button><button data-s="barber">Barber</button><button data-s="coffee">Coffee shop</button></div>
-      <div class="seg3 rv" id="pTabs" role="tablist" aria-label="Formule"><button data-p="e" role="tab">Essentiel <small>690 €</small></button><button data-p="b" role="tab">Vitrine <small>1 190 €</small></button><button data-p="s" role="tab" class="on">Premium <small>1 790 €</small></button></div>
-      <div class="cmp">
-        <div class="brw rv" id="brw">
-          <div class="bbar"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="pUrl">smashclub.fr</span><div class="seg" id="pSeg"><button class="on" data-d="pc">Ordinateur</button><button data-d="ph">Téléphone</button></div></div>
-          <div class="scrn"><div class="vp scroll" id="pVp"></div></div>
-          <p class="hint">Faites défiler, touchez, faites glisser : le site fonctionne.</p>
-        </div>
-        <aside class="pside rv" id="pSide" aria-live="polite"></aside>
+      <div class="head rv"><p class="eye">Les formules en vrai</p><h2>Un commerce. Trois formules.</h2><p>Le même snack, en Essentiel, Vitrine et Premium. Chaque formule reprend la précédente et va plus loin.</p></div>
+      <div class="f3 rv">
+        <figure class="f3c"><div class="f3ph"><img src="img/sb-formule-e.webp" alt="Star Burger en formule Essentiel, sur téléphone" width="390" height="832" loading="lazy" decoding="async"></div><figcaption><span class="f3n">Essentiel</span><b>690 €</b><ul><li>Carte en photos, avec prix</li><li>Horaires et adresse</li></ul><a href="#contact" class="lnk" data-pf="Essentiel">Choisir Essentiel ›</a></figcaption></figure>
+        <figure class="f3c rec3"><span class="f3b">Recommandé</span><div class="f3ph"><img src="img/sb-formule-b.webp" alt="Star Burger en formule Vitrine, sur téléphone" width="390" height="832" loading="lazy" decoding="async"></div><figcaption><span class="f3n">Vitrine</span><b>1 190 €</b><ul><li>Jusqu'à 5 pages</li><li>Formulaire de contact</li><li>Fiche Google</li></ul><a href="#contact" class="lnk" data-pf="Vitrine">Choisir Vitrine ›</a></figcaption></figure>
+        <figure class="f3c"><div class="f3ph"><img src="img/sb-formule-s.webp" alt="Star Burger en formule Premium, sur téléphone" width="390" height="832" loading="lazy" decoding="async"></div><figcaption><span class="f3n">Premium</span><b>1 790 €</b><ul><li>Commande en ligne</li><li>Composer son burger</li><li>Animations</li></ul><a href="#contact" class="lnk" data-pf="Premium">Choisir Premium ›</a></figcaption></figure>
       </div>
-      <p class="fine c">Démos conceptuelles. La commande, le paiement, le suivi en direct ou la réservation s'appuient sur un outil spécialisé (caisse, agenda, paiement) : son coût éventuel est indiqué clairement dans le devis.</p>
+      <p class="fine c">Démo conceptuelle, entreprise fictive. La commande, le paiement, le suivi en direct ou la réservation s'appuient sur un outil spécialisé (caisse, agenda, paiement) : son coût éventuel est indiqué clairement dans le devis.</p>
     </div>
   </section>
 
   <section class="sec" id="demos">
     <div class="wrap head rv"><h2>Des démos qui font dire « waouh ».</h2><p>Cinq commerces, cinq univers. Ouvrez-les, touchez, faites défiler : tout fonctionne.</p></div>
-    <div class="tiles swipe"><article class="tile rv big"><img src="img/bijou-boucles.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Nouveau · Bijouterie</p><h3>Ophélie</h3><p>Une vitrine qui s'éclaire sous vos doigts.</p><div class="t-cta"><button class="btn" data-open="bijou">Voir la démo</button><button class="lnk" data-cmp="bijou">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/sb-original.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Snack · fast-food</p><h3>Star Burger</h3><p>Compose ton smash, retrouve-le dans ton sac.</p><div class="t-cta"><button class="btn" data-open="snack">Voir la démo</button><button class="lnk" data-cmp="snack">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/barber-salon.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Barber · coiffure</p><h3>Maison Fade</h3><p>Le rendez-vous, composé sur mesure.</p><div class="t-cta"><button class="btn" data-open="barber">Voir la démo</button><button class="lnk" data-cmp="barber">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/apex-hero.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Garage · mécanique</p><h3>Atelier Apex</h3><p>Explorez le véhicule, composez votre devis.</p><div class="t-cta"><button class="btn" data-open="garage">Voir la démo</button><button class="lnk" data-cmp="garage">Les 3 formules ›</button></div></div></article><article class="tile rv"><img src="img/cafe-salle.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Coffee shop · café</p><h3>Grain de Ciel</h3><p>La tasse se remplit pendant que vous composez.</p><div class="t-cta"><button class="btn" data-open="coffee">Voir la démo</button><button class="lnk" data-cmp="coffee">Les 3 formules ›</button></div></div></article></div>
+    <div class="tiles swipe"><article class="tile rv big"><img src="img/bijou-boucles.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Nouveau · Bijouterie</p><h3>Ophélie</h3><p>Une vitrine qui s'éclaire sous vos doigts.</p><div class="t-cta"><button class="btn" data-open="bijou">Voir la démo</button></div></div></article><article class="tile rv"><img src="img/sb-original.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Snack · fast-food</p><h3>Star Burger</h3><p>Compose ton smash, retrouve-le dans ton sac.</p><div class="t-cta"><button class="btn" data-open="snack">Voir la démo</button></div></div></article><article class="tile rv"><img src="img/barber-salon.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Barber · coiffure</p><h3>Maison Fade</h3><p>Le rendez-vous, composé sur mesure.</p><div class="t-cta"><button class="btn" data-open="barber">Voir la démo</button></div></div></article><article class="tile rv"><img src="img/apex-hero.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Garage · mécanique</p><h3>Atelier Apex</h3><p>Explorez le véhicule, composez votre devis.</p><div class="t-cta"><button class="btn" data-open="garage">Voir la démo</button></div></div></article><article class="tile rv"><img src="img/cafe-salle.jpg" alt="" loading="lazy" decoding="async"><div class="tt"><p class="t-eye">Coffee shop · café</p><h3>Grain de Ciel</h3><p>La tasse se remplit pendant que vous composez.</p><div class="t-cta"><button class="btn" data-open="coffee">Voir la démo</button></div></div></article></div>
     <p class="fine wrap c">Démos conceptuelles, entreprises fictives. Photos libres de droits.</p>
   </section>
 
@@ -1564,7 +1574,6 @@ $('#modSeg').onclick=e=>{const b=e.target.closest('button');if(b)setDev(b.datase
 $('#modX').onclick=closeDemo;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mod.classList.contains('on'))closeDemo()});
 $('#modWant').onclick=()=>{want(mk);closeDemo()};
-document.addEventListener('click',e=>{const c=e.target.closest('[data-cmp]');if(!c)return;psec=c.dataset.cmp;pShow('s');if(smq.matches){sShow(1);$('#formules').scrollIntoView({behavior:'instant'})}else $('#formules').scrollIntoView({behavior:RM?'auto':'smooth'})});
 document.addEventListener('click',e=>{if(e.target.closest('.ms'))return;const o=e.target.closest('[data-open]');if(o)openDemo(o.dataset.open);
   const w=e.target.closest('[data-want]');if(w)want(w.dataset.want)});
 function want(k){$('#fa').value=D[k].k;$('#fp').value=D[k].plan;const t=$('#f textarea');if(!t.value)t.value='J\'aimerais un site comme la démo '+D[k].n+' pour mon entreprise.'}
@@ -1612,21 +1621,7 @@ const PF={
   s:{h:'Une vitrine qui s\'éclaire sous vos doigts.',d:'Les bijoux se révèlent dans la vitrine, la loupe dévoile chaque détail et le client dessine sa bague.',f:['Tout ce qu\'il y a dans Vitrine','Vitrine interactive et loupe','Bague sur mesure avec estimation','Demande de rendez-vous en boutique','Textes rédigés pour vous'],i:'vous voulez une expérience à la hauteur de vos créations.'}}
 };
 let psec='snack';
-const pVp=$('#pVp'),brw=$('#brw');let pk='s',pdev='pc';
-function pShow(k,quiet){pk=k;pOn=true;const d=PF[psec][k],nm=PL[k][0];
-  $$('#pTabs button').forEach(b=>{const on=b.dataset.p===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-  $$('#pSec button').forEach(b=>{const on=b.dataset.s===psec;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-  mount(pVp,psec+(k==='b'?'':'-'+k),pdev==='ph'?390:1280);pVp.scrollTop=0;
-  $('#pUrl').textContent=PF[psec].u;
-  $('#pSide').innerHTML='<span class="lab">'+D[psec].n+' · Formule '+nm+'</span><h3>'+d.h+'</h3><p class="dsc">'+d.d+'</p><button class="more" data-more>Ce qui est inclus +</button><ul class="ck">'+d.f.map((x,i)=>'<li'+(k!=='e'&&i>0?' class="new"':'')+'>'+x+'</li>').join('')+'</ul><p class="ideal"><b>Idéal si</b> '+d.i+'</p><div class="rec"><div><small>Prix de la formule</small><b>'+nm+'</b></div><div class="p">'+PL[k][1]+'</div></div><a href="#contact" class="btn btn-v" data-pf="'+nm+'">Je veux ce niveau</a>';
-  if(!RM&&!quiet)[pVp,$('#pSide')].forEach(el=>el.animate([{opacity:.1},{opacity:1}],{duration:450}));
-}
-$('#pSec').onclick=e=>{const b=e.target.closest('button');if(b){psec=b.dataset.s;pShow(pk)}};
-
-pVp.addEventListener('scroll',()=>{const m=pVp.firstElementChild;if(m)m.style.setProperty('--sy',pVp.scrollTop/(parseFloat(m.style.zoom)||1))},{passive:true});
-$('#pTabs').onclick=e=>{const b=e.target.closest('button');if(b)pShow(b.dataset.p)};
-$('#pSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;pdev=b.dataset.d;brw.classList.toggle('ph',pdev==='ph');$$('#pSeg button').forEach(x=>x.classList.toggle('on',x===b));setTimeout(()=>pShow(pk,true),RM?0:350)};
-document.addEventListener('click',e=>{const w=e.target.closest('[data-pf]');if(!w)return;$('#fa').value=D[psec].k;$('#fp').value=w.dataset.pf;const t=$('#f textarea');if(!t.value)t.value='J\'aimerais un site de niveau '+w.dataset.pf+' pour mon entreprise.'});
+document.addEventListener('click',e=>{const w=e.target.closest('[data-pf]');if(!w)return;$('#fp').value=w.dataset.pf;const t=$('#f textarea');if(!t.value)t.value='J\'aimerais un site de niveau '+w.dataset.pf+' pour mon entreprise.'});
 
 const hd=$('#hd'),bg=$('#bg');
 bg.onclick=()=>{const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
@@ -1655,7 +1650,6 @@ f.addEventListener('submit',async e=>{e.preventDefault();m.className='msg';
   catch(_){m.innerHTML='L\'envoi n\'a pas fonctionné. Écrivez-nous à <a href="mailto:contact.studiodawn@gmail.com">contact.studiodawn@gmail.com</a>.';m.classList.add('ko')}
   btn.disabled=false});
 
-if(innerWidth<720){pdev='ph';brw.classList.add('ph');$$('#pSeg button').forEach(x=>x.classList.toggle('on',x.dataset.d==='ph'))}
 /* ===== téléphone : une section à la fois, dock en bas (comme dans les démos) ===== */
 const SG=[['Accueil',['#hero','#comment']],['Formules',['#tarifs','#formules']],['Démos',['#demos']],['Pourquoi',['#avant-apres','#pourquoi']],['FAQ',['#faq']],['Contact',['#contact','footer']]].map(([l,s])=>({l,els:s.map(x=>$(x)).filter(Boolean)}));
 const smq=matchMedia('(max-width:760px)');let scur=0;
@@ -1674,10 +1668,10 @@ document.addEventListener('click',e=>{if(!smq.matches||e.defaultPrevented)return
   const i=SG.findIndex(g=>g.els.some(el=>el===tg||el.contains(tg)));if(i<0)return;e.preventDefault();sShow(i);if(tg!==SG[i].els[0])tg.scrollIntoView({block:'start',behavior:'instant'})});
 stars();
 /* les démos ne sont montées qu'à l'approche de leur section : le chargement reste léger */
-let baOn=false,pOn=false;
+let baOn=false;
 function near(el,fn){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();fn()}},{rootMargin:'900px 0px'});o.observe(el)}
-near(ba,()=>{baOn=true;baMount()});near($('#formules'),()=>{if(!pOn)pShow(pk,true)});
-let rt=0,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{stars();if(mod.classList.contains('on'))mount(mvp,(EXT[mk]?mk+'-s':mk),mdev==='ph'?390:1100);if(baOn)baMount();if(pOn)pShow(pk,true)},200)});
+near(ba,()=>{baOn=true;baMount()});
+let rt=0,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{stars();if(mod.classList.contains('on'))mount(mvp,(EXT[mk]?mk+'-s':mk),mdev==='ph'?390:1100);if(baOn)baMount()},200)});
 })();
 
 </script>
