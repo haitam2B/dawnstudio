@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Star Burger — Smash burgers · La Ciotat</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Star Burger, snack fictif : la carte des smash burgers avec les prix, les horaires et l’adresse. Démo DAWN Studio en Essentiel et en Vitrine.">
 <style>
 @font-face{font-family:'Barlow Condensed';src:url(../fonts/barlow-condensed-latin-800-normal.woff2) format('woff2');font-weight:700 900;font-display:swap}
 @font-face{font-family:'Barlow Condensed';src:url(../fonts/barlow-condensed-latin-800-italic.woff2) format('woff2');font-weight:700 900;font-style:italic;font-display:swap}
@@ -55,7 +56,7 @@ h1 em{display:block;font-style:italic;color:var(--acc2)}
 .bur{position:absolute;left:18%;top:14%;width:70%;filter:drop-shadow(0 24px 30px rgba(0,0,0,.3));animation:fl 6s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-10px) rotate(-1deg)}}
 .bur img{display:block;width:100%}
-.cap{position:absolute;left:18px;bottom:14px}.cap small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em}.cap b{font-family:var(--cd);font-size:22px;font-weight:800;text-transform:uppercase}
+.cap{position:absolute;left:18px;bottom:14px}.cap small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.16em}.cap b{font-family:var(--cd);font-size:22px;font-weight:800;text-transform:uppercase}
 /* vue éclatée (Premium) */
 .exp{position:relative;aspect-ratio:782/671}
 .exp img{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(var(--t) 0 var(--b) 0);transform:translateY(var(--y)) rotate(-3deg);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
@@ -156,7 +157,7 @@ body{--dock:var(--btn);--dockt:var(--btnt)}
     <svg class="orb" viewBox="0 0 680 600" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.6)"><ellipse cx="340" cy="320" rx="330" ry="130" transform="rotate(-28 340 320)"/><ellipse cx="380" cy="300" rx="260" ry="210" transform="rotate(-10 380 300)" stroke-opacity=".5"/></svg>
     <span class="plus l">+</span><span class="plus r">+</span>
     <svg class="sp a" viewBox="0 0 40 40"><use href="#star"/></svg><svg class="sp b" viewBox="0 0 40 40"><use href="#star"/></svg>
-    <svg class="bad" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#1f1d1b"/><defs><path id="bc" d="M50 50m-34 0a34 34 0 1 1 68 0a34 34 0 1 1-68 0"/></defs><text fill="#f7f4ee" font-family="Courier New,monospace" font-size="10.5" font-weight="700" letter-spacing="3"><textPath href="#bc">•STAR BURGER • LA CIOTAT </textPath></text><circle cx="50" cy="50" r="22" fill="none" stroke="#f7f4ee" stroke-width="1.5"/><path d="M50 33l4.8 10.5 11.4 1.2-8.5 7.7 2.4 11.2L50 58l-10.1 5.6 2.4-11.2-8.5-7.7 11.4-1.2z" fill="#f7f4ee"/></svg>
+    <svg class="bad" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#1f1d1b"/><defs><path id="bc" d="M50 50m-34 0a34 34 0 1 1 68 0a34 34 0 1 1-68 0"/></defs><text fill="#f7f4ee" font-family="Courier New,monospace" font-size="12" font-weight="700"><textPath href="#bc" textLength="210" lengthAdjust="spacing">•STAR BURGER • LA CIOTAT </textPath></text><circle cx="50" cy="50" r="22" fill="none" stroke="#f7f4ee" stroke-width="1.5"/><path d="M50 33l4.8 10.5 11.4 1.2-8.5 7.7 2.4 11.2L50 58l-10.1 5.6 2.4-11.2-8.5-7.7 11.4-1.2z" fill="#f7f4ee"/></svg>
     <div class="bur" id="bur"></div>
     <div class="cap"><small id="capS">AU MENU</small><b id="capB">Original Smash</b></div>
   </div>
@@ -214,6 +215,7 @@ const M={b:[['Original Smash',9.9,'Double bœuf smashé, cheddar, salade, tomate
  d:[['Solar Fizz',3.5,'Orange et citron vert, eau pétillante, sans alcool. 33 cl.','sb-fizz',['Jus d’orange pressé','Citron vert','Eau pétillante']]]};
 const eur=v=>v.toFixed(2).replace('.',',')+' €';
 let tier=(location.hash.match(/edition-(\w+)/)||[])[1];if(!T[tier])tier='essentials';
+if(tier==='signature'){location.replace('star-burger-premium.html');return}
 document.body.dataset.tier=tier;const t=T[tier];$('#tier').value=tier;
 $('#eye').textContent=t.eye;$('#h1').innerHTML=t.h1;$('#lead').textContent=t.lead;$('#cta1').textContent=t.c1;$('#cta2').textContent=t.c2;$('#cta2').href=t.h2;
 $('#capS').textContent=t.cap[0];$('#capB').textContent=t.cap[1];$('#foot').textContent=t.foot;
@@ -226,7 +228,7 @@ const S=[[0,30],[30,47],[47,62],[62,74],[74,100]];
 function exploded(el,gap){el.classList.add('exp');el.innerHTML=S.map((s,i)=>`<img src="../img/sb-burger-cut.webp" alt="" style="--t:${s[0]}%;--b:${100-s[1]}%;--y:${((i-2)*gap).toFixed(0)}px">`).join('')}
 if(tier==='signature'){exploded($('#bur'),22);$('#bur').style.cssText='left:14%;top:8%;width:74%'}else $('#bur').innerHTML='<img src="../img/sb-burger-cut.webp" alt="Original Smash : double steak, cheddar, sauce Star">';
 if($('#lexp'))exploded($('#lexp'),18);
-$('#tier').onchange=e=>{location.hash='edition-'+e.target.value;location.reload()};
+$('#tier').onchange=e=>{if(e.target.value==='signature'){location.href='star-burger-premium.html';return}location.hash='edition-'+e.target.value;location.reload()};
 /* carte */
 let cat='b';
 function grid(){$('#grid').innerHTML=M[cat].map((m,i)=>`<article class="it" style="animation-delay:${i*70}ms"><img src="../img/${m[3]}.jpg" alt="${m[0]}" loading="lazy"><div class="c"><div class="r"><h3>${m[0]}</h3><span class="p">${eur(m[1])}</span></div><p>${m[2]}</p><button class="ul" data-i="${i}">${tier==='signature'?'Ajouter au sac':'Voir la recette'}</button></div></article>`).join('')}

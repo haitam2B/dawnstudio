@@ -583,7 +583,7 @@ p{margin:0 0 1em}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 
-<script>try{var v=(location.hash||'').slice(1),V=['accueil','carte','compose','snack','infos'],C={panier:'compose',tacos:'carte',berlinois:'carte',crousty:'carte',burgers:'carte',bowls:'carte',salades:'carte',accompagnements:'carte',enfants:'carte',boissons:'carte',desserts:'carte'};document.documentElement.setAttribute('data-vue',V.indexOf(v)>=0?v:(C[v]||'accueil'));if(!sessionStorage.getItem('fe-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
+<script>try{var v=(location.hash||'').slice(1),V=['accueil','carte','compose','snack','infos'],C={panier:'compose',tacos:'carte',berlinois:'carte',crousty:'carte',burgers:'carte',bowls:'carte',salades:'carte',accompagnements:'carte',enfants:'carte',boissons:'carte',desserts:'carte'};document.documentElement.setAttribute('data-vue',V.indexOf(v)>=0?v:(C[v]||'accueil'));if(!sessionStorage.getItem('nova-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -779,7 +779,7 @@ p{margin:0 0 1em}
       <h2 class="sr-only">312 avis clients</h2>
       <p class="avis-chiffre" data-compte="312" aria-hidden="true">312</p>
       <p aria-hidden="true">avis clients</p>
-      <p class="chapo" style="margin:0 0 22px">Plus de quatre cents clients ont pris le temps d'écrire. Va lire ce qu'ils en disent.</p>
+      <p class="chapo" style="margin:0 0 22px">Plus de trois cents clients ont pris le temps d'écrire. Va lire ce qu'ils en disent.</p>
       <a class="btn btn-ligne" href="#" target="_blank" rel="noopener noreferrer">Lire les avis<svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg><span class="sr-only"> (nouvel onglet)</span></a>
     </div>
     <div class="bloc revele">
@@ -1371,7 +1371,7 @@ p{margin:0 0 1em}
   /* ---------- Ouverture ---------- */
   function ouverture() {
     if (!root.classList.contains('intro')) return;
-    try { sessionStorage.setItem('fe-intro', '1'); } catch (e) {}
+    try { sessionStorage.setItem('nova-intro', '1'); } catch (e) {}
     var ecran = $('.intro-ecran'), fini = false;
     if (!ecran) { root.classList.remove('intro'); return; }
     function fin() {
@@ -1386,7 +1386,7 @@ p{margin:0 0 1em}
   }
 
   /* ---------- Panier (localStorage) ---------- */
-  var CLE = 'fe-panier', panier = lire(), dernierAjout = null;
+  var CLE = 'nova-panier', panier = lire(), dernierAjout = null;
   function lire() {
     try {
       var v = JSON.parse(localStorage.getItem(CLE) || '[]');

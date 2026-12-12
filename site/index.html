@@ -4,415 +4,528 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DAWN Studio · Votre site, en pleine lumière</title>
+<meta name="description" content="DAWN Studio crée des sites modernes, rapides et simples pour les commerçants. Prix fixes, livrés clés en main. Partout en France, en visio ou par téléphone.">
+<link rel="canonical" href="https://studiodawn.fr/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="DAWN Studio">
+<meta property="og:title" content="DAWN Studio · Votre site, en pleine lumière">
+<meta property="og:description" content="Des sites modernes, rapides et simples pour les commerçants. Prix fixes, livrés clés en main.">
+<meta property="og:url" content="https://studiodawn.fr/">
+<meta property="og:image" content="https://studiodawn.fr/img/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="DAWN Studio crée des sites modernes, rapides et simples pour les commerçants. Prix fixes, livrés clés en main. Basés à La Ciotat, partout en France.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#faf8f4">
-<style>
-@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2")}
-:root{
-  --fond:#faf8f4;--encre:#1d1d1f;--doux:#4a4a50;--pale:#6e6e73;--trait:rgba(0,0,0,.08);
-  --or:#f0a83c;--or-t:#9a5a08;
-  --mat:rgba(255,255,255,.62);--mat-b:rgba(255,255,255,.85);
-  --verre:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.42));
-  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI Variable Display","Segoe UI",Inter,"Helvetica Neue",Arial,sans-serif;
-  --it:"Cormorant Garamond",Georgia,serif;
-  --r-l:28px;--r-m:20px;
-  --ease:cubic-bezier(.2,.8,.2,1);
-  --ombre:0 1px 2px rgba(60,40,10,.04),0 12px 40px rgba(60,40,10,.08);
-}
-*{box-sizing:border-box}
-html{background:var(--fond);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--sf);color:var(--encre);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:transparent}
-img{display:block;max-width:100%}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--or-t);outline-offset:3px;border-radius:12px}
-
-/* ---------- fond ---------- */
-.fond{position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 50% at 75% 45%,rgba(240,168,60,.16),transparent 70%),var(--fond)}
-#scene{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;display:none;opacity:0;transition:opacity 1s}
-.gl #scene{display:block}.gl #scene.pret{opacity:1}
-
-/* ---------- verre : couche fonctionnelle ---------- */
-.verre{position:relative;background:var(--verre);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border:1px solid rgba(255,255,255,.9);
-  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.03),0 8px 28px rgba(60,40,10,.10)}
-.verre::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(140px circle at var(--x,50%) var(--y,0%),rgba(255,255,255,.9),transparent 70%);opacity:var(--o,0);mix-blend-mode:soft-light;transition:opacity .35s}
-/* matière : couche de contenu */
-.mat{background:var(--mat);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);border:1px solid var(--mat-b);border-radius:var(--r-l);box-shadow:var(--ombre)}
-
-/* ---------- en-tête ---------- */
-header{position:fixed;top:14px;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none;padding:0 14px}
-.barre{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px}
-.marque{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:16px;letter-spacing:-.01em;margin-right:10px;white-space:nowrap}
-.marque b{font-weight:650}
-.nav{display:flex;position:relative;list-style:none;margin:0;padding:0}
-.nav a{position:relative;z-index:1;display:block;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;color:var(--doux);transition:color .3s}
-.nav a[aria-current="true"]{color:var(--encre)}
-.pastille{position:absolute;top:0;left:0;height:100%;width:0;border-radius:999px;background:rgba(0,0,0,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);opacity:0;pointer-events:none;list-style:none}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px/1 var(--sf);text-decoration:none;cursor:pointer;border:0;color:var(--encre);white-space:nowrap;transition:transform .35s var(--ease),background .3s}
-.btn:active{transform:scale(.97)}
-.btn.or{color:#1d1205;background:linear-gradient(180deg,#ffd994 0%,#f5b04a 60%,#ee9d32 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 20px rgba(240,168,60,.35)}
-.btn.noir{color:#fff;background:var(--encre)}
-.btn.ghost{background:rgba(0,0,0,.05)}.btn.ghost:hover{background:rgba(0,0,0,.08)}
-.btn.petit{min-height:38px;padding:0 16px;font-size:14px}
-.fl{font-size:.95em;transition:transform .35s var(--ease)}
-.btn:hover .fl{transform:translate(2px,2px)}
-
-/* barre d'onglets sur téléphone */
-.onglets{display:none}
-@media (max-width:860px){
-  .barre .nav{display:none}
-  .onglets{display:block;position:fixed;left:0;right:0;margin:0 auto;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;padding:4px;border-radius:999px;width:min(440px,calc(100% - 20px))}
-  .onglets ul{display:flex;list-style:none;margin:0;padding:0;position:relative}
-  .onglets li:not(.pastille){flex:1 1 auto}
-  .onglets a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;border-radius:999px;font-size:12px;font-weight:600;text-decoration:none;color:var(--doux)}
-  .onglets a[aria-current="true"]{color:var(--encre)}
-}
-
-/* ---------- mise en page ---------- */
-main{position:relative}
-.chap{position:relative;min-height:100svh;padding:140px 0 120px}
-.wrap{width:min(1180px,100% - 48px);margin:0 auto}
-.col{max-width:560px}
-.sur{margin:0 0 14px;font-size:14px;font-weight:600;color:var(--or-t)}
-h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.035em;line-height:1.03}
-h1{font-size:clamp(46px,7vw,96px)}
-h1 .it{display:block}
-h2{font-size:clamp(36px,4.8vw,64px)}
-h3{font-size:20px;letter-spacing:-.02em;line-height:1.2}
-.it{font-family:var(--it);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--or-t);padding-right:.04em}
-.lead{margin:20px 0 0;font-size:clamp(18px,1.6vw,21px);line-height:1.45;color:var(--doux);max-width:520px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.fine{font-size:13px;color:var(--pale);line-height:1.55;margin:20px 0 0}
-
-/* accueil */
-.hero{display:flex;align-items:center;min-height:100svh;padding-top:110px}
-.indice{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);margin:0;font-size:13px;color:var(--pale);display:flex;align-items:center;gap:10px;white-space:nowrap}
-.indice i{width:22px;height:34px;border-radius:12px;border:1.5px solid rgba(0,0,0,.25);position:relative}
-.indice i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--encre);animation:mol 1.8s var(--ease) infinite}
-@keyframes mol{0%{transform:translateY(0);opacity:1}70%{transform:translateY(9px);opacity:0}100%{opacity:0}}
-
-/* démos : catalogue de widgets */
-.catalogue{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
-.carte{display:flex;flex-direction:column;padding:14px;text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.carte:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(60,40,10,.05),0 22px 60px rgba(60,40,10,.14)}
-.carte.une{grid-column:span 2;display:grid;grid-template-columns:1.5fr 1fr;gap:10px;align-items:stretch}
-.ecran{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
-.ecran .bar{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;background:#f3f1ee;border-bottom:1px solid rgba(0,0,0,.05)}
-.ecran .bar i{width:9px;height:9px;border-radius:50%;background:#dcd8d2}
-.ecran .bar span{margin-left:8px;font-size:11px;color:var(--pale)}
-.ecran img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left}
-.carte .info{display:flex;flex-direction:column;gap:12px;padding:16px 8px 6px}
-.carte.une .info{padding:18px 14px;justify-content:space-between}
-.carte .info small{font-size:13px;font-weight:600;color:var(--or-t)}
-.carte h3{font-size:24px}
-.carte p{margin:0;font-size:15px;color:var(--doux)}
-.widgets{display:flex;flex-wrap:wrap;gap:8px}
-.widget{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 10px;border-radius:16px;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(0,0,0,.05),0 4px 14px rgba(60,40,10,.06);font-size:13.5px;font-weight:600}
-.widget svg{flex:none;width:30px;height:30px;padding:6px;border-radius:9px;background:linear-gradient(180deg,#ffe2ad,#f4b04c);color:#5a3404}
-.carte .pied{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
-.ouvrir{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
-.ouvrir span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.05);transition:transform .4s var(--ease)}
-.carte:hover .ouvrir span{transform:rotate(-45deg)}
-
-/* méthode */
-.etapes{display:grid;gap:12px;margin-top:40px}
-.etape{padding:24px 26px;display:grid;grid-template-columns:54px 1fr;gap:6px 16px}
-.etape .n{grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:650;font-size:18px;color:#5a3404;background:linear-gradient(180deg,#ffe2ad,#f4b04c);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
-.etape p{margin:0;color:var(--doux);font-size:16px}
-
-/* formules */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
-.plan{padding:28px 26px 26px;display:flex;flex-direction:column}
-.plan .haut{display:flex;justify-content:space-between;align-items:center;min-height:30px}
-.badge{font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;color:#5a3404;background:linear-gradient(180deg,#ffe2ad,#f4b04c)}
-.plan .pour{margin:6px 0 0;color:var(--pale);font-size:15px}
-.prix{font-size:50px;font-weight:650;letter-spacing:-.04em;margin:20px 0 4px}
-.plan .ex{margin:0 0 22px;color:var(--doux);font-size:15px;min-height:45px}
-.plan ul{list-style:none;margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--trait);display:grid;gap:10px;font-size:15px;color:var(--doux)}
-.plan li{display:flex;gap:10px}.plan li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:radial-gradient(circle,var(--or) 0 3px,rgba(240,168,60,.22) 3.5px)}
-.plan.reco{box-shadow:0 0 0 2px var(--or),0 24px 70px rgba(240,168,60,.18)}
-.plan .btn{align-self:flex-start}
-.soins{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.soin{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 26px}
-.soin p{margin:4px 0 0;font-size:15px;color:var(--doux)}
-.soin .p{font-size:30px;font-weight:650;letter-spacing:-.03em;white-space:nowrap}.soin small{font-size:14px;color:var(--pale);font-weight:500}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.trio figure{margin:0;padding:20px;display:flex;flex-direction:column;gap:16px}
-.prix small{display:block;font-size:13px;font-weight:600;letter-spacing:0;color:var(--pale);margin-bottom:4px}
-.trio b small{font-size:13px;font-weight:600;letter-spacing:0;color:var(--pale)}
-.ecrans{position:relative;padding:0 18% 22% 0}
-.ecrans .pc{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 10px 30px rgba(60,40,10,.12)}
-.ecrans .pc .bar{display:flex;gap:5px;align-items:center;height:18px;padding:0 9px;background:#f3f1ee}
-.ecrans .pc .bar i{width:6px;height:6px;border-radius:50%;background:#dcd8d2}
-.ecrans .pc img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.ecrans .tel{position:absolute;right:0;bottom:0;width:32%;border-radius:18px;overflow:hidden;aspect-ratio:390/760;background:#000;box-shadow:0 0 0 4px #1d1d1f,0 0 0 5px rgba(0,0,0,.15),0 16px 34px rgba(0,0,0,.25)}
-.ecrans .tel img{width:100%;height:100%;object-fit:cover;object-position:top}
-/* les pages du site défilent au survol */
-.ecran .vue{position:relative;aspect-ratio:16/10;overflow:hidden}
-.ecran .pages img{display:block;width:100%;height:auto;aspect-ratio:16/10}
-.ecran .duree{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--or);transform-origin:left;transform:scaleX(0)}
-.trio figcaption{display:grid;gap:4px}.trio .nom{font-size:13px;color:var(--or-t);font-weight:600}.trio figcaption b{font-size:24px;letter-spacing:-.03em}
-.trio ul{margin:6px 0 0;padding-left:18px;color:var(--doux);font-size:14.5px}
-.sous{margin-top:110px}
-
-/* pourquoi */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
-.duo article{padding:26px}
-.duo ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:11px;color:var(--doux);font-size:16px}
-.duo li{display:flex;gap:12px}
-.non li::before{content:"–";color:var(--pale)}.oui li::before{content:"✓";color:var(--or-t);font-weight:700}
-.duo .apres{box-shadow:0 0 0 2px rgba(240,168,60,.7),var(--ombre)}
-.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
-.chiffre{padding:24px}
-.chiffre .gros{display:block;font-size:42px;font-weight:650;letter-spacing:-.04em;line-height:1}
-.chiffre .quoi{display:block;margin-top:14px;font-weight:600;font-size:17px}
-.chiffre .src{display:block;margin-top:6px;font-size:13.5px;color:var(--pale)}
-.chiffre p{margin:12px 0 0;font-size:15px;color:var(--doux)}
-.mesures{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
-.mesure{padding:22px 24px}
-.mesure .v{font-size:36px;font-weight:650;letter-spacing:-.04em}.mesure .v small{font-size:18px;color:var(--pale);margin-left:2px}
-.mesure p{margin:6px 0 0;font-size:14px;color:var(--doux)}
-.direct{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#1f7a3d}
-.direct::before{content:"";width:6px;height:6px;border-radius:50%;background:#2fb560;box-shadow:0 0 8px #2fb560}
-
-/* questions */
-.faq{margin-top:40px;padding:6px 8px}
-.faq details{border-bottom:1px solid var(--trait)}
-.faq details:last-child{border-bottom:0}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:62px;padding:12px 16px;font-size:17px;font-weight:600;border-radius:18px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:400;background:rgba(0,0,0,.05);transition:transform .4s var(--ease)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq summary:hover{background:rgba(0,0,0,.03)}
-.faq details p{margin:0;padding:0 16px 20px;color:var(--doux);max-width:560px}
-
-/* contact */
-.contact{display:grid;grid-template-columns:1fr;gap:28px;max-width:620px}
-.ecrire{display:grid;gap:6px;margin-top:20px;font-size:15px;color:var(--doux)}
-.ecrire a{color:var(--or-t)}
-form{padding:26px;display:grid;gap:14px}
-.l2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{display:grid;gap:7px;font-size:13px;font-weight:600;color:var(--doux)}
-input,select,textarea{width:100%;font:16px/1.35 var(--sf);color:var(--encre);background:rgba(255,255,255,.8);border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:13px 14px;min-height:48px;transition:border-color .3s,box-shadow .3s}
-select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--pale) 50%),linear-gradient(135deg,var(--pale) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
-textarea{min-height:120px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 4px rgba(240,168,60,.2)}
-::placeholder{color:#9a9aa0}
-.hp{position:absolute;left:-9999px}
-.consent{margin:0;font-size:13px;color:var(--pale)}
-.msg{margin:0;font-size:14px;min-height:1px}.msg.ok{color:#1f7a3d}.msg.ko{color:#b3261e}.msg a{color:inherit}
-
-/* pied */
-footer{position:relative;padding:40px 0 calc(120px + env(safe-area-inset-bottom))}
-.geant{margin:0 0 26px;font-size:clamp(64px,15vw,220px);font-weight:700;letter-spacing:-.06em;line-height:.85;white-space:nowrap}
-.geant .it{font-weight:400;letter-spacing:-.02em}
-.ligne{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--pale);padding:18px 24px;border-radius:999px}
-.ligne nav{display:flex;gap:18px}.ligne a{text-decoration:none}.ligne a:hover{color:var(--encre)}
-
-/* ---------- adaptation ---------- */
-@media (max-width:1000px){.plans,.trio,.chiffres{grid-template-columns:1fr}.soins,.duo{grid-template-columns:1fr}.mesures{grid-template-columns:1fr 1fr}.carte.une{grid-template-columns:1fr}}
-@media (max-width:860px){.chap{padding:120px 0 110px}.indice{display:none}}
-@media (max-width:760px){
-  body{font-size:16px}
-  .wrap{width:calc(100% - 32px)}
-  .chap{min-height:auto;padding:52svh 0 40px}
-  .hero{min-height:100svh;padding:0 0 110px;align-items:flex-end}
-  .lead{font-size:17px}
-  .catalogue{grid-template-columns:1fr}.carte.une{grid-column:auto}
-  .etape{grid-template-columns:44px 1fr;padding:20px}
-  .l2{grid-template-columns:1fr}
-  form{padding:20px}
-  .ligne{border-radius:24px;flex-direction:column}
-  .barre{padding-left:14px}.marque{margin-right:4px}
-}
-
-/* ---------- préférences d'accessibilité ---------- */
-@media (prefers-reduced-transparency:reduce){.verre,.mat{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}}
-@media (prefers-contrast:more){.verre,.mat{background:#fff;border-color:#000}:root{--doux:#1d1d1f;--pale:#3a3a3c}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.indice i::after{animation:none}.carte,.carte:hover{transform:none}}
-</style>
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/tete.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"DAWN Studio","url":"https://studiodawn.fr/","email":"contact.studiodawn@gmail.com","description":"Création de sites web pour les commerçants : prix fixes, livrés clés en main.","areaServed":{"@type":"Country","name":"France"},"priceRange":"690 € – 1 990 €","image":"https://studiodawn.fr/img/partage.jpg","makesOffer":[{"@type":"Offer","name":"Site Essentiel","price":"690","priceCurrency":"EUR"},{"@type":"Offer","name":"Site Vitrine","price":"1190","priceCurrency":"EUR"},{"@type":"Offer","name":"Site Premium","price":"1990","priceCurrency":"EUR"}]}</script>
 </head>
 <body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
 
-<div class="fond" aria-hidden="true"></div>
-<canvas id="scene" aria-hidden="true"></canvas>
-
-<header>
-  <div class="barre verre">
-    <a href="#accueil" class="marque" aria-label="DAWN Studio, accueil"><svg width="30" height="17" viewBox="-42 -31 84 47" aria-hidden="true"><defs><linearGradient id="dwS" x1="0" y1="-30" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe3a6"/><stop offset=".55" stop-color="#fbbb55"/><stop offset="1" stop-color="#f6911e"/></linearGradient><clipPath id="dwC"><circle r="30"/></clipPath></defs><g clip-path="url(#dwC)" fill="url(#dwS)"><rect x="-30" y="-30" width="60" height="16.6"/><rect x="-30" y="-12.2" width="60" height="3.5"/><rect x="-30" y="-7.5" width="60" height="2.9"/><rect x="-30" y="-3.5" width="60" height="1.75"/><rect x="-30" y="-1.1" width="60" height="1.1"/></g><g fill="#f5a742"><rect x="-21.7" y="5" width="43.4" height="2" rx="1" opacity=".85"/><rect x="-15" y="8.2" width="30" height="1.8" rx=".9" opacity=".6"/><rect x="-9.7" y="11.8" width="19.4" height="1.3" rx=".65" opacity=".4"/></g></svg><span><b>dawn</b> studio</span></a>
-    <nav aria-label="Navigation principale"><ul class="nav" data-nav><li><a href="#demos">Démos</a></li><li><a href="#methode">Méthode</a></li><li><a href="#formules">Formules</a></li><li><a href="#pourquoi">Pourquoi</a></li><li><a href="#questions">Questions</a></li><li class="pastille" aria-hidden="true"></li></ul></nav>
-    <a href="#contact" class="btn or petit">Démarrer</a>
+<header class="nav" data-nav>
+  <div class="nav-barre">
+    <a href="#accueil" class="marque" aria-label="DAWN Studio, accueil"><svg class="soleil" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><defs><clipPath id="demi"><path d="M4 20a12 12 0 0 1 24 0z"/></clipPath></defs><g clip-path="url(#demi)"><rect y="6" width="32" height="6.6"/><rect y="13.8" width="32" height="2"/><rect y="16.9" width="32" height="1.5"/><rect y="19.2" width="32" height=".9"/></g><rect class="horizon" x="1" y="21.6" width="30" height="1" rx=".5"/></svg><span>DAWN Studio</span></a>
+    <nav class="nav-liens" id="nav-liens" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#demos">Démos</a></li>
+        <li><a href="#methode">Méthode</a></li>
+        <li><a href="#formules">Formules</a></li>
+        <li><a href="#pourquoi">Pourquoi</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="pilule pleine petite">Démarrer</a>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-liens" data-menu><span class="visuellement-cache">Menu</span><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path class="m1" d="M2 6.5h14"/><path class="m2" d="M2 11.5h14"/></svg></button>
   </div>
 </header>
 
-<nav class="onglets verre" aria-label="Sections"><ul data-nav><li><a href="#demos">Démos</a></li><li><a href="#methode">Méthode</a></li><li><a href="#formules">Formules</a></li><li><a href="#questions">Questions</a></li><li><a href="#contact">Contact</a></li><li class="pastille" aria-hidden="true"></li></ul></nav>
+<main id="contenu">
 
-<main>
-
-  <section class="chap hero" id="accueil" data-scene="0">
-    <div class="wrap"><div class="col">
-      <p class="sur">DAWN Studio · sites web pour commerçants</p>
-      <h1 data-split>Votre site, <span class="it">en pleine lumière.</span></h1>
-      <p class="lead" data-entre>Des sites modernes, rapides et simples pour les commerçants. Prix fixes. Livrés clés en main.</p>
-      <div class="actions" data-entre><a href="#demos" class="btn or">Voir les démos <span class="fl">↘</span></a><a href="#contact" class="btn verre">Démarrer mon projet</a></div>
+  <section class="scene hero" id="accueil" aria-labelledby="titre">
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="verre-forme" clipPathUnits="objectBoundingBox"><path d="M0.1645 0.3667A.375 .625 0 0 1 0.8355 0.3667Z"/><path d="M0.1574 0.3917L0.8426 0.3917A.375 .625 0 0 1 0.8589 0.4646L0.1411 0.4646A.375 .625 0 0 1 0.1574 0.3917Z"/><path d="M0.1369 0.4896L0.8631 0.4896A.375 .625 0 0 1 0.8706 0.55L0.1294 0.55A.375 .625 0 0 1 0.1369 0.4896Z"/><path d="M0.1276 0.5729L0.8724 0.5729A.375 .625 0 0 1 0.8744 0.6094L0.1256 0.6094A.375 .625 0 0 1 0.1276 0.5729Z"/><path d="M0.1253 0.6229L0.8747 0.6229A.375 .625 0 0 1 0.875 0.6458L0.125 0.6458A.375 .625 0 0 1 0.1253 0.6229Z"/></clipPath></defs></svg>
+    <div class="univers" aria-hidden="true"><div class="univers-pose" data-univers-pose><div class="univers-vue" data-mur-vue><div class="univers-mur">
+      <span class="uni uni-h"><picture><source media="(max-width: 760px)" srcset="img/ecran-lie-de-vin-tel.webp" width="480" height="960"><img src="img/ecran-lie-de-vin-pc.webp" width="960" height="825" alt="" decoding="async"></picture></span>
+      <span class="uni uni-b"><picture><source media="(max-width: 760px)" srcset="img/ecran-maison-petale-tel.webp" width="480" height="960"><img src="img/ecran-maison-petale-pc.webp" width="960" height="825" alt="" decoding="async"></picture></span>
+      <span class="uni uni-h"><picture><source media="(max-width: 760px)" srcset="img/ecran-le-mole-barbier-tel.webp" width="480" height="960"><img src="img/ecran-le-mole-barbier-pc.webp" width="960" height="825" alt="" decoding="async"></picture></span>
+      <span class="uni uni-h"><picture><source media="(max-width: 760px)" srcset="img/ecran-star-burger-tel.webp" width="480" height="960"><img src="img/ecran-star-burger-pc.webp" width="960" height="825" alt="" decoding="async"></picture></span>
+      <span class="uni uni-b"><picture><source media="(max-width: 760px)" srcset="img/ecran-le-mole-barbier-tel.webp" width="480" height="960"><img src="img/ecran-le-mole-barbier-pc.webp" width="960" height="825" alt="" decoding="async"></picture></span>
+      <span class="uni uni-b"><picture><source media="(max-width: 760px)" srcset="img/ecran-lie-de-vin-tel.webp" width="480" height="960"><img src="img/ecran-lie-de-vin-pc.webp" width="960" height="825" alt="" decoding="async"></picture></span>
+      <span class="uni uni-b"><picture><source media="(max-width: 760px)" srcset="img/ecran-nova-tacos-tel.webp" width="480" height="960"><img src="img/ecran-nova-tacos-pc.webp" width="960" height="825" alt="" decoding="async"></picture></span>
+      <span class="uni uni-b"><picture><source media="(max-width: 760px)" srcset="img/ecran-fournil-clair-tel.webp" width="480" height="960"><img src="img/ecran-fournil-clair-pc.webp" width="960" height="825" alt="" decoding="async"></picture></span>
+      <span class="uni uni-h"><picture><source media="(max-width: 760px)" srcset="img/ecran-maison-petale-tel.webp" width="480" height="960"><img src="img/ecran-maison-petale-pc.webp" width="960" height="825" alt="" decoding="async"></picture></span>
+      <span class="uni uni-h"><picture><source media="(max-width: 760px)" srcset="img/ecran-fournil-clair-tel.webp" width="480" height="960"><img src="img/ecran-fournil-clair-pc.webp" width="960" height="825" alt="" decoding="async"></picture></span>
+      <span class="uni uni-b"><picture><source media="(max-width: 760px)" srcset="img/ecran-star-burger-tel.webp" width="480" height="960"><img src="img/ecran-star-burger-pc.webp" width="960" height="825" alt="" decoding="async"></picture></span>
+      <span class="uni uni-h"><picture><source media="(max-width: 760px)" srcset="img/ecran-nova-tacos-tel.webp" width="480" height="960"><img src="img/ecran-nova-tacos-pc.webp" width="960" height="825" alt="" decoding="async"></picture></span>
+    </div></div></div></div>
+    <div class="hero-plateau"><div class="hero-groupe">
+      <div class="faisceaux" data-faisceaux aria-hidden="true"><div class="faisceaux-pose" data-faisceaux-pose><img src="img/faisceaux.webp" width="512" height="512" alt="" decoding="async"></div></div>
+      <div class="halo" data-halo aria-hidden="true"></div>
+      <div class="verre verre-dessous" data-verre aria-hidden="true"><div class="verre-pose" data-verre-pose>
+        <svg class="verre-trait" viewBox="-40 -31 80 48" aria-hidden="true" focusable="false">
+          <rect x="-40" y="1.75" width="80" height=".7" fill="url(#v-horizon)"/>
+          <rect x="-21.7" y="5" width="43.4" height="2" rx="1" fill="#ffc56e" fill-opacity="0.36" stroke="url(#v-bord)" stroke-width=".2" stroke-opacity="0.68"/><rect x="-15" y="8.2" width="30" height="1.8" rx="0.9" fill="#ffc56e" fill-opacity="0.25" stroke="url(#v-bord)" stroke-width=".2" stroke-opacity="0.48"/><rect x="-9.7" y="11.8" width="19.4" height="1.3" rx="0.65" fill="#ffc56e" fill-opacity="0.17" stroke="url(#v-bord)" stroke-width=".2" stroke-opacity="0.32"/><rect x="-4.4" y="14.7" width="8.8" height="0.8" rx="0.4" fill="#ffc56e" fill-opacity="0.10" stroke="url(#v-bord)" stroke-width=".2" stroke-opacity="0.20"/>
+        </svg>
+      </div></div>
+      <h1 id="titre" class="titre-fond" data-hero-titre><span class="tl"><span>Votre site,</span></span> <span class="tl or"><span>en pleine</span></span> <span class="tl or"><span>lumière.</span></span></h1>
+      <div class="verre verre-devant" data-verre aria-hidden="true"><div class="verre-pose" data-verre-pose>
+        <div class="verre-corps"></div>
+        <svg class="verre-trait" viewBox="-40 -31 80 48" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="v-bord" gradientUnits="userSpaceOnUse" x1="0" y1="-30" x2="0" y2="16"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".3" stop-color="#fff3d6" stop-opacity=".5"/><stop offset=".66" stop-color="#ffd9a0" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
+            <linearGradient id="v-biseau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity=".06"/><stop offset=".72" stop-color="#7a3d00" stop-opacity="0"/><stop offset="1" stop-color="#7a3d00" stop-opacity=".3"/></linearGradient>
+            <linearGradient id="v-iris" gradientUnits="userSpaceOnUse" x1="-30" y1="0" x2="30" y2="0"><stop offset="0" stop-color="#ff6a5e"/><stop offset=".28" stop-color="#ffc04d"/><stop offset=".52" stop-color="#7dffb2"/><stop offset=".76" stop-color="#5ec8ff"/><stop offset="1" stop-color="#b88cff"/></linearGradient>
+            <linearGradient id="v-horizon" gradientUnits="userSpaceOnUse" x1="-40" y1="0" x2="40" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <clipPath id="v-dedans"><path d="M-26.84 -13.4A30 30 0 0 1 26.84 -13.4Z"/><path d="M-27.41 -12.2L27.41 -12.2A30 30 0 0 1 28.71 -8.7L-28.71 -8.7A30 30 0 0 1 -27.41 -12.2Z"/><path d="M-29.05 -7.5L29.05 -7.5A30 30 0 0 1 29.65 -4.6L-29.65 -4.6A30 30 0 0 1 -29.05 -7.5Z"/><path d="M-29.8 -3.5L29.8 -3.5A30 30 0 0 1 29.95 -1.75L-29.95 -1.75A30 30 0 0 1 -29.8 -3.5Z"/><path d="M-29.98 -1.1L29.98 -1.1A30 30 0 0 1 30 0L-30 0A30 30 0 0 1 -29.98 -1.1Z"/></clipPath>
+          <g class="v-epais" clip-path="url(#v-dedans)" fill="none" stroke="url(#v-bord)" stroke-width="2.6" stroke-opacity=".3"><path d="M-26.84 -13.4A30 30 0 0 1 26.84 -13.4Z"/><path d="M-27.41 -12.2L27.41 -12.2A30 30 0 0 1 28.71 -8.7L-28.71 -8.7A30 30 0 0 1 -27.41 -12.2Z"/><path d="M-29.05 -7.5L29.05 -7.5A30 30 0 0 1 29.65 -4.6L-29.65 -4.6A30 30 0 0 1 -29.05 -7.5Z"/><path d="M-29.8 -3.5L29.8 -3.5A30 30 0 0 1 29.95 -1.75L-29.95 -1.75A30 30 0 0 1 -29.8 -3.5Z"/><path d="M-29.98 -1.1L29.98 -1.1A30 30 0 0 1 30 0L-30 0A30 30 0 0 1 -29.98 -1.1Z"/></g>
+          <g class="v-iris" fill="none" stroke-width=".42"><g stroke="#ff5247" transform="translate(-.3 -.22)"><path d="M-26.84 -13.4A30 30 0 0 1 26.84 -13.4Z"/><path d="M-27.41 -12.2L27.41 -12.2A30 30 0 0 1 28.71 -8.7L-28.71 -8.7A30 30 0 0 1 -27.41 -12.2Z"/><path d="M-29.05 -7.5L29.05 -7.5A30 30 0 0 1 29.65 -4.6L-29.65 -4.6A30 30 0 0 1 -29.05 -7.5Z"/><path d="M-29.8 -3.5L29.8 -3.5A30 30 0 0 1 29.95 -1.75L-29.95 -1.75A30 30 0 0 1 -29.8 -3.5Z"/><path d="M-29.98 -1.1L29.98 -1.1A30 30 0 0 1 30 0L-30 0A30 30 0 0 1 -29.98 -1.1Z"/></g><g stroke="#3fd0ff" transform="translate(.3 .26)"><path d="M-26.84 -13.4A30 30 0 0 1 26.84 -13.4Z"/><path d="M-27.41 -12.2L27.41 -12.2A30 30 0 0 1 28.71 -8.7L-28.71 -8.7A30 30 0 0 1 -27.41 -12.2Z"/><path d="M-29.05 -7.5L29.05 -7.5A30 30 0 0 1 29.65 -4.6L-29.65 -4.6A30 30 0 0 1 -29.05 -7.5Z"/><path d="M-29.8 -3.5L29.8 -3.5A30 30 0 0 1 29.95 -1.75L-29.95 -1.75A30 30 0 0 1 -29.8 -3.5Z"/><path d="M-29.98 -1.1L29.98 -1.1A30 30 0 0 1 30 0L-30 0A30 30 0 0 1 -29.98 -1.1Z"/></g></g>
+          <g class="v-iris" fill="none" stroke="url(#v-iris)" stroke-width=".4" transform="translate(0 .34)"><path d="M-26.84 -13.4A30 30 0 0 1 26.84 -13.4Z"/><path d="M-27.41 -12.2L27.41 -12.2A30 30 0 0 1 28.71 -8.7L-28.71 -8.7A30 30 0 0 1 -27.41 -12.2Z"/><path d="M-29.05 -7.5L29.05 -7.5A30 30 0 0 1 29.65 -4.6L-29.65 -4.6A30 30 0 0 1 -29.05 -7.5Z"/><path d="M-29.8 -3.5L29.8 -3.5A30 30 0 0 1 29.95 -1.75L-29.95 -1.75A30 30 0 0 1 -29.8 -3.5Z"/><path d="M-29.98 -1.1L29.98 -1.1A30 30 0 0 1 30 0L-30 0A30 30 0 0 1 -29.98 -1.1Z"/></g>
+          <g fill="url(#v-biseau)" stroke="url(#v-bord)" stroke-width=".3" stroke-linejoin="round"><path d="M-26.84 -13.4A30 30 0 0 1 26.84 -13.4Z"/><path d="M-27.41 -12.2L27.41 -12.2A30 30 0 0 1 28.71 -8.7L-28.71 -8.7A30 30 0 0 1 -27.41 -12.2Z"/><path d="M-29.05 -7.5L29.05 -7.5A30 30 0 0 1 29.65 -4.6L-29.65 -4.6A30 30 0 0 1 -29.05 -7.5Z"/><path d="M-29.8 -3.5L29.8 -3.5A30 30 0 0 1 29.95 -1.75L-29.95 -1.75A30 30 0 0 1 -29.8 -3.5Z"/><path d="M-29.98 -1.1L29.98 -1.1A30 30 0 0 1 30 0L-30 0A30 30 0 0 1 -29.98 -1.1Z"/></g>
+        </svg>
+      </div></div>
     </div></div>
-    <p class="indice" aria-hidden="true"><i></i>Faites défiler</p>
-  </section>
-
-  <section class="chap" id="demos" data-scene="1">
-    <div class="wrap">
-      <div class="col">
-        <p class="sur">La preuve d'abord</p>
-        <h2 data-split>Des démos qui font dire <span class="it">« waouh ».</span></h2>
-        <p class="lead">Deux commerces, deux univers. Ouvrez-les, touchez, faites défiler : tout fonctionne.</p>
+    <div class="hero-texte" data-hero-texte>
+      <p class="hero-nom" data-lever>DAWN Studio · sites web pour commerçants</p>
+      <p class="chapo" data-lever>Des sites modernes, rapides et simples pour les commerçants. Prix fixes. Livrés clés en main.</p>
+      <div class="hero-actions" data-lever>
+        <span class="capsule">Site complet à partir de 690 €</span>
+        <a href="#demos" class="pilule pleine">Voir les démos</a>
+        <a href="#contact" class="pilule trait">Démarrer mon projet</a>
       </div>
-      <div class="catalogue">
-        <a class="carte mat" href="demos/nova-tacos.html" target="_blank" rel="noopener" data-entre>
-          <div class="ecran"><div class="bar"><i></i><i></i><i></i><span>nova tacos</span></div><div class="vue"><div class="pages"><img src="img/defile-nova-tacos-0-s.webp" srcset="img/defile-nova-tacos-0-s.webp 1280w, img/defile-nova-tacos-0.webp 2560w" sizes="(max-width: 760px) 92vw, 560px" width="1280" height="800" alt="Site du snack Nova Tacos, première page" loading="lazy" decoding="async"><img data-src="img/defile-nova-tacos-1-s.webp" data-srcset="img/defile-nova-tacos-1-s.webp 1280w, img/defile-nova-tacos-1.webp 2560w" sizes="(max-width: 760px) 92vw, 560px" width="1280" height="800" alt="" decoding="async"><img data-src="img/defile-nova-tacos-2-s.webp" data-srcset="img/defile-nova-tacos-2-s.webp 1280w, img/defile-nova-tacos-2.webp 2560w" sizes="(max-width: 760px) 92vw, 560px" width="1280" height="800" alt="" decoding="async"><img data-src="img/defile-nova-tacos-3-s.webp" data-srcset="img/defile-nova-tacos-3-s.webp 1280w, img/defile-nova-tacos-3.webp 2560w" sizes="(max-width: 760px) 92vw, 560px" width="1280" height="800" alt="" decoding="async"><img data-src="img/defile-nova-tacos-4-s.webp" data-srcset="img/defile-nova-tacos-4-s.webp 1280w, img/defile-nova-tacos-4.webp 2560w" sizes="(max-width: 760px) 92vw, 560px" width="1280" height="800" alt="" decoding="async"><img data-src="img/defile-nova-tacos-5-s.webp" data-srcset="img/defile-nova-tacos-5-s.webp 1280w, img/defile-nova-tacos-5.webp 2560w" sizes="(max-width: 760px) 92vw, 560px" width="1280" height="800" alt="" decoding="async"><img data-src="img/defile-nova-tacos-6-s.webp" data-srcset="img/defile-nova-tacos-6-s.webp 1280w, img/defile-nova-tacos-6.webp 2560w" sizes="(max-width: 760px) 92vw, 560px" width="1280" height="800" alt="" decoding="async"></div></div></div>
-          <div class="info"><div><small>Snack · french tacos</small><h3>Nova Tacos</h3></div>
-            <div class="widgets"><span class="widget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 15c0-5 4-9 9-9s9 4 9 9z"/><path d="M3 15h18M8 11h.01M12 10h.01M16 11h.01"/></svg>Compose ton tacos</span></div>
-            <div class="pied"><p>La carte, le compositeur de tacos, les horaires.</p><span class="ouvrir"><span aria-hidden="true">→</span></span></div></div>
-        </a>
-        <a class="carte mat" href="demos/maison-petale.html" target="_blank" rel="noopener" data-entre>
-          <div class="ecran"><div class="bar"><i></i><i></i><i></i><span>maison pétale</span></div><div class="vue"><div class="pages"><img src="img/defile-maison-petale-0-s.webp" srcset="img/defile-maison-petale-0-s.webp 1280w, img/defile-maison-petale-0.webp 2560w" sizes="(max-width: 760px) 92vw, 560px" width="1280" height="800" alt="Site du fleuriste Maison Pétale, première page" loading="lazy" decoding="async"><img data-src="img/defile-maison-petale-1-s.webp" data-srcset="img/defile-maison-petale-1-s.webp 1280w, img/defile-maison-petale-1.webp 2560w" sizes="(max-width: 760px) 92vw, 560px" width="1280" height="800" alt="" decoding="async"><img data-src="img/defile-maison-petale-2-s.webp" data-srcset="img/defile-maison-petale-2-s.webp 1280w, img/defile-maison-petale-2.webp 2560w" sizes="(max-width: 760px) 92vw, 560px" width="1280" height="800" alt="" decoding="async"><img data-src="img/defile-maison-petale-3-s.webp" data-srcset="img/defile-maison-petale-3-s.webp 1280w, img/defile-maison-petale-3.webp 2560w" sizes="(max-width: 760px) 92vw, 560px" width="1280" height="800" alt="" decoding="async"><img data-src="img/defile-maison-petale-4-s.webp" data-srcset="img/defile-maison-petale-4-s.webp 1280w, img/defile-maison-petale-4.webp 2560w" sizes="(max-width: 760px) 92vw, 560px" width="1280" height="800" alt="" decoding="async"><img data-src="img/defile-maison-petale-5-s.webp" data-srcset="img/defile-maison-petale-5-s.webp 1280w, img/defile-maison-petale-5.webp 2560w" sizes="(max-width: 760px) 92vw, 560px" width="1280" height="800" alt="" decoding="async"><img data-src="img/defile-maison-petale-6-s.webp" data-srcset="img/defile-maison-petale-6-s.webp 1280w, img/defile-maison-petale-6.webp 2560w" sizes="(max-width: 760px) 92vw, 560px" width="1280" height="800" alt="" decoding="async"></div></div></div>
-          <div class="info"><div><small>Fleuriste</small><h3>Maison Pétale</h3></div>
-            <div class="widgets"><span class="widget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M12 5a3 3 0 0 1 3-3M12 11v10M12 16c-3 0-5-2-5-4 3 0 5 2 5 4z"/></svg>Les fleurs par couleur</span></div>
-            <div class="pied"><p>Bouquets, mariages, deuil et événements.</p><span class="ouvrir"><span aria-hidden="true">→</span></span></div></div>
-        </a>
-      </div>
-      <p class="fine">Survolez ou touchez une carte : les pages du site défilent. Cliquez pour l'ouvrir. Démos conceptuelles, entreprises fictives.</p>
     </div>
   </section>
 
-  <section class="chap" id="methode" data-scene="2">
-    <div class="wrap"><div class="col">
-      <p class="sur">La méthode</p>
-      <h2 data-split>Simple comme <span class="it">un, deux, trois.</span></h2>
-      <p class="lead">Vous gérez votre commerce. On crée le site qui vous ramène des clients, du premier appel à la mise en ligne.</p>
-      <div class="etapes">
-        <article class="etape mat" data-entre><span class="n">1</span><h3>Vous nous parlez</h3><p>Un appel de 20 minutes : votre activité, vos clients, vos envies. Vous recevez un devis à prix fixe sous 24 h ouvrées.</p></article>
-        <article class="etape mat" data-entre><span class="n">2</span><h3>On crée votre site</h3><p>Design, textes, version mobile. Vous voyez votre site avant tout le monde et vous demandez les ajustements.</p></article>
-        <article class="etape mat" data-entre><span class="n">3</span><h3>Vos clients arrivent</h3><p>On met le site en ligne et on vous montre comment l'utiliser. Vos clients réservent, commandent ou vous appellent.</p></article>
+  <section class="scene bande carbone" id="demos" aria-labelledby="titre-demos">
+    <div class="enveloppe">
+      <header class="tete">
+        <p class="sur">La preuve d’abord</p>
+        <h2 id="titre-demos" class="grand" data-titre>Des démos qui font dire <span class="doux">« waouh ».</span></h2>
+        <p class="chapo">Onze commerces, onze univers. Passez la souris ou le doigt sur une démo : le site défile. Ouvrez-la : tout fonctionne.</p>
+      </header>
+      <div class="galerie" data-galerie>
+        <article class="widget widget-grand" id="demo-lie-de-vin" data-widget data-demo="lie-de-vin" style="--i:0">
+          <a class="widget-cadre lumiere" href="demos/lie-de-vin.html" target="_blank" rel="noopener" aria-label="Ouvrir la démo Lie-de-vin dans un nouvel onglet" data-cadre>
+            <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/lie-de-vin</span></span>
+            <span class="widget-vue"><picture><source media="(max-width: 760px)" srcset="img/ecran-lie-de-vin-tel.webp" width="480" height="960"><img src="img/ecran-lie-de-vin-pc.webp" width="960" height="825" alt="Site du restaurant Lie-de-vin : un bol de poireaux grillés sur un linge lie-de-vin." loading="lazy" decoding="async"></picture><img class="widget-defile" alt="" data-defile decoding="async"></span>
+            <span class="widget-temps" aria-hidden="true"><i></i></span>
+            <span class="widget-geste" aria-hidden="true" data-geste><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ico-jouer" d="M8.5 6.2v11.6L18 12z"/><path class="ico-pause" d="M8 6.5h2.6v11H8zM13.4 6.5H16v11h-2.6z"/></svg><span data-geste-texte data-t="Touchez pour faire défiler"></span></span>
+          </a>
+          <div class="widget-info">
+            <p class="widget-sur"><span class="neuf">Nouveau</span><span>Restaurant</span><span class="widget-formule">Premium</span></p>
+            <h3>Lie-de-vin</h3>
+            <p class="widget-texte">Le plat change dans l’assiette quand on fait défiler. Carte avec allergènes, réservation.</p>
+            <a class="lien" href="demos/lie-de-vin.html" target="_blank" rel="noopener">Ouvrir la démo<span class="visuellement-cache"> Lie-de-vin</span> <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+          </div>
+        </article>
+        <article class="widget widget-moyen" id="demo-le-mole-barbier" data-widget data-demo="le-mole-barbier" style="--i:1">
+          <a class="widget-cadre lumiere" href="demos/le-mole-barbier.html" target="_blank" rel="noopener" aria-label="Ouvrir la démo Le Môle · Barbier dans un nouvel onglet" data-cadre>
+            <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/le-mole-barbier</span></span>
+            <span class="widget-vue"><picture><source media="(max-width: 760px)" srcset="img/ecran-le-mole-barbier-tel.webp" width="480" height="960"><img src="img/ecran-le-mole-barbier-pc.webp" width="960" height="825" alt="Site du barbier Le Môle : portrait en noir et blanc et carte des prix." loading="lazy" decoding="async"></picture><img class="widget-defile" alt="" data-defile decoding="async"></span>
+            <span class="widget-temps" aria-hidden="true"><i></i></span>
+            <span class="widget-geste" aria-hidden="true" data-geste><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ico-jouer" d="M8.5 6.2v11.6L18 12z"/><path class="ico-pause" d="M8 6.5h2.6v11H8zM13.4 6.5H16v11h-2.6z"/></svg><span data-geste-texte data-t="Touchez pour faire défiler"></span></span>
+          </a>
+          <div class="widget-info">
+            <p class="widget-sur"><span class="neuf">Nouveau</span><span>Barbier</span><span class="widget-formule">Vitrine</span></p>
+            <h3>Le Môle · Barbier</h3>
+            <p class="widget-texte">La carte des prix ouvre la réservation, avec la prestation déjà choisie.</p>
+            <a class="lien" href="demos/le-mole-barbier.html" target="_blank" rel="noopener">Ouvrir la démo<span class="visuellement-cache"> Le Môle · Barbier</span> <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+          </div>
+        </article>
+        <article class="widget widget-moyen" id="demo-fournil-clair" data-widget data-demo="fournil-clair" style="--i:2">
+          <a class="widget-cadre lumiere" href="demos/fournil-clair.html" target="_blank" rel="noopener" aria-label="Ouvrir la démo Fournil Clair dans un nouvel onglet" data-cadre>
+            <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/fournil-clair</span></span>
+            <span class="widget-vue"><picture><source media="(max-width: 760px)" srcset="img/ecran-fournil-clair-tel.webp" width="480" height="960"><img src="img/ecran-fournil-clair-pc.webp" width="960" height="825" alt="Site de la boulangerie Fournil Clair : un pain de campagne sur papier crème." loading="lazy" decoding="async"></picture><img class="widget-defile" alt="" data-defile decoding="async"></span>
+            <span class="widget-temps" aria-hidden="true"><i></i></span>
+            <span class="widget-geste" aria-hidden="true" data-geste><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ico-jouer" d="M8.5 6.2v11.6L18 12z"/><path class="ico-pause" d="M8 6.5h2.6v11H8zM13.4 6.5H16v11h-2.6z"/></svg><span data-geste-texte data-t="Touchez pour faire défiler"></span></span>
+          </a>
+          <div class="widget-info">
+            <p class="widget-sur"><span class="neuf">Nouveau</span><span>Boulangerie</span><span class="widget-formule">Essentiel</span></p>
+            <h3>Fournil Clair</h3>
+            <p class="widget-texte">Une seule page : les fournées du jour, les prix, l’appel en un geste.</p>
+            <a class="lien" href="demos/fournil-clair.html" target="_blank" rel="noopener">Ouvrir la démo<span class="visuellement-cache"> Fournil Clair</span> <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+          </div>
+        </article>
+        <article class="widget widget-grand" id="demo-nova-tacos" data-widget data-demo="nova-tacos" style="--i:3">
+          <a class="widget-cadre lumiere" href="demos/nova-tacos.html" target="_blank" rel="noopener" aria-label="Ouvrir la démo Nova Tacos dans un nouvel onglet" data-cadre>
+            <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/nova-tacos</span></span>
+            <span class="widget-vue"><picture><source media="(max-width: 760px)" srcset="img/ecran-nova-tacos-tel.webp" width="480" height="960"><img src="img/ecran-nova-tacos-pc.webp" width="960" height="825" alt="Site du snack Nova Tacos, sur fond vert." loading="lazy" decoding="async"></picture><img class="widget-defile" alt="" data-defile decoding="async"></span>
+            <span class="widget-temps" aria-hidden="true"><i></i></span>
+            <span class="widget-geste" aria-hidden="true" data-geste><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ico-jouer" d="M8.5 6.2v11.6L18 12z"/><path class="ico-pause" d="M8 6.5h2.6v11H8zM13.4 6.5H16v11h-2.6z"/></svg><span data-geste-texte data-t="Touchez pour faire défiler"></span></span>
+          </a>
+          <div class="widget-info">
+            <p class="widget-sur"><span>Snack · french tacos</span></p>
+            <h3>Nova Tacos</h3>
+            <p class="widget-texte">La carte, le compositeur de tacos, les horaires.</p>
+            <a class="lien" href="demos/nova-tacos.html" target="_blank" rel="noopener">Ouvrir la démo<span class="visuellement-cache"> Nova Tacos</span> <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+          </div>
+        </article>
+        <article class="widget widget-grand" id="demo-ondine-joaillerie" data-widget data-demo="ondine-joaillerie" style="--i:4">
+          <a class="widget-cadre lumiere" href="demos/ondine-joaillerie.html" target="_blank" rel="noopener" aria-label="Ouvrir la démo Ondine Joaillerie dans un nouvel onglet" data-cadre>
+            <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/ondine-joaillerie</span></span>
+            <span class="widget-vue"><picture><source media="(max-width: 760px)" srcset="img/ecran-ondine-joaillerie-tel.webp" width="480" height="960"><img src="img/ecran-ondine-joaillerie-pc.webp" width="960" height="825" alt="Site de la joaillerie Ondine : une bague solitaire posée sur un rocher, au milieu d’un lac bleu nuit." loading="lazy" decoding="async"></picture><img class="widget-defile" alt="" data-defile decoding="async"></span>
+            <span class="widget-temps" aria-hidden="true"><i></i></span>
+            <span class="widget-geste" aria-hidden="true" data-geste><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ico-jouer" d="M8.5 6.2v11.6L18 12z"/><path class="ico-pause" d="M8 6.5h2.6v11H8zM13.4 6.5H16v11h-2.6z"/></svg><span data-geste-texte data-t="Touchez pour faire défiler"></span></span>
+          </a>
+          <div class="widget-info">
+            <p class="widget-sur"><span class="neuf">Nouveau</span><span>Joaillerie</span><span class="widget-formule">Premium</span></p>
+            <h3>Ondine Joaillerie</h3>
+            <p class="widget-texte">On traverse le lac de bijou en bijou. Catalogue en écrins, essayage sur rendez-vous.</p>
+            <a class="lien" href="demos/ondine-joaillerie.html" target="_blank" rel="noopener">Ouvrir la démo<span class="visuellement-cache"> Ondine Joaillerie</span> <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+          </div>
+        </article>
+        <article class="widget widget-moyen" id="demo-biseau" data-widget data-demo="biseau" style="--i:5">
+          <a class="widget-cadre lumiere" href="demos/biseau.html" target="_blank" rel="noopener" aria-label="Ouvrir la démo Biseau · Hors cadre dans un nouvel onglet" data-cadre>
+            <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/biseau</span></span>
+            <span class="widget-vue"><picture><source media="(max-width: 760px)" srcset="img/ecran-biseau-tel.webp" width="480" height="960"><img src="img/ecran-biseau-pc.webp" width="960" height="825" alt="Site de la marque Biseau : une veste bleu cobalt qui sort de son cadre, sur un mur blanc." loading="lazy" decoding="async"></picture><img class="widget-defile" alt="" data-defile decoding="async"></span>
+            <span class="widget-temps" aria-hidden="true"><i></i></span>
+            <span class="widget-geste" aria-hidden="true" data-geste><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ico-jouer" d="M8.5 6.2v11.6L18 12z"/><path class="ico-pause" d="M8 6.5h2.6v11H8zM13.4 6.5H16v11h-2.6z"/></svg><span data-geste-texte data-t="Touchez pour faire défiler"></span></span>
+          </a>
+          <div class="widget-info">
+            <p class="widget-sur"><span class="neuf">Nouveau</span><span>Prêt-à-porter</span><span class="widget-formule">Vitrine</span></p>
+            <h3>Biseau · Hors cadre</h3>
+            <p class="widget-texte">Chaque pièce sort de son cadre, au survol comme au défilement. Collection, catalogue, guide des tailles.</p>
+            <a class="lien" href="demos/biseau.html" target="_blank" rel="noopener">Ouvrir la démo<span class="visuellement-cache"> Biseau · Hors cadre</span> <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+          </div>
+        </article>
+        <article class="widget widget-petit" id="demo-nacre" data-widget data-demo="nacre" style="--i:6">
+          <a class="widget-cadre lumiere" href="demos/nacre.html" target="_blank" rel="noopener" aria-label="Ouvrir la démo Nacre &amp; Rosée dans un nouvel onglet" data-cadre>
+            <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/nacre</span></span>
+            <span class="widget-vue"><picture><source media="(max-width: 760px)" srcset="img/ecran-nacre-tel.webp" width="480" height="960"><img src="img/ecran-nacre-pc.webp" width="960" height="825" alt="Site de l’institut Nacre &amp; Rosée : une goutte d’eau au bout d’une feuille d’aloe." loading="lazy" decoding="async"></picture><img class="widget-defile" alt="" data-defile decoding="async"></span>
+            <span class="widget-temps" aria-hidden="true"><i></i></span>
+            <span class="widget-geste" aria-hidden="true" data-geste><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ico-jouer" d="M8.5 6.2v11.6L18 12z"/><path class="ico-pause" d="M8 6.5h2.6v11H8zM13.4 6.5H16v11h-2.6z"/></svg><span data-geste-texte data-t="Touchez pour faire défiler"></span></span>
+          </a>
+          <div class="widget-info">
+            <p class="widget-sur"><span class="neuf">Nouveau</span><span>Institut de beauté</span><span class="widget-formule">Premium</span></p>
+            <h3>Nacre &amp; Rosée</h3>
+            <p class="widget-texte">Une goutte d’eau tombe de la feuille et suit le défilement. Soins, produits, réservation.</p>
+            <a class="lien" href="demos/nacre.html" target="_blank" rel="noopener">Ouvrir la démo<span class="visuellement-cache"> Nacre &amp; Rosée</span> <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+          </div>
+        </article>
+        <article class="widget widget-petit" id="demo-repere" data-widget data-demo="repere" style="--i:7">
+          <a class="widget-cadre lumiere" href="demos/repere.html" target="_blank" rel="noopener" aria-label="Ouvrir la démo Repère &amp; Fils dans un nouvel onglet" data-cadre>
+            <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/repere</span></span>
+            <span class="widget-vue"><picture><source media="(max-width: 760px)" srcset="img/ecran-repere-tel.webp" width="480" height="960"><img src="img/ecran-repere-pc.webp" width="960" height="825" alt="Site du garage Repère &amp; Fils : une citadine vert anglais sur un plateau tournant." loading="lazy" decoding="async"></picture><img class="widget-defile" alt="" data-defile decoding="async"></span>
+            <span class="widget-temps" aria-hidden="true"><i></i></span>
+            <span class="widget-geste" aria-hidden="true" data-geste><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ico-jouer" d="M8.5 6.2v11.6L18 12z"/><path class="ico-pause" d="M8 6.5h2.6v11H8zM13.4 6.5H16v11h-2.6z"/></svg><span data-geste-texte data-t="Touchez pour faire défiler"></span></span>
+          </a>
+          <div class="widget-info">
+            <p class="widget-sur"><span class="neuf">Nouveau</span><span>Garage automobile</span><span class="widget-formule">Vitrine</span></p>
+            <h3>Repère &amp; Fils</h3>
+            <p class="widget-texte">Les voitures tournent sur un plateau. Le prix de la révision suit le modèle choisi.</p>
+            <a class="lien" href="demos/repere.html" target="_blank" rel="noopener">Ouvrir la démo<span class="visuellement-cache"> Repère &amp; Fils</span> <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+          </div>
+        </article>
+        <article class="widget widget-petit" id="demo-rise-club" data-widget data-demo="rise-club" style="--i:8">
+          <a class="widget-cadre lumiere" href="demos/rise-club.html" target="_blank" rel="noopener" aria-label="Ouvrir la démo Rise Club dans un nouvel onglet" data-cadre>
+            <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/rise-club</span></span>
+            <span class="widget-vue"><picture><source media="(max-width: 760px)" srcset="img/ecran-rise-club-tel.webp" width="480" height="960"><img src="img/ecran-rise-club-pc.webp" width="960" height="825" alt="Site de la salle Rise Club : des widgets bleu pétrole, jaunes et blancs autour d’une photo des haltères." loading="lazy" decoding="async"></picture><img class="widget-defile" alt="" data-defile decoding="async"></span>
+            <span class="widget-temps" aria-hidden="true"><i></i></span>
+            <span class="widget-geste" aria-hidden="true" data-geste><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ico-jouer" d="M8.5 6.2v11.6L18 12z"/><path class="ico-pause" d="M8 6.5h2.6v11H8zM13.4 6.5H16v11h-2.6z"/></svg><span data-geste-texte data-t="Touchez pour faire défiler"></span></span>
+          </a>
+          <div class="widget-info">
+            <p class="widget-sur"><span class="neuf">Nouveau</span><span>Salle de sport</span><span class="widget-formule">Vitrine</span></p>
+            <h3>Rise Club</h3>
+            <p class="widget-texte">Un accueil en widgets : horaires, cours, tarifs et affluence s’ouvrent d’une touche.</p>
+            <a class="lien" href="demos/rise-club.html" target="_blank" rel="noopener">Ouvrir la démo<span class="visuellement-cache"> Rise Club</span> <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+          </div>
+        </article>
+        <article class="widget widget-moyen" id="demo-star-burger" data-widget data-demo="star-burger" style="--i:9">
+          <a class="widget-cadre lumiere" href="demos/star-burger.html" target="_blank" rel="noopener" aria-label="Ouvrir la démo Star Burger dans un nouvel onglet" data-cadre>
+            <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/star-burger</span></span>
+            <span class="widget-vue"><picture><source media="(max-width: 760px)" srcset="img/ecran-star-burger-tel.webp" width="480" height="960"><img src="img/ecran-star-burger-pc.webp" width="960" height="825" alt="Site du snack Star Burger, version Essentiel." loading="lazy" decoding="async"></picture><img class="widget-defile" alt="" data-defile decoding="async"></span>
+            <span class="widget-temps" aria-hidden="true"><i></i></span>
+            <span class="widget-geste" aria-hidden="true" data-geste><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ico-jouer" d="M8.5 6.2v11.6L18 12z"/><path class="ico-pause" d="M8 6.5h2.6v11H8zM13.4 6.5H16v11h-2.6z"/></svg><span data-geste-texte data-t="Touchez pour faire défiler"></span></span>
+          </a>
+          <div class="widget-info">
+            <p class="widget-sur"><span>Snack · burgers</span><span class="widget-formule">Les 3 formules</span></p>
+            <h3>Star Burger</h3>
+            <p class="widget-texte">Le même snack en Essentiel, en Vitrine et en Premium, pour comparer.</p>
+            <a class="lien" href="demos/star-burger.html" target="_blank" rel="noopener">Ouvrir la démo<span class="visuellement-cache"> Star Burger</span> <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+          </div>
+        </article>
+        <article class="widget widget-grand" id="demo-maison-petale" data-widget data-demo="maison-petale" style="--i:10">
+          <a class="widget-cadre lumiere" href="demos/maison-petale.html" target="_blank" rel="noopener" aria-label="Ouvrir la démo Maison Pétale dans un nouvel onglet" data-cadre>
+            <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/maison-petale</span></span>
+            <span class="widget-vue"><picture><source media="(max-width: 760px)" srcset="img/ecran-maison-petale-tel.webp" width="480" height="960"><img src="img/ecran-maison-petale-pc.webp" width="960" height="825" alt="Site du fleuriste Maison Pétale : un dahlia rouge en grand." loading="lazy" decoding="async"></picture><img class="widget-defile" alt="" data-defile decoding="async"></span>
+            <span class="widget-temps" aria-hidden="true"><i></i></span>
+            <span class="widget-geste" aria-hidden="true" data-geste><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ico-jouer" d="M8.5 6.2v11.6L18 12z"/><path class="ico-pause" d="M8 6.5h2.6v11H8zM13.4 6.5H16v11h-2.6z"/></svg><span data-geste-texte data-t="Touchez pour faire défiler"></span></span>
+          </a>
+          <div class="widget-info">
+            <p class="widget-sur"><span>Fleuriste</span></p>
+            <h3>Maison Pétale</h3>
+            <p class="widget-texte">Bouquets, mariages, deuil et événements. Les fleurs par couleur.</p>
+            <a class="lien" href="demos/maison-petale.html" target="_blank" rel="noopener">Ouvrir la démo<span class="visuellement-cache"> Maison Pétale</span> <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+          </div>
+        </article>
       </div>
-    </div></div>
+      <div class="galerie-points" data-points aria-hidden="true"></div>
+      <p class="fine">Survolez ou touchez une démo : le site défile en boucle. Cliquez pour l’ouvrir. Démos conceptuelles, entreprises fictives.</p>
+    </div>
   </section>
 
-  <section class="chap" id="formules" data-scene="3">
-    <div class="wrap">
-      <div class="col">
+  <section class="scene bande clair" id="methode" aria-labelledby="titre-methode">
+    <div class="enveloppe">
+      <header class="tete">
+        <p class="sur">La méthode</p>
+        <h2 id="titre-methode" class="grand" data-titre>Simple comme <span class="doux">un, deux, trois.</span></h2>
+        <p class="chapo">Vous gérez votre commerce. On crée le site qui vous ramène des clients, du premier appel à la mise en ligne.</p>
+      </header>
+      <ol class="etapes" role="list">
+        <li class="tuile etape" data-entre><span class="etape-n" aria-hidden="true">1</span><h3>Vous nous parlez</h3><p>Un appel de 20 minutes : votre activité, vos clients, vos envies. Vous recevez un devis à prix fixe sous 24 h ouvrées.</p></li>
+        <li class="tuile etape" data-entre style="--i:1"><span class="etape-n" aria-hidden="true">2</span><h3>On crée votre site</h3><p>Design, textes, version mobile. Vous voyez votre site avant tout le monde et vous demandez les ajustements.</p></li>
+        <li class="tuile etape" data-entre style="--i:2"><span class="etape-n" aria-hidden="true">3</span><h3>Vos clients arrivent</h3><p>On met le site en ligne et on vous montre comment l’utiliser. Vos clients réservent, commandent ou vous appellent.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="scene bande noir" id="formules" aria-labelledby="titre-formules">
+    <div class="enveloppe">
+      <header class="tete">
         <p class="sur">Les formules</p>
-        <h2 data-split>Des prix clairs. <span class="it">Avant de commencer.</span></h2>
-        <p class="lead">Le prix est affiché. Le devis le confirme selon votre projet, et rien ne s'ajoute sans votre accord.</p>
+        <h2 id="titre-formules" class="grand" data-titre>Des prix clairs. <span class="doux">Avant de commencer.</span></h2>
+        <p class="chapo">Le prix est affiché. Le devis le confirme selon votre projet, et rien ne s’ajoute sans votre accord.</p>
+      </header>
+      <div class="panneau">
+        <div class="plans">
+        <article class="tuile plan lumiere" data-entre>
+          <p class="plan-nom">Essentiel</p>
+          <p class="plan-pour">Pour exister en ligne</p>
+          <p class="plan-prix"><small class="vide" aria-hidden="true">&nbsp;</small><span>690 €</span></p>
+          <p class="plan-ex">Une page claire pour être trouvé et appelé.</p>
+          <a href="#contact" class="pilule trait" data-formule="Essentiel">Choisir Essentiel</a>
+          <ul class="liste"><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Site d’une page</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Services, horaires, plan et contact</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Design moderne</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Parfait sur téléphone</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Fiche Google optimisée</li></ul>
+          <a class="lien" href="#demo-fournil-clair">Voir un site Essentiel : Fournil Clair <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+        </article>
+        <article class="tuile plan lumiere reco" data-entre>
+          <p class="plan-nom">Vitrine <span class="neuf">Recommandé</span></p>
+          <p class="plan-pour">Pour la plupart des commerces</p>
+          <p class="plan-prix"><small class="vide" aria-hidden="true">&nbsp;</small><span>1 190 €</span></p>
+          <p class="plan-ex">Jusqu’à 5 pages sur mesure, visible sur Google.</p>
+          <a href="#contact" class="pilule pleine" data-formule="Vitrine">Choisir Vitrine</a>
+          <ul class="liste"><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Jusqu’à 5 pages</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Maquette sur mesure</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Référencement de base</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Fiche Google optimisée</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Formulaire de contact</li></ul>
+          <a class="lien" href="#demo-le-mole-barbier">Voir un site Vitrine : Le Môle <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+        </article>
+        <article class="tuile plan lumiere" data-entre>
+          <p class="plan-nom">Premium</p>
+          <p class="plan-pour">Pour se démarquer</p>
+          <p class="plan-prix"><small>à partir de</small><span>1 990 €</span></p>
+          <p class="plan-ex">Réservation ou commande en ligne, textes rédigés.</p>
+          <a href="#contact" class="pilule trait" data-formule="Premium">Choisir Premium</a>
+          <ul class="liste"><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Jusqu’à 8 pages</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Animations</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Réservation ou prise de rendez-vous</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Menu ou catalogue en ligne</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Rédaction des textes</li></ul>
+          <a class="lien" href="#demo-lie-de-vin">Voir un site Premium : Lie-de-vin <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+        </article>
+        </div>
       </div>
-      <div class="plans">
-        <article class="plan mat" data-entre><div class="haut"><h3>Essentiel</h3></div><p class="pour">Pour exister en ligne</p><div class="prix"><small>à partir de</small>690&nbsp;€</div><p class="ex">Une page claire pour être trouvé et appelé.</p><a href="#contact" class="btn ghost">Choisir Essentiel</a><ul><li>Site d'une page</li><li>Services, horaires, plan et contact</li><li>Design moderne</li><li>Parfait sur téléphone</li><li>Fiche Google optimisée</li></ul></article>
-        <article class="plan mat reco" data-entre><div class="haut"><h3>Vitrine</h3><span class="badge">Recommandé</span></div><p class="pour">Pour la plupart des commerces</p><div class="prix"><small>à partir de</small>1&nbsp;190&nbsp;€</div><p class="ex">Jusqu'à 5 pages sur mesure, visible sur Google.</p><a href="#contact" class="btn or">Choisir Vitrine <span class="fl">↘</span></a><ul><li>Jusqu'à 5 pages</li><li>Maquette sur mesure</li><li>Référencement de base</li><li>Fiche Google optimisée</li><li>Formulaire de contact</li></ul></article>
-        <article class="plan mat" data-entre><div class="haut"><h3>Premium</h3></div><p class="pour">Pour se démarquer</p><div class="prix"><small>à partir de</small>1&nbsp;990&nbsp;€</div><p class="ex">Réservation ou commande en ligne, textes rédigés.</p><a href="#contact" class="btn ghost">Choisir Premium</a><ul><li>Jusqu'à 8 pages</li><li>Animations</li><li>Réservation ou prise de rendez-vous</li><li>Menu ou catalogue en ligne</li><li>Rédaction des textes</li></ul></article>
-      </div>
-      <div class="soins">
-        <div class="soin mat" data-entre><div><h3>Sérénité</h3><p>Hébergement et nom de domaine, sauvegardes, sécurité et modifications minimes inclus.</p></div><div class="p">49&nbsp;€<small> /mois</small></div></div>
-        <div class="soin mat" data-entre><div><h3>Sérénité +</h3><p>Tout Sérénité, plus vos mises à jour régulières : horaires, menus, promos.</p></div><div class="p">79&nbsp;€<small> /mois</small></div></div>
-      </div>
-      <p class="fine">Engagement 12 mois, puis sans engagement. Prix nets, TVA non applicable (art. 293 B du CGI).<br>Acompte de 40 % à la commande, solde à la livraison, avant la mise en ligne. Paiement par virement ou PayPal.</p>
 
-      <div class="col sous">
+      <div class="panneau">
+        <div class="panneau-tete">
+          <h3 class="moyen">Et après la mise en ligne, <span class="doux">on reste là.</span></h3>
+          <div class="bascule" role="group" aria-label="Afficher les prix de maintenance" data-bascule>
+            <button type="button" aria-pressed="true" data-periode="mois">Au mois</button>
+            <button type="button" aria-pressed="false" data-periode="an">À l’année <span>2 mois offerts</span></button>
+            <i aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="soins">
+        <article class="tuile soin lumiere" data-entre>
+          <p class="plan-nom">Hébergement</p>
+          <p class="soin-prix"><span data-prix data-mois="19 €" data-an="190 €">19 €</span><small data-unite>/mois</small></p>
+          <p class="soin-an">ou 190 € à l’année</p>
+          <p class="soin-texte">Hébergement et nom de domaine, sécurité et sauvegardes. Modifications à la demande.</p>
+        </article>
+        <article class="tuile soin lumiere reco" data-entre>
+          <p class="plan-nom">Sérénité <span class="neuf">Recommandé</span></p>
+          <p class="soin-prix"><span data-prix data-mois="49 €" data-an="490 €">49 €</span><small data-unite>/mois</small></p>
+          <p class="soin-an">ou 490 € à l’année</p>
+          <p class="soin-texte">Tout l’hébergement, plus 1 h de modifications par mois et le suivi Google avec un petit rapport mensuel.</p>
+        </article>
+        <article class="tuile soin lumiere" data-entre>
+          <p class="plan-nom">Sérénité +</p>
+          <p class="soin-prix"><span data-prix data-mois="89 €" data-an="890 €">89 €</span><small data-unite>/mois</small></p>
+          <p class="soin-an">ou 890 € à l’année</p>
+          <p class="soin-texte">Tout Sérénité, plus 2 h de modifications par mois et une publication par mois sur votre fiche Google.</p>
+        </article>
+        </div>
+      </div>
+      <p class="fine">Sans engagement : résiliable chaque mois. Ou à l’année avec 2 mois offerts (190 €, 490 € ou 890 €). Premier mois de Sérénité offert. Prix nets, TVA non applicable (art. 293 B du CGI).<br>Acompte de 40 % à la commande, solde à la livraison, avant la mise en ligne. Paiement par virement ou PayPal.</p>
+
+      <header class="tete tete-suite">
         <p class="sur">Les formules en vrai</p>
-        <h2 data-split>Un commerce. <span class="it">Trois formules.</span></h2>
-        <p class="lead">Le même snack, en Essentiel, Vitrine et Premium. Chaque formule reprend la précédente et va plus loin.</p>
+        <h2 class="grand" data-titre>Un commerce. <span class="doux">Trois formules.</span></h2>
+        <p class="chapo">Le même snack, en Essentiel, Vitrine et Premium. Chaque formule reprend la précédente et va plus loin.</p>
+      </header>
+      <div class="formules" data-formules data-entre>
+        <div class="formules-onglets" role="group" aria-label="Choisir une formule">
+          <span class="formules-glisse" aria-hidden="true" data-glisse></span>
+          <button type="button" aria-pressed="true" aria-controls="formule-essentiel" data-aller="0">Essentiel</button><button type="button" aria-pressed="false" aria-controls="formule-vitrine" data-aller="1">Vitrine</button><button type="button" aria-pressed="false" aria-controls="formule-premium" data-aller="2">Premium</button>
+        </div>
+        <div class="formules-scene">
+          <div class="formules-piste" data-piste tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Star Burger dans les trois formules. Flèches gauche et droite pour changer.">
+            <figure class="formule-vue" id="formule-essentiel" data-vue="0" aria-roledescription="diapositive" aria-label="1 sur 3 : Essentiel">
+              <div class="fenetre">
+                <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/star-burger</span></span>
+                <div class="fenetre-ecran">
+                  <picture><source media="(max-width: 760px)" srcset="img/formule-essentiel-tel.webp" width="600" height="1298"><img src="img/formule-essentiel-pc.webp" width="1440" height="900" alt="Star Burger en formule Essentiel" loading="lazy" decoding="async"></picture>
+                </div>
+              </div>
+            </figure>
+            <figure class="formule-vue revelable" id="formule-vitrine" data-vue="1" aria-roledescription="diapositive" aria-label="2 sur 3 : Vitrine">
+              <div class="fenetre">
+                <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/star-burger</span></span>
+                <div class="fenetre-ecran" data-ecran>
+                  <picture><source media="(max-width: 760px)" srcset="img/formule-vitrine-tel.webp" width="600" height="1298"><img src="img/formule-vitrine-pc.webp" width="1440" height="900" alt="Star Burger en formule Vitrine (au survol, la même page se transforme en Premium)" loading="lazy" decoding="async"></picture>
+                  <canvas class="formule-revele" data-revele aria-hidden="true"></canvas>
+                  <p class="formule-astuce" aria-hidden="true" data-astuce><span class="si-souris">Passez la souris : le site passe en Premium</span><span class="si-doigt">Touchez le site : il passe en Premium</span></p>
+                </div>
+              </div>
+            </figure>
+            <figure class="formule-vue" id="formule-premium" data-vue="2" aria-roledescription="diapositive" aria-label="3 sur 3 : Premium">
+              <div class="fenetre">
+                <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/star-burger</span></span>
+                <div class="fenetre-ecran">
+                  <picture><source media="(max-width: 760px)" srcset="img/formule-premium-tel.webp" width="600" height="1298"><img src="img/formule-premium-pc.webp" width="1440" height="900" alt="Star Burger en formule Premium" loading="lazy" decoding="async"></picture>
+                </div>
+              </div>
+            </figure>
+          </div>
+          <button class="formules-fleche prec" type="button" data-prec aria-label="Formule précédente"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+          <button class="formules-fleche suiv" type="button" data-suiv aria-label="Formule suivante"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4 13.5 10l-6 6"/></svg></button>
+        </div>
+        <div class="formules-textes" aria-live="polite">
+          <div class="formule-texte actif" data-texte="0">
+            <div class="formule-nom"><p class="plan-nom">Essentiel</p><p class="formule-prix">690 €</p><p class="formule-rang" aria-hidden="true">1 / 3</p></div>
+            <div class="formule-detail"><p>Une page claire pour être trouvé et appelé.</p><ul class="liste"><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Carte en photos, avec prix</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Horaires et adresse</li></ul></div>
+            <a class="pilule trait petite" href="demos/star-burger.html#edition-essentials" target="_blank" rel="noopener">Voir le site en Essentiel<span class="visuellement-cache"> (nouvel onglet)</span></a>
+          </div>
+          <div class="formule-texte" data-texte="1">
+            <div class="formule-nom"><p class="plan-nom">Vitrine <span class="neuf">Recommandé</span></p><p class="formule-prix">1 190 €</p><p class="formule-rang" aria-hidden="true">2 / 3</p></div>
+            <div class="formule-detail"><p>Jusqu’à 5 pages sur mesure, visible sur Google.</p><ul class="liste"><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Jusqu’à 5 pages</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Formulaire de contact</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Fiche Google</li></ul></div>
+            <a class="pilule trait petite" href="demos/star-burger.html#edition-business" target="_blank" rel="noopener">Voir le site en Vitrine<span class="visuellement-cache"> (nouvel onglet)</span></a>
+          </div>
+          <div class="formule-texte" data-texte="2">
+            <div class="formule-nom"><p class="plan-nom">Premium</p><p class="formule-prix"><small>à partir de</small> 1 990 €</p><p class="formule-rang" aria-hidden="true">3 / 3</p></div>
+            <div class="formule-detail"><p>Commande en ligne, recette sur mesure, animations à chaque geste.</p><ul class="liste"><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Commande en ligne</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Composer son burger</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Animations</li></ul></div>
+            <a class="pilule trait petite" href="demos/star-burger-premium.html" target="_blank" rel="noopener">Voir le site en Premium<span class="visuellement-cache"> (nouvel onglet)</span></a>
+          </div>
+        </div>
       </div>
-      <div class="trio">
-        <figure class="mat" data-entre><div class="ecrans"><div class="pc"><div class="bar"><i></i><i></i><i></i></div><img src="img/formule-essentiel-pc.webp" alt="Star Burger en formule Essentiel, sur ordinateur" width="1440" height="900" loading="lazy" decoding="async"></div><div class="tel"><img src="img/formule-essentiel-tel.webp" alt="Star Burger en formule Essentiel, sur téléphone" width="780" height="1688" loading="lazy" decoding="async"></div></div><figcaption><span class="nom">Essentiel</span><b><small>à partir de</small> 690 €</b><ul><li>Carte en photos, avec prix</li><li>Horaires et adresse</li></ul></figcaption></figure>
-        <figure class="mat" data-entre style="border-color:rgba(240,168,60,.5)"><div class="ecrans"><div class="pc"><div class="bar"><i></i><i></i><i></i></div><img src="img/formule-vitrine-pc.webp" alt="Star Burger en formule Vitrine, sur ordinateur" width="1440" height="900" loading="lazy" decoding="async"></div><div class="tel"><img src="img/formule-vitrine-tel.webp" alt="Star Burger en formule Vitrine, sur téléphone" width="780" height="1688" loading="lazy" decoding="async"></div></div><figcaption><span class="nom">Vitrine · Recommandé</span><b><small>à partir de</small> 1 190 €</b><ul><li>Jusqu'à 5 pages</li><li>Formulaire de contact</li><li>Fiche Google</li></ul></figcaption></figure>
-        <figure class="mat" data-entre><div class="ecrans"><div class="pc"><div class="bar"><i></i><i></i><i></i></div><img src="img/formule-premium-pc.webp" alt="Star Burger en formule Premium, sur ordinateur" width="1440" height="900" loading="lazy" decoding="async"></div><div class="tel"><img src="img/formule-premium-tel.webp" alt="Star Burger en formule Premium, sur téléphone" width="780" height="1688" loading="lazy" decoding="async"></div></div><figcaption><span class="nom">Premium</span><b><small>à partir de</small> 1 990 €</b><ul><li>Commande en ligne</li><li>Composer son burger</li><li>Animations</li></ul></figcaption></figure>
-      </div>
-      <p class="fine">Démo conceptuelle, entreprise fictive. La commande, le paiement, le suivi en direct ou la réservation s'appuient sur un outil spécialisé (caisse, agenda, paiement) : son coût éventuel est indiqué clairement dans le devis.</p>
+      <p class="fine">Démo conceptuelle, entreprise fictive. La commande, le paiement, le suivi en direct ou la réservation s’appuient sur un outil spécialisé (caisse, agenda, paiement) : son coût éventuel est indiqué clairement dans le devis.</p>
     </div>
   </section>
 
-  <section class="chap" id="pourquoi" data-scene="3">
-    <div class="wrap">
-      <div class="col">
+  <section class="scene bande clair" id="pourquoi" aria-labelledby="titre-pourquoi">
+    <div class="enveloppe">
+      <header class="tete">
         <p class="sur">Pourquoi un site</p>
-        <h2 data-split>Ce qu'un site change, <span class="it">vraiment.</span></h2>
-        <p class="lead">À gauche, un site comme beaucoup de commerces en ont : propre, fonctionnel, vite oublié. À droite, ce qu'on en fait.</p>
-      </div>
+        <h2 id="titre-pourquoi" class="grand" data-titre>Ce qu’un site change, <span class="doux">vraiment.</span></h2>
+        <p class="chapo">À gauche, un site comme beaucoup de commerces en ont : propre, fonctionnel, vite oublié. À droite, ce qu’on en fait.</p>
+      </header>
       <div class="duo">
-        <article class="mat" data-entre><h3>Avant</h3><ul class="non"><li>Correct, mais ressemble à des milliers d'autres</li><li>Menu en PDF à télécharger</li><li>Commande uniquement par téléphone</li><li>Bannière générique, rien qui donne faim</li><li>Rien qui donne envie de revenir</li></ul></article>
-        <article class="mat apres" data-entre><h3>Après</h3><ul class="oui"><li>Une identité qu'on reconnaît</li><li>Menu clair, avec les prix</li><li>Commande en ligne, à toute heure</li><li>Horaires, adresse et itinéraire en un geste</li><li>Une expérience qu'on a envie de montrer</li></ul></article>
+        <article class="tuile duo-cote avant" data-entre>
+          <h3>Avant <span class="duo-sous">Un site comme beaucoup d’autres</span></h3>
+          <figure class="duo-vue">
+            <div class="fenetre">
+              <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>starburger.exemple</span></span>
+              <div class="fenetre-ecran"><picture><source media="(max-width: 760px)" srcset="img/avant-star-burger-tel.webp" width="600" height="1298"><img src="img/avant-star-burger-pc.webp" width="1440" height="900" alt="Un site de snack générique : bandeau photo assombri, menu en PDF à télécharger, commande par téléphone uniquement, bandeau de cookies" loading="lazy" decoding="async"></picture></div>
+            </div>
+          </figure>
+          <ul class="liste"><li><svg class="coche non" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3.5 7h7"/></svg>Correct, mais ressemble à des milliers d’autres</li><li><svg class="coche non" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3.5 7h7"/></svg>Menu en PDF à télécharger</li><li><svg class="coche non" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3.5 7h7"/></svg>Commande uniquement par téléphone</li><li><svg class="coche non" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3.5 7h7"/></svg>Bannière générique, rien qui donne faim</li><li><svg class="coche non" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3.5 7h7"/></svg>Rien qui donne envie de revenir</li></ul>
+        </article>
+        <article class="tuile duo-cote apres revelable" data-entre data-revelable style="--i:1">
+          <h3>Après <span class="duo-sous">Le même snack, en Vitrine</span></h3>
+          <figure class="duo-vue">
+            <div class="fenetre">
+              <span class="fenetre-barre" aria-hidden="true"><i></i><i></i><i></i><span>studiodawn.fr/demos/star-burger</span></span>
+              <div class="fenetre-ecran" data-ecran>
+                <picture><source media="(max-width: 760px)" srcset="img/formule-vitrine-tel.webp" width="600" height="1298"><img src="img/formule-vitrine-pc.webp" width="1440" height="900" alt="Star Burger en formule Vitrine (au survol, la même page se transforme en Premium)" loading="lazy" decoding="async"></picture>
+                <canvas class="formule-revele" data-revele aria-hidden="true"></canvas>
+                <p class="formule-astuce" aria-hidden="true" data-astuce><span class="si-souris">Passez la souris : le site passe en Premium</span><span class="si-doigt">Touchez : il passe en Premium</span></p>
+              </div>
+            </div>
+          </figure>
+          <ul class="liste"><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Une identité qu’on reconnaît</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Menu clair, avec les prix</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Formulaire de contact, même boutique fermée</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Horaires, adresse et itinéraire en un geste</li><li><svg class="coche" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.8 10.5 11.5 3.8"/></svg>Une expérience qu’on a envie de montrer</li></ul>
+          <a class="pilule trait petite duo-lien" href="demos/star-burger.html#edition-business" target="_blank" rel="noopener">Voir le site en Vitrine<span class="visuellement-cache"> (nouvel onglet)</span></a>
+        </article>
       </div>
       <div class="chiffres">
-        <div class="chiffre mat" data-entre><span class="gros">76 %</span><span class="quoi">On vous trouve quand on vous cherche</span><span class="src">des personnes qui cherchent un commerce proche sur leur téléphone s'y rendent dans la journée.¹</span><p>Avant de se déplacer, vos clients cherchent sur leur téléphone. Un site bien construit vous place sur Google, avec vos horaires et votre adresse.</p></div>
-        <div class="chiffre mat" data-entre><span class="gros">1 sur 3</span><span class="quoi">Ouvert même quand vous êtes fermé</span><span class="src">des rendez-vous en ligne d'un salon de coiffure sont pris en dehors des heures d'ouverture.²</span><p>Votre site prend les commandes, les rendez-vous et les demandes de devis pendant que vous dormez ou que vous travaillez.</p></div>
-        <div class="chiffre mat" data-entre><span class="gros">22 h</span><span class="quoi">Moins d'appels, plus de temps</span><span class="src">de téléphone économisées par an et par salon grâce à la réservation en ligne.²</span><p>Horaires, prix, menu, adresse : le site répond aux questions qu'on vous pose cent fois par semaine.</p></div>
-        <div class="chiffre mat" data-entre><span class="gros">0,05 s</span><span class="quoi">La confiance avant la première visite</span><span class="src">suffisent à un visiteur pour se faire une première impression d'un site.⁵</span><p>Un site soigné montre que vous êtes sérieux. Un site daté, ou pas de site du tout, envoie le client chez le voisin.</p></div>
-        <div class="chiffre mat" data-entre><span class="gros">25 à 30 %</span><span class="quoi">Chez vous, pas chez une plateforme</span><span class="src">de commission prélevée par les plateformes de livraison sur chaque commande. Sur votre site : 0 %.³</span><p>Sur les plateformes, vos clients voient d'abord vos concurrents. Sur votre site, ils ne voient que vous.</p></div>
-        <div class="chiffre mat" data-entre><span class="gros">≈ 5 mois</span><span class="quoi">Un investissement, pas une dépense</span><span class="src">pour rentabiliser un site Essentiel : un barber qui gagne 10 clients par mois à 25 €, avec 60 % de marge.⁴</span><p>Le site est payé une fois. Ensuite, il présente votre commerce chaque jour, sans salaire ni congés.</p></div>
+        <article class="tuile chiffre lumiere" data-entre style="--i:0"><span class="chiffre-picto picto-trouve" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/><ellipse class="onde" cx="12" cy="21.4" rx="4.5" ry="1.3"/></svg></span><p class="gros"><span data-compte="76">76</span> %</p><h3>On vous trouve quand on vous cherche</h3><p class="src">des personnes qui cherchent un commerce proche sur leur téléphone s’y rendent dans la journée.¹</p><p>Avant de se déplacer, vos clients cherchent sur leur téléphone. Un site bien construit vous place sur Google, avec vos horaires et votre adresse.</p></article>
+        <article class="tuile chiffre lumiere" data-entre style="--i:1"><span class="chiffre-picto picto-ouvert" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"/><path class="aiguille-h" d="M12 12V7.6"/><path class="aiguille-m" d="M12 12l3.6 2.1"/></svg></span><p class="gros">1 sur 3</p><h3>Ouvert même quand vous êtes fermé</h3><p class="src">des rendez-vous en ligne d’un salon de coiffure sont pris en dehors des heures d’ouverture.²</p><p>Votre site prend les commandes, les rendez-vous et les demandes de devis pendant que vous dormez ou que vous travaillez.</p></article>
+        <article class="tuile chiffre lumiere" data-entre style="--i:2"><span class="chiffre-picto picto-appels" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><g class="combine"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10.6 17.8h2.8"/></g><path class="vibre" d="M3.8 9.5v5M20.2 9.5v5"/></svg></span><p class="gros"><span data-compte="22">22</span> h</p><h3>Moins d’appels, plus de temps</h3><p class="src">de téléphone économisées par an et par salon grâce à la réservation en ligne.²</p><p>Horaires, prix, menu, adresse : le site répond aux questions qu’on vous pose cent fois par semaine.</p></article>
+        <article class="tuile chiffre lumiere" data-entre style="--i:0"><span class="chiffre-picto picto-regard" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><g class="paupiere"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g></svg></span><p class="gros">0,05 s</p><h3>La confiance avant la première visite</h3><p class="src">suffisent à un visiteur pour se faire une première impression d’un site.⁵</p><p>Un site soigné montre que vous êtes sérieux. Un site daté, ou pas de site du tout, envoie le client chez le voisin.</p></article>
+        <article class="tuile chiffre lumiere" data-entre style="--i:1"><span class="chiffre-picto picto-commission" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M18 6 6 18"/><path class="barre" d="M4 4l16 16" pathLength="1"/></svg></span><p class="gros">25 à 30 %</p><h3>Chez vous, pas chez une plateforme</h3><p class="src">de commission prélevée par les plateformes de livraison sur chaque commande. Sur votre site : 0 %.³</p><p>Sur les plateformes, vos clients voient d’abord vos concurrents. Sur votre site, ils ne voient que vous.</p></article>
+        <article class="tuile chiffre lumiere" data-entre style="--i:2"><span class="chiffre-picto picto-rentable" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.5 20.5h17"/><path class="courbe" d="M4.5 16.5 9 12l3.5 3 6.5-7.5" pathLength="1"/><path class="pointe" d="M15.4 7.5H19v3.6"/></svg></span><p class="gros">≈ 5 mois</p><h3>Un investissement, pas une dépense</h3><p class="src">pour rentabiliser un site Essentiel : un barber qui gagne 10 clients par mois à 25 €, avec 60 % de marge.⁴</p><p>Le site est payé une fois. Ensuite, il présente votre commerce chaque jour, sans salaire ni congés.</p></article>
       </div>
       <div class="mesures">
-        <div class="mesure mat" data-entre><span class="direct">En direct</span><div class="v" id="kLoad">…</div><p>Temps de chargement de cette page sur votre appareil.</p></div>
-        <div class="mesure mat" data-entre><span class="direct">En direct</span><div class="v" id="kWeight">…</div><p>Poids de cette page, photos des démos comprises.</p></div>
-        <div class="mesure mat" data-entre><div class="v">0</div><p>Traceur publicitaire. Vos visiteurs ne sont pas espionnés.</p></div>
-        <div class="mesure mat" data-entre><div class="v">100<small>%</small></div><p>Adapté au téléphone, à la tablette et à l'ordinateur.</p></div>
+        <div class="tuile mesure sombre lumiere" data-entre><p class="direct">En direct</p><p class="v" id="kLoad">…</p><p>Temps de chargement de cette page sur votre appareil.</p></div>
+        <div class="tuile mesure sombre lumiere" data-entre style="--i:1"><p class="direct">En direct</p><p class="v" id="kWeight">…</p><p>Poids de cette page, images des démos comprises.</p></div>
+        <div class="tuile mesure sombre lumiere" data-entre style="--i:2"><p class="v">0</p><p>Traceur publicitaire. Vos visiteurs ne sont pas espionnés.</p></div>
+        <div class="tuile mesure sombre lumiere" data-entre style="--i:3"><p class="v">100<small>%</small></p><p>Adapté au téléphone, à la tablette et à l’ordinateur.</p></div>
       </div>
-      <p class="fine">Sources : ¹ Google / Think with Google, étude sur les recherches locales sur mobile (2016). ² Wavy, Observatoire du digital dans la coiffure (France, 2018). ³ Keobiz, taux de commission standards d'Uber Eats et Deliveroo. ⁴ Exemple chiffré indicatif, pas une promesse de résultat. ⁵ Lindgaard et al., Behaviour &amp; Information Technology (2006).</p>
+      <p class="fine">Sources : ¹ Google / Think with Google, étude sur les recherches locales sur mobile (2016). ² Wavy, Observatoire du digital dans la coiffure (France, 2018). ³ Keobiz, taux de commission standards d’Uber Eats et Deliveroo. ⁴ Exemple chiffré indicatif, pas une promesse de résultat. ⁵ Lindgaard et al., Behaviour &amp; Information Technology (2006).</p>
     </div>
   </section>
 
-  <section class="chap" id="questions" data-scene="4">
-    <div class="wrap"><div class="col">
-      <p class="sur">Questions</p>
-      <h2 data-split>Vous vous demandez <span class="it">sûrement…</span></h2>
-      <div class="faq mat" data-entre>
-        <details><summary>Je n'y connais rien en informatique. C'est un problème ?</summary><p>Pas du tout, c'est justement notre travail. Vous nous parlez de votre activité avec vos mots, on s'occupe de toute la technique.</p></details>
-        <details><summary>Combien de temps pour avoir mon site ?</summary><p>Ça dépend de la formule et de la rapidité de nos échanges. Le délai exact est écrit dans le devis, avant que vous vous engagiez.</p></details>
-        <details><summary>Est-ce que je pourrai modifier mon site moi-même ?</summary><p>Pour les informations simples (horaires, prix, photos), on vous montre comment faire. Pour le reste, la maintenance Sérénité s'en occupe à votre place.</p></details>
-        <details><summary>Les effets des démos Premium sont-ils inclus ?</summary><p>Oui, l'expérience est conçue pour votre commerce. Quand une fonction dépend d'un service extérieur (paiement, agenda, suivi), on vous le dit avant et son coût éventuel est indiqué dans le devis.</p></details>
-        <details><summary>Le nom de domaine et l'hébergement sont-ils compris ?</summary><p>Oui, avec la maintenance Sérénité : on s'occupe de tout et c'est inclus dans le prix mensuel. Le nom de domaine est à votre nom, et si vous arrêtez, on vous le transfère gratuitement avec votre site.</p></details>
-        <details><summary>Comment se passe le paiement ?</summary><p>40 % d'acompte à la commande pour démarrer. Le solde à la livraison, une fois que vous avez validé votre site, et avant sa mise en ligne.</p></details>
+  <section class="scene bande blanc" id="questions" aria-labelledby="titre-questions">
+    <div class="enveloppe etroit">
+      <header class="tete">
+        <p class="sur">Questions</p>
+        <h2 id="titre-questions" class="grand" data-titre>Vous vous demandez <span class="doux">sûrement…</span></h2>
+      </header>
+      <div class="faq" data-entre>
+        <details><summary><span>Je n’y connais rien en informatique. C’est un problème ?</span><i aria-hidden="true"></i></summary><div class="faq-reponse"><p>Pas du tout, c’est justement notre travail. Vous nous parlez de votre activité avec vos mots, on s’occupe de toute la technique.</p></div></details>
+        <details><summary><span>Combien de temps pour avoir mon site ?</span><i aria-hidden="true"></i></summary><div class="faq-reponse"><p>Ça dépend de la formule et de la rapidité de nos échanges. Le délai exact est écrit dans le devis, avant que vous vous engagiez.</p></div></details>
+        <details><summary><span>Est-ce que je pourrai modifier mon site moi-même ?</span><i aria-hidden="true"></i></summary><div class="faq-reponse"><p>Pour les informations simples (horaires, prix, photos), on vous montre comment faire. Pour le reste, la maintenance Sérénité s’en occupe à votre place.</p></div></details>
+        <details><summary><span>Les effets des démos Premium sont-ils inclus ?</span><i aria-hidden="true"></i></summary><div class="faq-reponse"><p>Oui, l’expérience est conçue pour votre commerce. Quand une fonction dépend d’un service extérieur (paiement, agenda, suivi), on vous le dit avant et son coût éventuel est indiqué dans le devis.</p></div></details>
+        <details><summary><span>Le nom de domaine et l’hébergement sont-ils compris ?</span><i aria-hidden="true"></i></summary><div class="faq-reponse"><p>Oui, dès la formule Hébergement à 19 €/mois : on s’occupe de tout et c’est inclus dans le prix mensuel. Le nom de domaine est à votre nom, et si vous arrêtez, on vous le transfère gratuitement avec votre site.</p></div></details>
+        <details><summary><span>Comment se passe le paiement ?</span><i aria-hidden="true"></i></summary><div class="faq-reponse"><p>40 % d’acompte à la commande pour démarrer. Le solde à la livraison, une fois que vous avez validé votre site, et avant sa mise en ligne.</p></div></details>
       </div>
-    </div></div>
+    </div>
   </section>
 
-  <section class="chap" id="contact" data-scene="5">
-    <div class="wrap"><div class="contact">
-      <div>
+  <section class="scene bande noir contact" id="contact" aria-labelledby="titre-contact">
+    <div class="aube aube-contact" aria-hidden="true" data-aube-contact></div>
+    <div class="enveloppe contact-grille">
+      <div class="contact-texte">
         <p class="sur">Contact</p>
-        <h2 data-split>Construisons votre <span class="it">prochain site.</span></h2>
-        <p class="lead">Dites-nous en quelques mots ce que vous faites. Réponse et devis sous 24 h ouvrées.</p>
-        <div class="ecrire"><span>E-mail : <a href="mailto:contact.studiodawn@gmail.com">contact.studiodawn@gmail.com</a></span><span>Basés à La Ciotat, nous travaillons partout en France.</span></div>
+        <h2 id="titre-contact" class="grand" data-titre>Construisons votre <span class="or">prochain site.</span></h2>
+        <p class="chapo">Dites-nous en quelques mots ce que vous faites. Réponse et devis sous 24 h ouvrées.</p>
+        <p class="ecrire">E-mail : <a class="lien" href="mailto:contact.studiodawn@gmail.com">contact.studiodawn@gmail.com</a></p>
+        <p class="ecrire">Partout en France : rendez-vous en visio ou par téléphone. Sur place autour de La Ciotat.</p>
       </div>
-      <form id="f" class="mat" novalidate data-entre>
+      <form id="f" class="panneau formulaire" novalidate data-entre data-dawn-envoi="https://dawn-formulaire.dawn-formulaire.workers.dev/api/contact" data-turnstile="0x4AAAAAAGsObw8K4ydtNr3M" data-secours="contact.studiodawn@gmail.com" data-merci="Merci. Votre demande est bien envoyée, réponse sous 24 h ouvrées." data-incomplet="Merci de remplir votre nom, votre e-mail et votre projet.">
         <div class="l2"><label>Votre nom<input name="nom" autocomplete="name" required></label><label>Votre entreprise<input name="entreprise" autocomplete="organization"></label></div>
         <div class="l2"><label>E-mail<input name="email" type="email" autocomplete="email" inputmode="email" required></label><label>Téléphone (facultatif)<input name="telephone" type="tel" autocomplete="tel" inputmode="tel"></label></div>
         <div class="l2">
-          <label>Votre activité<select name="activite"><option>Snack / fast-food</option><option>Barber / coiffure</option><option>Garage / mécanique</option><option>Coffee shop / café</option><option>Bijouterie / joaillerie</option><option selected>Autre activité</option></select></label>
-          <label>Formule envisagée<select name="formule"><option>Je ne sais pas encore</option><option>Essentiel</option><option>Vitrine</option><option>Premium</option><option>Sérénité / Sérénité +</option></select></label>
+          <label>Votre activité<select name="activite"><option>Restaurant / snack</option><option>Boulangerie / pâtisserie</option><option>Barber / coiffure</option><option>Fleuriste</option><option>Garage / mécanique</option><option>Coffee shop / café</option><option>Bijouterie / joaillerie</option><option selected>Autre activité</option></select></label>
+          <label>Formule envisagée<select name="formule" data-choix-formule><option>Je ne sais pas encore</option><option>Essentiel</option><option>Vitrine</option><option>Premium</option><option>Maintenance (Hébergement, Sérénité ou Sérénité +)</option></select></label>
         </div>
-        <label>Votre projet<textarea name="message" required placeholder="Votre activité, ce que vous attendez de votre site, vos délais…"></textarea></label>
+        <label>Votre projet<textarea name="message" required rows="4" placeholder="Votre activité, ce que vous attendez de votre site, vos délais…"></textarea></label>
         <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="consent">Vos informations servent uniquement à répondre à votre demande et à établir un devis. <a href="confidentialite.html">En savoir plus sur vos données</a>.</p>
-        <button class="btn or" type="submit" style="justify-self:start">Envoyer ma demande <span class="fl">↘</span></button>
-        <p class="msg" id="fm" role="status"></p>
+        <div data-turnstile-zone></div>
+        <button class="pilule pleine" type="submit">Envoyer ma demande</button>
+        <p class="msg" id="fm" role="status" data-dawn-message></p>
       </form>
-    </div></div>
+    </div>
   </section>
+
 </main>
 
-<footer>
-  <div class="wrap">
-    <p class="geant" aria-hidden="true">dawn <span class="it">studio</span></p>
-    <div class="ligne verre"><span>© 2026 DAWN Studio · Design · Web · Technology</span><nav aria-label="Liens légaux"><a href="#contact">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="confidentialite.html#cookies">Cookies</a></nav></div>
+<footer class="pied">
+  <div class="enveloppe">
+    <p class="pied-geant" aria-hidden="true">dawn studio</p>
+    <div class="pied-ligne"><span>© 2026 DAWN Studio · Design · Web · Technology</span><nav aria-label="Liens légaux"><a href="#contact">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="confidentialite.html#cookies">Cookies</a></nav></div>
   </div>
 </footer>
 
 <script src="js/gsap/gsap.min.js" defer></script>
 <script src="js/gsap/ScrollTrigger.min.js" defer></script>
 <script src="js/gsap/SplitText.min.js" defer></script>
-<script src="js/scenes.js" defer></script>
 <script src="js/site.js" defer></script>
+<script src="js/formulaire.js" defer></script>
 </body>
 </html>
